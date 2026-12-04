@@ -1,0 +1,20 @@
+# Garde-fou d'éco-conception (GreenSkill) : échoue si une piste grave apparaît (requête dans une boucle,
+# I/O répétée…) ou si le poids du site dépasse le budget (image 300 Ko, JS 150 Ko, CSS 80 Ko, page 1 500 Ko).
+# Les seuils se règlent dans ci/budget_statique.py (options --image-ko, --js-ko, --css-ko, --page-ko).
+name: GreenSkill
+on:
+  pull_request:
+  push:
+    branches: [main]
+jobs:
+  eco:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan d'éco-conception
+        run: python3 ci/greenscan.py src index.html visite.html --fail-on forte
+      - name: Budget de poids
+        run: python3 ci/budget_statique.py . --image-ko 300 --js-ko 150 --css-ko 80 --page-ko 1500
