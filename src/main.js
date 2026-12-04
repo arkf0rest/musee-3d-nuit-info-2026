@@ -2,6 +2,7 @@ import { entrance, locationAt, roomEntrance } from './gallery.js';
 import { setupPlan } from './plan.js';
 import { createScene, inspectRay, intersectsPlayer } from './scene.js';
 import { cameraView, createRenderer, viewRay } from './renderer.js';
+import { createHud } from './hud.js';
 
 const canvas = document.querySelector('#gallery');
 const visit = document.querySelector('#visit');
@@ -14,6 +15,7 @@ const camera = { ...entrance };
 const scene = createScene();
 const source = document.querySelector('#cartel-source');
 let activeChunks = [];
+const hud = createHud({ minimap: document.querySelector('#minimap'), progress: document.querySelector('#progress') });
 const loadedImages = new Map();
 const requestedImages = new Set();
 
@@ -36,7 +38,7 @@ function loadIllustrations(chunks) {
 let interaction = { solids: [], targets: [] };
 
 function updateChunks() {
-  const next = scene.nearby(camera.z);
+  const next = scene.nearby(camera.x, camera.z);
   if (next.length === activeChunks.length && next.every((chunk, index) => chunk === activeChunks[index])) return;
   activeChunks = next;
   loadIllustrations(next);
@@ -73,6 +75,7 @@ describeControls();
 function showCartel(exhibit) {
   if (!exhibit || dialog.open) return;
   movement.clear();
+  hud.markSeen(exhibit);
   document.querySelector('#cartel-title').textContent = exhibit.title;
   document.querySelector('#cartel-date').textContent = exhibit.year;
   document.querySelector('#cartel-text').textContent = exhibit.text;
@@ -138,6 +141,7 @@ function draw(time) {
     if (hit) inspect.textContent = `Lire le cartel · ${hit.title}`;
   }
   renderer.draw(currentView, activeChunks);
+  hud.update(camera);
   lastFrame = held.size ? time : 0;
   if (held.size) requestDraw();
 }

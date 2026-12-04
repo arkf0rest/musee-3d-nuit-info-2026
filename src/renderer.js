@@ -179,6 +179,13 @@ void main() {
       float seam = min(min(coord.x, n - coord.x), min(coord.y, 1.0 - coord.y)) * plankWidth;
       float joint = smoothstep(0.0, .0025 + fwidth(seam), seam);
       albedo *= (.86 + seed * .18 + (grain - .5) * .10 * detail) * mix(.72, 1.0, mix(1.0, joint, detail));
+      // Parquet patiné : zones plus claires de passage, taches et rayures.
+      float wear = noise2(p.xz * .45) * .6 + noise2(p.xz * 1.7) * .4;
+      albedo *= mix(.9, 1.1, wear);
+      float scratch = smoothstep(.97, 1.0, noise2(vec2(coord.x * 14.0, coord.y * 3.0 + seed * 30.0)));
+      albedo *= 1.0 + .25 * scratch * detail;
+      float spot = smoothstep(.78, .9, noise2(p.xz * 2.3 + 7.0));
+      albedo *= 1.0 - .12 * spot;
       float toWall = localLighting.w - abs(p.x - localLighting.x);
       albedo *= mix(.62, 1.0, smoothstep(0.0, 1.1, toWall));
       softShadow = contactShadow(p.xz);
@@ -189,6 +196,16 @@ void main() {
     float fine = noise2(plane * 18.0) * .6 + noise2(plane * 47.0) * .4;
     float fade = 1.0 - smoothstep(.04, .25, fwidth(plane.x * 18.0));
     albedo *= .955 + .06 * cloud + (fine - .5) * .05 * fade;
+    // Usure : traces grises au bas des murs, coulures et taches discrètes.
+    if (abs(normal.y) < .5) {
+      float low = 1.0 - smoothstep(.15, 1.05, p.y);
+      float grime = noise2(plane * vec2(3.0, 1.2)) * noise2(plane * 7.0 + 3.1);
+      albedo *= 1.0 - low * (.035 + .08 * grime);
+      float streak = smoothstep(.62, .9, noise2(vec2(plane.x * 6.0, p.y * .35)));
+      albedo *= 1.0 - .025 * streak * smoothstep(1.0, 3.0, p.y);
+      float stain = smoothstep(.72, .86, noise2(plane * .55 + 11.0));
+      albedo *= 1.0 - .035 * stain;
+    }
     if (abs(normal.y) < .5) softShadow = .76 + .24 * smoothstep(.06, .69, p.y);
   }
 
@@ -253,7 +270,110 @@ function compile(gl, kind, source) {
 }
 
 
-function drawIllustration(pen, x, y, { model, accent, image, aspect }, images) {
+const PALETTES = [
+  ['#1f2a44', '#c8553d', '#f2d0a4', '#588b8b', '#ffd5c2'],
+  ['#2b2d42', '#8d99ae', '#edf2f4', '#ef233c', '#d90429'],
+  ['#264653', '#2a9d8f', '#e9c46a', '#f4a261', '#e76f51'],
+  ['#3d2c2e', '#a26769', '#d5b9b2', '#ece2d0', '#6d2e46'],
+  ['#0b132b', '#1c2541', '#3a506b', '#5bc0be', '#e0e1dd'],
+  ['#e8e1d3', '#c9a66b', '#8c5e3c', '#3c2a21', '#d9c7a7'],
+  ['#f1e9da', '#2e294e', '#541388', '#d90368', '#ffd400'],
+  ['#5f6b5a', '#a3b18a', '#dad7cd', '#3a5a40', '#344e41'],
+];
+
+function seeded(text) {
+  let h = 2166136261;
+  for (const c of String(text)) h = Math.imul(h ^ c.charCodeAt(0), 16777619);
+  return () => {
+    h = Math.imul(h ^ (h >>> 15), 2246822507);
+    h = Math.imul(h ^ (h >>> 13), 3266489909);
+    return ((h ^= h >>> 16) >>> 0) / 4294967296;
+  };
+}
+
+// Compositions abstraites, dans un espace de 213 × 128.
+function drawAbstract(pen, seed) {
+  const rnd = seeded(seed);
+  const pal = PALETTES[Math.floor(rnd() * PALETTES.length)];
+  const pick = () => pal[Math.floor(rnd() * pal.length)];
+  const style = Math.floor(rnd() * 6);
+  pen.fillStyle = pal[0];
+  pen.fillRect(0, 0, 213, 128);
+  if (style === 0) {
+    // Champs de couleur superposés.
+    const bands = 2 + Math.floor(rnd() * 2);
+    for (let i = 0; i < bands; i++) {
+      pen.fillStyle = pal[1 + (i % 4)];
+      pen.globalAlpha = .85;
+      const top = 10 + i * (108 / bands), h = 108 / bands - 8;
+      pen.fillRect(18 + rnd() * 6, top, 177 - rnd() * 8, h);
+    }
+    pen.globalAlpha = 1;
+  } else if (style === 1) {
+    // Grille de lignes noires et aplats primaires.
+    const xs = [0, 40 + rnd() * 40, 120 + rnd() * 40, 213], ys = [0, 30 + rnd() * 30, 80 + rnd() * 20, 128];
+    pen.fillStyle = '#f2efe6';
+    pen.fillRect(0, 0, 213, 128);
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
+      if (rnd() < .35) { pen.fillStyle = ['#d62828', '#f7b801', '#1d3557'][Math.floor(rnd() * 3)]; pen.fillRect(xs[i], ys[j], xs[i + 1] - xs[i], ys[j + 1] - ys[j]); }
+    }
+    pen.fillStyle = '#111';
+    for (const x of xs) pen.fillRect(x - 2, 0, 4, 128);
+    for (const y of ys) pen.fillRect(0, y - 1.5, 213, 3);
+  } else if (style === 2) {
+    // Cercles et traits.
+    for (let i = 0; i < 9; i++) {
+      pen.beginPath();
+      pen.arc(20 + rnd() * 173, 15 + rnd() * 98, 5 + rnd() * 26, 0, Math.PI * 2);
+      pen.fillStyle = pick(); pen.globalAlpha = .55 + rnd() * .4; pen.fill();
+    }
+    pen.globalAlpha = 1; pen.strokeStyle = '#111'; pen.lineWidth = 1.4;
+    for (let i = 0; i < 5; i++) { pen.beginPath(); pen.moveTo(rnd() * 213, rnd() * 128); pen.lineTo(rnd() * 213, rnd() * 128); pen.stroke(); }
+  } else if (style === 3) {
+    // Paysage : ciel, collines, astre.
+    const sky = pen.createLinearGradient(0, 0, 0, 90);
+    sky.addColorStop(0, pal[4]); sky.addColorStop(1, pal[3]);
+    pen.fillStyle = sky; pen.fillRect(0, 0, 213, 128);
+    pen.beginPath(); pen.arc(50 + rnd() * 110, 25 + rnd() * 20, 9 + rnd() * 8, 0, Math.PI * 2); pen.fillStyle = pal[2]; pen.fill();
+    for (let layer = 0; layer < 3; layer++) {
+      pen.beginPath(); pen.moveTo(0, 128);
+      const base = 70 + layer * 16, amp = 12 - layer * 3, f = .02 + rnd() * .03, ph = rnd() * 6;
+      for (let x = 0; x <= 213; x += 4) pen.lineTo(x, base - Math.sin(x * f + ph) * amp);
+      pen.lineTo(213, 128); pen.closePath(); pen.fillStyle = pal[layer % 2 ? 1 : 0]; pen.globalAlpha = .9; pen.fill();
+    }
+    pen.globalAlpha = 1;
+  } else if (style === 4) {
+    // Carrés emboîtés.
+    let w = 140, h = 112, cx = 106, cy = 66;
+    for (let i = 1; i < 5; i++) {
+      pen.fillStyle = pal[i % pal.length];
+      pen.fillRect(cx - w / 2, cy - h / 2, w, h);
+      w *= .72; h *= .72; cy += 5;
+    }
+  } else {
+    // Lignes ondulantes.
+    pen.lineWidth = 2;
+    for (let path = 0; path < 12; path++) {
+      pen.strokeStyle = pal[1 + path % 4];
+      pen.beginPath();
+      const amp = 6 + rnd() * 18, f = .02 + rnd() * .05, ph = rnd() * 6;
+      for (let x = 0; x <= 213; x += 3) {
+        const yy = 10 + path * 9.5 + Math.sin(x * f + ph) * amp;
+        if (x === 0) pen.moveTo(x, yy); else pen.lineTo(x, yy);
+      }
+      pen.stroke();
+    }
+  }
+  // Grain de toile.
+  for (let i = 0; i < 260; i++) {
+    pen.fillStyle = rnd() < .5 ? '#ffffff' : '#000000';
+    pen.globalAlpha = .04 + rnd() * .05;
+    pen.fillRect(rnd() * 213, rnd() * 128, .8 + rnd() * 2.5, .6);
+  }
+  pen.globalAlpha = 1;
+}
+
+function drawIllustration(pen, x, y, { model, accent, image, aspect, seed }, images) {
   pen.save();
   pen.translate(x, y);
   pen.beginPath();
@@ -312,18 +432,7 @@ function drawIllustration(pen, x, y, { model, accent, image, aspect }, images) {
       oval(105 + Math.cos(a) * (15 + i * 1.9), 64 + Math.sin(a) * (14 + i * .9), 1.1 + i % 4, 1 + i % 3, i % 3 ? accent : '#e5c88f');
     }
   } else {
-    pen.strokeStyle = accent;
-    pen.lineWidth = 1.3;
-    for (let path = 0; path < 7; path++) {
-      pen.beginPath();
-      for (let i = 0; i <= 160; i++) {
-        const phase = i / 160;
-        const height = 64 + Math.sin(i * (.053 + phase * .095) + path * .6) * (3 + 25 * phase) + (path - 3) * 4.8;
-        if (i === 0) pen.moveTo(24, height);
-        else pen.lineTo(24 + i, height);
-      }
-      pen.stroke();
-    }
+    drawAbstract(pen, seed ?? model);
   }
   pen.restore();
 }

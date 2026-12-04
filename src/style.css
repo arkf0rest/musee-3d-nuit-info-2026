@@ -149,3 +149,23 @@ dialog p { line-height: 1.56; }
 .catalog-image img { display: block; max-width: 100%; max-height: 12rem; border-radius: .2rem; }
 .catalog-image figcaption { margin-top: .3rem; font-size: .79rem; }
 
+
+/* Mini-carte et progression du parcours */
+.minimap { position: absolute; top: 1rem; right: 1rem; width: 11.5rem; height: 11.5rem; border-radius: .4rem;
+  background: #15120fa6; border: 1px solid #ffffff33; backdrop-filter: blur(4px); pointer-events: none; cursor: default; }
+.progress { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; display: flex; gap: .9rem;
+  width: min(46rem, calc(100% - 2rem)); padding: .55rem .9rem; border-radius: .4rem;
+  background: #15120fb3; border: 1px solid #ffffff2b; backdrop-filter: blur(4px); pointer-events: auto; }
+.progress-room { flex: var(--grow, 1); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; min-width: 0; opacity: .7; }
+.progress-room.is-current { opacity: 1; }
+.progress-label { font: 500 .68rem "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #f5f0e5; }
+.progress-room.is-current .progress-label { color: #f0cb82; }
+.progress-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: .7rem; min-width: 0; }
+.progress-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #ffffff40; }
+.progress-dot { position: relative; width: .34rem; height: .34rem; border-radius: 50%; background: #ffffff55; flex: none; }
+.progress-dot.is-seen { background: #f0cb82; box-shadow: 0 0 .35rem #f0cb82aa; }
+.progress-count { font: .66rem "Helvetica Neue", Inter, Arial, sans-serif; color: #d9d2c4; font-variant-numeric: tabular-nums; }
+@media (max-width: 42rem) {
+  .minimap { width: 7.5rem; height: 7.5rem; }
+  .progress { flex-direction: column; gap: .3rem; bottom: 4.2rem; }
+}

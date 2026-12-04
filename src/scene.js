@@ -3,7 +3,23 @@ import { sculpture } from './sculptures.js';
 
 const WHITE = '#e3dccd';
 const TRIM = '#ece7dc';
-const WOOD = '#5a4330';
+const WOOD = '#36261a';
+
+// Styles de cadre : couleur, matériau, largeur de baguette, épaisseur, passe-partout.
+const FRAMES = [
+  { color: '#8a6a35', surface: 6, border: .13, depth: .09, mat: '#efe9db', matBorder: .09 },
+  { color: '#161514', surface: 0, border: .035, depth: .05, mat: '#f7f5ef', matBorder: .16 },
+  { color: '#4a3324', surface: 2, border: .09, depth: .07, mat: null, matBorder: 0 },
+  { color: '#b39370', surface: 2, border: .06, depth: .06, mat: '#f1ece2', matBorder: .07 },
+  { color: '#bdbcb7', surface: 3, border: .03, depth: .045, mat: null, matBorder: 0 },
+  { color: '#2b2622', surface: 2, border: .11, depth: .08, mat: '#e7dfcf', matBorder: .05 },
+];
+
+function hashString(text) {
+  let h = 0;
+  for (const c of String(text)) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h;
+}
 
 const faces = [
   [[0, 0, -1], [1, 0, 0], [0, -1, 0]],
@@ -192,6 +208,59 @@ function buildChunk(id, area, detail) {
     contacts.push({ x, z, width: swap ? depth : length, depth: swap ? length : depth });
   }
 
+  function plant(x, z, seed = 1) {
+    orient(x, 0, z, seed);
+    box(0, .32, 0, .5, .64, .5, '#2d2b29', { solid: true });
+    box(0, .655, 0, .52, .03, .52, '#3a3734');
+    box(0, .62, 0, .44, .03, .44, '#2a1e14');
+    let r = hashString('plante' + seed) / 4294967296;
+    const next = () => (r = (r * 9301 + 49297) % 233280 / 233280);
+    for (let i = 0; i < 16; i++) {
+      const a = i / 16 * Math.PI * 2 + next() * .4;
+      const reach = .35 + next() * .4, top = 1.1 + next() * .9;
+      const base = [Math.cos(a) * .05, .64, Math.sin(a) * .05];
+      const tip = [Math.cos(a) * reach, top, Math.sin(a) * reach];
+      const side = [-Math.sin(a) * .11, 0, Math.cos(a) * .11];
+      const mid = [(base[0] + tip[0]) * .55, (base[1] + tip[1]) * .55 + .12, (base[2] + tip[2]) * .55];
+      const left = [mid[0] + side[0], mid[1], mid[2] + side[2]], right = [mid[0] - side[0], mid[1], mid[2] - side[2]];
+      const green = ['#2f4a2b', '#3b5c33', '#466b3a', '#2a4227'][i % 4];
+      const n = [Math.cos(a) * .3, .95, Math.sin(a) * .3];
+      triangle([base, left, tip], n, green, 0);
+      triangle([base, tip, right], n, green, 0);
+      triangle([base, tip, left], n.map(v => -v), green, 0);
+      triangle([base, right, tip], n.map(v => -v), green, 0);
+    }
+    transform = null;
+    contacts.push({ x, z, width: .5, depth: .5 });
+  }
+
+  // Escalier monumental contre le mur nord du hall, de part et d'autre de la porte, avec palier au-dessus.
+  function staircase() {
+    const { minX, maxX, minZ } = area;
+    const landingH = 4.55, depth = 1.8, z = minZ + .12 + depth / 2;
+    const steps = 18, rise = landingH / steps, run = (maxX - 3.3) / steps;
+    for (const side of [-1, 1]) {
+      for (let i = 0; i < steps; i++) {
+        const top = (i + 1) * rise;
+        const xi = side * (Math.abs(side === -1 ? minX : maxX) - (i + .5) * run);
+        box(xi, top / 2, z, run + .002, top, depth, '#a39a8c', { solid: true });
+        box(xi, top + .025, z + .02, run + .03, .05, depth + .03, '#3a2a1d', { surface: oak });
+      }
+      // Garde-corps vitré le long de la volée.
+      const x0 = side * Math.abs(side === -1 ? minX : maxX), x1 = side * 3.3, zr = z + depth / 2 + .02;
+      quad([[x0, .9, zr], [x1, landingH + .9, zr], [x1, landingH + .05, zr], [x0, .05, zr]],
+        [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#a9c0c4', 0, glass);
+      quad([[x0, .95, zr + .01], [x1, landingH + .95, zr + .01], [x1, landingH + .9, zr + .01], [x0, .9, zr + .01]],
+        [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#1d1b19', 0, metal);
+    }
+    box(0, landingH - .15, z, 6.6, .3, depth, '#a39a8c');
+    box(0, landingH + .015, z + .02, 6.62, .03, depth + .02, '#3a2a1d', { surface: oak });
+    quad([[-3.3, landingH + .9, z + depth / 2 + .02], [3.3, landingH + .9, z + depth / 2 + .02],
+      [3.3, landingH + .05, z + depth / 2 + .02], [-3.3, landingH + .05, z + depth / 2 + .02]],
+      [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#a9c0c4', 0, glass);
+    box(0, landingH + .93, z + depth / 2 + .03, 6.6, .05, .05, '#1d1b19', { surface: metal });
+  }
+
   function display(exhibit, room) {
     const { width: w, depth: d } = exhibit.dimensions;
     const { x, y, z } = exhibit.position;
@@ -200,13 +269,26 @@ function buildChunk(id, area, detail) {
     const title = exhibit.title;
     const caption = exhibit.year + (exhibit.importance === 4 ? ' • PIÈCE MAÎTRESSE' : '');
     if (exhibit.furniture === 'tableau') {
-      const h = exhibit.dimensions.height * .69;
-      box(0, .18, 0, w, h, .06, '#c9c9c5', { surface: metal, solid: true });
-      box(0, .18, .031, w - .06, h - .06, .012, '#fbfbf9');
-      sign(0, .18, .04, w - .25, h - .24, title, caption, true, { model: exhibit.model, accent,
-        image: exhibit.image, aspect: (w - .25) / (h - .24) });
-      sign(-w / 2 + .34, .18 - h / 2 - .2, -.095, .64, .16, title, caption);
-      targets.push({ exhibit, bounds: volume([0, .08, .02], [w / 2 + .035, h / 2 + .25, .16]) });
+      const h = exhibit.dimensions.height;
+      const style = FRAMES[hashString(exhibit.id) % FRAMES.length];
+      const cy = .18;
+      box(0, cy, 0, w, h, style.depth, style.color, { surface: style.surface, solid: true });
+      const innerW = w - 2 * style.border, innerH = h - 2 * style.border;
+      if (style.mat) box(0, cy, style.depth / 2 - .004, innerW, innerH, .01, style.mat);
+      const artW = innerW - 2 * style.matBorder, artH = innerH - 2 * style.matBorder;
+      sign(0, cy, style.depth / 2 + .003, artW, artH, title, caption, true, { model: exhibit.model, accent,
+        image: exhibit.image, aspect: artW / artH, seed: exhibit.id });
+      // Petit cartel discret, en bas à droite du cadre.
+      box(w / 2 - .08, cy - h / 2 - .2, -.1, .15, .09, .008, '#eee8da');
+      // Halo chaud du spot sur le mur, et le spot lui-même au plafond.
+      quad([[-w / 2 - .55, cy - h / 2 - .45, -.105], [w / 2 + .55, cy - h / 2 - .45, -.105],
+        [w / 2 + .45, cy + h / 2 + .65, -.105], [-w / 2 - .45, cy + h / 2 + .65, -.105]],
+        [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#fff1d2', 0, glass);
+      const ceiling = room.dimensions.height - exhibit.position.y;
+      box(0, ceiling - .2, 1.35, .025, .4, .025, '#2a2826', { surface: metal });
+      box(0, ceiling - .48, 1.3, .14, .2, .2, '#2a2826', { surface: metal });
+      box(0, ceiling - .5, 1.19, .1, .1, .012, '#fff6e2', { glow: .9 });
+      targets.push({ exhibit, bounds: volume([0, cy, .02], [w / 2 + .035, h / 2 + .1, .16]) });
     } else {
       const suspended = exhibit.furniture === 'suspendue';
       const main = exhibit.importance === 4;
@@ -294,6 +376,7 @@ function buildChunk(id, area, detail) {
     }
     for (const p of detail.partitions ?? []) partition(p, detail);
     for (const b of detail.benches ?? []) bench(detail.position.x + b.x, detail.position.z + b.z, b.rotation);
+    for (const [i, pl] of (detail.plants ?? []).entries()) plant(detail.position.x + pl.x, detail.position.z + pl.z, i + 1);
     for (const exhibit of detail.exhibits) display(exhibit, detail);
     // Plaque de retour, au-dessus de la porte, côté salle.
     const inward = { north: 0, south: Math.PI, west: Math.PI / 2, east: -Math.PI / 2 }[door.side];
@@ -320,8 +403,10 @@ function buildChunk(id, area, detail) {
     orient(x, 0, maxZ - .13, Math.PI);
     sign(0, 3.4, 0, 5.2, 1.3, 'Les réussites de l’Humanité', layout.period + ' · trois salles à explorer', 'wall');
     transform = null;
-    bench(-4.2, 2.5);
-    bench(4.2, 2.5);
+    staircase();
+    bench(-4.2, 3);
+    bench(4.2, 3);
+    for (const [i, [px, pz]] of [[-8.3, 9.3], [8.3, 9.3], [-8.3, 2.6], [8.3, 2.6]].entries()) plant(px, pz, i + 7);
     orient(x, 0, maxZ - .14, Math.PI);
     transform = null;
   }
@@ -334,11 +419,33 @@ function buildChunk(id, area, detail) {
 
 export function createScene() {
   const hall = buildChunk('hall', layout.hall);
-  const rooms = layout.rooms.map(room => buildChunk(room.id, roomBounds(room), room));
-  const all = [hall, ...rooms];
+  const rooms = new Map();
+  const roomChunk = room => {
+    if (!rooms.has(room.id)) rooms.set(room.id, buildChunk(room.id, roomBounds(room), room));
+    return rooms.get(room.id);
+  };
+  const doorOf = room => {
+    const r = roomBounds(room), { side, center } = room.door;
+    return side === 'east' ? [r.maxX, r.minZ + center] : side === 'west' ? [r.minX, r.minZ + center]
+      : side === 'south' ? [r.minX + center, r.maxZ] : [r.minX + center, r.minZ];
+  };
   return {
-    nearby() {
-      return all;
+    // Ne garde que la salle où l'on se trouve, et ce qui est visible par une porte proche.
+    nearby(x, z) {
+      const inside = layout.rooms.find(room => {
+        const r = roomBounds(room);
+        return x > r.minX && x < r.maxX && z > r.minZ && z < r.maxZ;
+      });
+      if (inside) {
+        const [dx, dz] = doorOf(inside);
+        return Math.hypot(x - dx, z - dz) < 8 ? [roomChunk(inside), hall] : [roomChunk(inside)];
+      }
+      const active = [hall];
+      for (const room of layout.rooms) {
+        const [dx, dz] = doorOf(room);
+        if (Math.hypot(x - dx, z - dz) < 12.5) active.push(roomChunk(room));
+      }
+      return active;
     },
   };
 }
