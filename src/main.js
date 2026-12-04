@@ -15,7 +15,7 @@ const camera = { ...entrance };
 const scene = createScene();
 const source = document.querySelector('#cartel-source');
 let activeChunks = [];
-const hud = createHud({ minimap: document.querySelector('#minimap'), progress: document.querySelector('#progress') });
+const hud = createHud({ sidebar: document.querySelector('#sidebar'), progress: document.querySelector('#progress'), travel: position => travel(position) });
 const loadedImages = new Map();
 const requestedImages = new Set();
 
@@ -67,7 +67,7 @@ const touchInput = matchMedia('(any-pointer: coarse)');
 function describeControls() {
   controls.textContent = touchInput.matches
     ? 'Maintenir une flèche pour marcher · Glisser pour regarder · Toucher une œuvre pour lire'
-    : 'ZQSD, WASD ou ↑ ↓ pour marcher · Glisser ou ← → pour regarder · E pour lire';
+    : 'ZQSD, WASD ou ↑ ↓ pour marcher · Glisser ou ← → pour regarder · E pour lire · N pour l’œuvre suivante';
 }
 touchInput.addEventListener('change', describeControls);
 describeControls();
@@ -149,6 +149,11 @@ function draw(time) {
 canvas.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || dialog.open) return;
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (key === 'n') {
+    event.preventDefault();
+    document.querySelector('#side-next').click();
+    return;
+  }
   if (key === 'e' || key === 'Enter') {
     event.preventDefault();
     showCartel(targeted);

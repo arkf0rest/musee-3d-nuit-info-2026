@@ -37,6 +37,7 @@ function buildChunk(id, area, detail) {
   const colors = new Map();
   const signs = [];
   const contacts = [];
+  const spots = [];
   const plaster = 0;
   const stone = 1;
   const oak = 2;
@@ -142,6 +143,7 @@ function buildChunk(id, area, detail) {
 
   function wall(x, z, width, depth, height, color, accent) {
     box(x, height / 2, z, width, height, depth, WHITE, { solid: true });
+    contacts.push({ x, z, width, depth });
     skirting(x, z, width, depth);
   }
 
@@ -150,6 +152,7 @@ function buildChunk(id, area, detail) {
     const along = p.along === 'x';
     const w = along ? p.length : p.thickness, d = along ? p.thickness : p.length;
     box(x, p.height / 2, z, w, p.height, d, WHITE, { solid: true });
+    contacts.unshift({ x, z, width: w, depth: d });
     box(x, p.height + .015, z, w + .02, .03, d + .02, TRIM);
     skirting(x, z, w, d);
   }
@@ -210,28 +213,16 @@ function buildChunk(id, area, detail) {
 
   function plant(x, z, seed = 1) {
     orient(x, 0, z, seed);
-    box(0, .32, 0, .5, .64, .5, '#2d2b29', { solid: true });
-    box(0, .655, 0, .52, .03, .52, '#3a3734');
-    box(0, .62, 0, .44, .03, .44, '#2a1e14');
-    let r = hashString('plante' + seed) / 4294967296;
-    const next = () => (r = (r * 9301 + 49297) % 233280 / 233280);
-    for (let i = 0; i < 16; i++) {
-      const a = i / 16 * Math.PI * 2 + next() * .4;
-      const reach = .35 + next() * .4, top = 1.1 + next() * .9;
-      const base = [Math.cos(a) * .05, .64, Math.sin(a) * .05];
-      const tip = [Math.cos(a) * reach, top, Math.sin(a) * reach];
-      const side = [-Math.sin(a) * .11, 0, Math.cos(a) * .11];
-      const mid = [(base[0] + tip[0]) * .55, (base[1] + tip[1]) * .55 + .12, (base[2] + tip[2]) * .55];
-      const left = [mid[0] + side[0], mid[1], mid[2] + side[2]], right = [mid[0] - side[0], mid[1], mid[2] - side[2]];
-      const green = ['#2f4a2b', '#3b5c33', '#466b3a', '#2a4227'][i % 4];
-      const n = [Math.cos(a) * .3, .95, Math.sin(a) * .3];
-      triangle([base, left, tip], n, green, 0);
-      triangle([base, tip, right], n, green, 0);
-      triangle([base, tip, left], n.map(v => -v), green, 0);
-      triangle([base, right, tip], n.map(v => -v), green, 0);
-    }
+    box(0, .3, 0, .48, .6, .48, '#3b3936', { solid: true });
+    box(0, .61, 0, .52, .04, .52, '#46433f');
+    box(0, .6, 0, .42, .02, .42, '#2a1e14');
     transform = null;
-    contacts.push({ x, z, width: .5, depth: .5 });
+    for (let k = 0; k < 3; k++) {
+      orient(x, 0, z, seed * 1.7 + k * Math.PI / 3);
+      sign(0, .6 + .85, 0, 1.4, 1.7, 'p' + seed, '', 'plant');
+      transform = null;
+    }
+    contacts.push({ x, z, width: .6, depth: .6 });
   }
 
   // Escalier monumental contre le mur nord du hall, de part et d'autre de la porte, avec palier au-dessus.
@@ -281,9 +272,7 @@ function buildChunk(id, area, detail) {
       // Petit cartel discret, en bas à droite du cadre.
       box(w / 2 - .08, cy - h / 2 - .2, -.1, .15, .09, .008, '#eee8da');
       // Halo chaud du spot sur le mur, et le spot lui-même au plafond.
-      quad([[-w / 2 - .55, cy - h / 2 - .45, -.105], [w / 2 + .55, cy - h / 2 - .45, -.105],
-        [w / 2 + .45, cy + h / 2 + .65, -.105], [-w / 2 - .45, cy + h / 2 + .65, -.105]],
-        [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#fff1d2', 0, glass);
+      spots.push({ x: room.position.x + x, y: y + cy, z: room.position.z + z, yaw: exhibit.rotation });
       const ceiling = room.dimensions.height - exhibit.position.y;
       box(0, ceiling - .2, 1.35, .025, .4, .025, '#2a2826', { surface: metal });
       box(0, ceiling - .48, 1.3, .14, .2, .2, '#2a2826', { surface: metal });
@@ -413,7 +402,7 @@ function buildChunk(id, area, detail) {
   const verticesAll = new Float32Array(vertices.length + glassVertices.length);
   verticesAll.set(vertices);
   verticesAll.set(glassVertices, vertices.length);
-  return { id, area, vertices: verticesAll, opaqueCount: vertices.length / 13, solids, targets, signs, contacts,
+  return { id, area, vertices: verticesAll, opaqueCount: vertices.length / 13, solids, targets, signs, contacts, spots,
     light: detail?.lighting ?? { height: height - .65, ambient: .82 } };
 }
 

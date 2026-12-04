@@ -150,22 +150,52 @@ dialog p { line-height: 1.56; }
 .catalog-image figcaption { margin-top: .3rem; font-size: .79rem; }
 
 
-/* Mini-carte et progression du parcours */
-.minimap { position: absolute; top: 1rem; right: 1rem; width: 11.5rem; height: 11.5rem; border-radius: .4rem;
-  background: #15120fa6; border: 1px solid #ffffff33; backdrop-filter: blur(4px); pointer-events: none; cursor: default; }
-.progress { position: absolute; left: 50%; bottom: 1rem; translate: -50% 0; display: flex; gap: .9rem;
-  width: min(46rem, calc(100% - 2rem)); padding: .55rem .9rem; border-radius: .4rem;
-  background: #15120fb3; border: 1px solid #ffffff2b; backdrop-filter: blur(4px); pointer-events: auto; }
-.progress-room { flex: var(--grow, 1); display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: .5rem; min-width: 0; opacity: .7; }
-.progress-room.is-current { opacity: 1; }
-.progress-label { font: 500 .68rem "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .18em; text-transform: uppercase; color: #f5f0e5; }
-.progress-room.is-current .progress-label { color: #f0cb82; }
-.progress-track { position: relative; display: flex; justify-content: space-between; align-items: center; height: .7rem; min-width: 0; }
-.progress-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 1px; background: #ffffff40; }
-.progress-dot { position: relative; width: .34rem; height: .34rem; border-radius: 50%; background: #ffffff55; flex: none; }
-.progress-dot.is-seen { background: #f0cb82; box-shadow: 0 0 .35rem #f0cb82aa; }
-.progress-count { font: .66rem "Helvetica Neue", Inter, Arial, sans-serif; color: #d9d2c4; font-variant-numeric: tabular-nums; }
-@media (max-width: 42rem) {
-  .minimap { width: 7.5rem; height: 7.5rem; }
-  .progress { flex-direction: column; gap: .3rem; bottom: 4.2rem; }
+/* Barre latérale et progression du parcours */
+.sidebar { position: absolute; top: .75rem; right: .75rem; bottom: .75rem; width: 16rem; display: flex; flex-direction: column; gap: .55rem;
+  padding: .9rem .9rem .8rem; border-radius: .45rem; background: #14110ec2; border: 1px solid #ffffff26; backdrop-filter: blur(8px);
+  color: #f5f0e5; transition: translate .35s ease, opacity .35s ease; z-index: 2; }
+.sidebar.is-collapsed { translate: calc(100% + .75rem) 0; }
+.side-toggle { position: absolute; left: -2.1rem; top: .4rem; width: 1.8rem; height: 2.4rem; padding: 0; border-radius: .35rem 0 0 .35rem;
+  background: #14110ec2; border: 1px solid #ffffff26; border-right: 0; font-size: 1.1rem; }
+.side-kicker { font: 500 .62rem "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .22em; text-transform: uppercase; color: #bfb6a6; }
+.sidebar h2 { font: 400 1.5rem var(--serif); margin-top: -.2rem; }
+.side-description { font-size: .78rem; line-height: 1.45; color: #d6cfc1; }
+.minimap { width: 100%; height: 10.5rem; flex: none; border-radius: .3rem; background: #0b0a09a6; border: 1px solid #ffffff1f; pointer-events: none; cursor: default; }
+.side-next { justify-content: space-between; width: 100%; white-space: nowrap; background: #ffffff0f; color: #fff; border-color: #ffffff4d; font-weight: 500; font-size: .78rem; letter-spacing: .02em; }
+.side-next:hover { background: #ffffff1f; border-color: #ffffff99; }
+.side-next::after { content: '→'; margin-left: .4rem; }
+.side-next span { font-weight: 400; font-size: .72rem; max-width: 9rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; opacity: .8; }
+.side-list { flex: 1; min-height: 0; overflow: auto; margin: 0; padding: 0; list-style: none; scrollbar-width: thin; }
+.side-list button { display: grid; grid-template-columns: 3.3rem 1fr; gap: .4rem; width: 100%; text-align: left; justify-content: stretch;
+  border: 0; border-bottom: 1px solid #ffffff14; border-radius: 0; padding: .42rem .2rem; font-size: .76rem; line-height: 1.3; }
+.side-list button:hover { background: #ffffff12; }
+.side-year { color: #bfb6a6; font-variant-numeric: tabular-nums; }
+.side-list .is-seen .side-year { color: #f0cb82; }
+.side-list .is-seen .side-year::after { content: ' ✓'; }
+.progress { position: absolute; left: 0; right: 17.5rem; bottom: 0; display: flex; gap: 1.6rem;
+  padding: 2.4rem 1.6rem 1rem; background: linear-gradient(to top, #0a0908cc, #0a090866 55%, transparent);
+  border-radius: 0 0 0 .35rem; pointer-events: none; }
+.sidebar.is-collapsed ~ .progress { right: 0; }
+.progress-room { flex: var(--grow, 1); display: grid; grid-template-columns: 1fr auto; grid-template-areas: "label count" "track track";
+  row-gap: .45rem; min-width: 0; padding: 0; border: 0; background: none; text-align: left; pointer-events: auto; cursor: pointer; }
+.progress-room:hover { background: none; }
+.progress-room:hover .progress-label { color: #fff; }
+.progress-label { grid-area: label; font: 500 .64rem "Helvetica Neue", Inter, Arial, sans-serif; letter-spacing: .26em;
+  text-transform: uppercase; color: #ffffff8c; transition: color .3s; }
+.progress-room.is-current .progress-label { color: #fff; }
+.progress-room.is-current .progress-label::before { content: ''; display: inline-block; width: .38rem; height: .38rem; margin-right: .55rem;
+  border-radius: 50%; background: #fff; box-shadow: 0 0 0 .2rem #ffffff2e; vertical-align: .08rem; }
+.progress-count { grid-area: count; font: 300 .66rem "Helvetica Neue", Inter, Arial, sans-serif; color: #ffffff80; font-variant-numeric: tabular-nums; letter-spacing: .06em; }
+.progress-track { grid-area: track; position: relative; display: flex; justify-content: space-between; align-items: center; height: .55rem; min-width: 0; }
+.progress-track::before, .progress-track::after { content: ''; position: absolute; left: 0; top: 50%; height: 1px; translate: 0 -50%; }
+.progress-track::before { right: 0; background: #ffffff33; }
+.progress-track::after { width: var(--done, 0%); height: 2px; background: linear-gradient(90deg, #ffffffb3, #fff); transition: width .6s ease; }
+.progress-dot { position: relative; z-index: 1; width: 1px; height: .3rem; background: #ffffff59; flex: none; transition: height .3s, background .3s; }
+.progress-dot.is-seen { height: .55rem; background: #fff; box-shadow: none; }
+.progress-room.is-complete .progress-count { color: #fff; }
+@media (max-width: 52rem) {
+  .sidebar { width: 13rem; }
+  .progress { right: 14.5rem; flex-direction: column; gap: .2rem; }
+  .side-list { display: none; }
 }
+.room { display: none; }

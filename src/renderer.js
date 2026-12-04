@@ -38,7 +38,9 @@ precision highp float;
 uniform vec3 eye;
 uniform sampler2D plaqueAtlas;
 uniform sampler2D marbleMap;
-uniform vec4 floorContacts[16];
+uniform vec4 floorContacts[32];
+uniform vec4 spots[40];
+uniform int spotCount;
 uniform int contactCount;
 uniform vec4 localLighting;
 in vec3 worldPosition;
@@ -75,7 +77,7 @@ float contactShadow(vec2 position) {
   for (int i = 0; i < contactCount; i++) {
     vec4 contact = floorContacts[i];
     vec2 gap = max(abs(position - contact.xy) - contact.zw, 0.0);
-    occlusion *= mix(.45, 1.0, smoothstep(0.0, .65, length(gap)));
+    occlusion *= mix(.5, 1.0, smoothstep(0.0, .8, length(gap)));
   }
   return occlusion;
 }
@@ -186,8 +188,6 @@ void main() {
       albedo *= 1.0 + .25 * scratch * detail;
       float spot = smoothstep(.78, .9, noise2(p.xz * 2.3 + 7.0));
       albedo *= 1.0 - .12 * spot;
-      float toWall = localLighting.w - abs(p.x - localLighting.x);
-      albedo *= mix(.62, 1.0, smoothstep(0.0, 1.1, toWall));
       softShadow = contactShadow(p.xz);
     }
   } else if (surface == 0) {
@@ -220,6 +220,21 @@ void main() {
   vec3 light = vec3(localLighting.z * vec3(1., .98, .93)) + vec3(.16, .17, .16) * key
     + vec3(.43, .37, .28) * direct + vec3(.21, .18, .12) * cove;
   vec3 linearAlbedo = pow(max(albedo, vec3(0.0)), vec3(2.2));
+  // Projecteurs : un cône de lumière chaude par tableau, depuis le plafond.
+  vec3 spotLight = vec3(0.0);
+  for (int i = 0; i < spotCount; i++) {
+    vec4 s = spots[i];
+    vec2 outward = vec2(sin(s.w), cos(s.w));
+    vec3 fixture = vec3(s.x + outward.x * 1.3, localLighting.y + .1, s.z + outward.y * 1.3);
+    vec3 target = vec3(s.x, s.y, s.z);
+    vec3 toLight = fixture - p;
+    float dist = length(toLight);
+    vec3 beam = normalize(target - fixture);
+    float cone = smoothstep(.935, .985, dot(-toLight / dist, beam));
+    float facing = max(dot(normal, toLight / dist), 0.0);
+    spotLight += vec3(1.0, .86, .66) * cone * facing * 1.25 / (1.0 + dist * dist * .012);
+  }
+  light = light * .72 + spotLight;
   vec3 lit = linearAlbedo * light * softShadow * EXPOSURE;
   bool reflectiveMetal = surface == 3 || surface == 6;
   if (reflectiveMetal || polished) {
@@ -373,6 +388,82 @@ function drawAbstract(pen, seed) {
   pen.globalAlpha = 1;
 }
 
+// Plante en pot, dessinée en mètres (1,1 m × 1,7 m), fond transparent.
+function drawPlant(pen, x, y, seed) {
+  const rnd = seeded('plante-' + seed);
+  const W = 1.4, H = 1.7;
+  pen.save();
+  pen.translate(x, y);
+  pen.beginPath();
+  pen.rect(0, 0, 512, 128);
+  pen.clip();
+  pen.clearRect(0, 0, 512, 128);
+  pen.scale(512 / W, 128 / H);
+  const species = Math.floor(rnd() * 2);
+  const baseX = W / 2, baseY = H;
+  const greens = [['#1f3b1c', '#3f6b30', '#6f9a4e'], ['#1d3320', '#356039', '#5f8f55'], ['#2a3f1a', '#4c6e2a', '#86a650']];
+  // Tiges.
+  pen.strokeStyle = '#3b3a22';
+  pen.lineWidth = .012;
+  const tips = [];
+  const count = species === 0 ? 12 : 14;
+  for (let i = 0; i < count; i++) {
+    const tx = baseX + (rnd() - .5) * 1.25;
+    const ty = .08 + rnd() * (species === 0 ? .8 : .55);
+    tips.push([tx, ty]);
+    pen.beginPath();
+    pen.moveTo(baseX + (rnd() - .5) * .06, baseY);
+    pen.quadraticCurveTo(baseX + (tx - baseX) * .2, (ty + baseY) / 2, tx, ty);
+    pen.stroke();
+  }
+  const leaf = (cx, cy, len, wid, angle, tones, back) => {
+    pen.save();
+    pen.translate(cx, cy);
+    pen.rotate(angle);
+    const g = pen.createLinearGradient(0, -wid, len * .3, wid);
+    g.addColorStop(0, back ? tones[0] : tones[2]);
+    g.addColorStop(.55, tones[1]);
+    g.addColorStop(1, tones[0]);
+    pen.fillStyle = g;
+    pen.beginPath();
+    pen.moveTo(0, 0);
+    pen.bezierCurveTo(len * .25, -wid, len * .75, -wid * .9, len, 0);
+    pen.bezierCurveTo(len * .75, wid * .9, len * .25, wid, 0, 0);
+    pen.fill();
+    // Nervure centrale et secondaires.
+    pen.strokeStyle = back ? '#2a3a22aa' : '#a9c48a99';
+    pen.lineWidth = wid * .08;
+    pen.beginPath(); pen.moveTo(0, 0); pen.lineTo(len * .95, 0); pen.stroke();
+    pen.lineWidth = wid * .04;
+    for (let k = 1; k < 6; k++) {
+      const t = k / 6 * len;
+      pen.beginPath(); pen.moveTo(t, 0); pen.lineTo(t + len * .1, -wid * .6); pen.stroke();
+      pen.beginPath(); pen.moveTo(t, 0); pen.lineTo(t + len * .1, wid * .6); pen.stroke();
+    }
+    // Reflet.
+    pen.fillStyle = '#ffffff1f';
+    pen.beginPath();
+    pen.ellipse(len * .45, -wid * .3, len * .25, wid * .18, 0, 0, Math.PI * 2);
+    pen.fill();
+    pen.restore();
+  };
+  // Feuilles de l'arrière vers l'avant : les plus sombres d'abord.
+  const leaves = species === 0 ? 110 : 120;
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = 0; i < leaves / 2; i++) {
+      const [tx, ty] = tips[Math.floor(rnd() * tips.length)];
+      const t = .25 + rnd() * .75;
+      const cx = baseX + (tx - baseX) * t + (rnd() - .5) * .08;
+      const cy = baseY + (ty - baseY) * t + (rnd() - .5) * .06;
+      const tones = greens[Math.floor(rnd() * greens.length)];
+      const angle = Math.atan2(ty - baseY, tx - baseX) + (rnd() - .5) * 1.6;
+      if (species === 0) leaf(cx, cy, .17 + rnd() * .12, .075 + rnd() * .035, angle, tones, pass === 0);
+      else leaf(cx, cy, .3 + rnd() * .2, .03 + rnd() * .014, angle + (rnd() - .5) * .6, tones, pass === 0);
+    }
+  }
+  pen.restore();
+}
+
 function drawIllustration(pen, x, y, { model, accent, image, aspect, seed }, images) {
   pen.save();
   pen.translate(x, y);
@@ -453,6 +544,10 @@ function uploadSigns(gl, signs, images) {
     const y = Math.floor(index / 2) * 128;
     if (illustration) {
       drawIllustration(pen, x, y, illustration, images);
+      continue;
+    }
+    if (dark === 'plant') {
+      drawPlant(pen, x, y, title);
       continue;
     }
     const sans = '"Helvetica Neue", Inter, Arial, sans-serif';
@@ -538,6 +633,8 @@ export function createRenderer(canvas, marbleImage, images) {
   const localLighting = gl.getUniformLocation(program, 'localLighting');
   const contactCount = gl.getUniformLocation(program, 'contactCount');
   const floorContacts = gl.getUniformLocation(program, 'floorContacts[0]');
+  const spotUniform = gl.getUniformLocation(program, 'spots[0]');
+  const spotCount = gl.getUniformLocation(program, 'spotCount');
   const meshes = new Map();
   const components = 13;
   const stride = components * Float32Array.BYTES_PER_ELEMENT;
@@ -554,9 +651,10 @@ export function createRenderer(canvas, marbleImage, images) {
       gl.enableVertexAttribArray(index);
       gl.vertexAttribPointer(index, size, gl.FLOAT, false, stride, offset * Float32Array.BYTES_PER_ELEMENT);
     }
-    const contactData = new Float32Array(contacts.slice(0, 16).flatMap(
+    const contactData = new Float32Array(contacts.slice(0, 32).flatMap(
       ({ x, z, width, depth }) => [x, z, width / 2, depth / 2]));
-    const gpu = { chunk, texture, buffer, vao, contactData };
+    const spotData = new Float32Array((chunk.spots ?? []).slice(0, 40).flatMap(({ x, y, z, yaw }) => [x, y, z, yaw]));
+    const gpu = { chunk, texture, buffer, vao, contactData, spotData };
     meshes.set(chunk.id, gpu);
     return gpu;
   }
@@ -601,6 +699,8 @@ export function createRenderer(canvas, marbleImage, images) {
         gl.uniform4f(localLighting, area.minX + halfWidth, light.height, light.ambient, halfWidth);
         gl.uniform1i(contactCount, gpu.contactData.length / 4);
         if (gpu.contactData.length) gl.uniform4fv(floorContacts, gpu.contactData);
+        gl.uniform1i(spotCount, gpu.spotData.length / 4);
+        if (gpu.spotData.length) gl.uniform4fv(spotUniform, gpu.spotData);
         gl.bindTexture(gl.TEXTURE_2D, gpu.texture);
         gl.bindVertexArray(gpu.vao);
         gl.drawArrays(gl.TRIANGLES, 0, opaqueCount);
