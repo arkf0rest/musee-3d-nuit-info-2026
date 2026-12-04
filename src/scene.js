@@ -144,6 +144,7 @@ function buildChunk(id, area, detail) {
       box(side * (width / 2 + .14), height / 2, 0, .28, height, .46, WHITE, { solid: true });
     }
     box(0, height + .22, 0, width + .56, .44, .46, WHITE);
+    if (title) sign(0, height + .95, .13, 2.6, .65, title, caption, 'wall');
     if (labelSide !== 1) orient(x, 0, z, angle + Math.PI);
     transform = null;
   }
@@ -204,6 +205,7 @@ function buildChunk(id, area, detail) {
       box(0, .18, .031, w - .06, h - .06, .012, '#fbfbf9');
       sign(0, .18, .04, w - .25, h - .24, title, caption, true, { model: exhibit.model, accent,
         image: exhibit.image, aspect: (w - .25) / (h - .24) });
+      sign(-w / 2 + .34, .18 - h / 2 - .2, -.095, .64, .16, title, caption);
       targets.push({ exhibit, bounds: volume([0, .08, .02], [w / 2 + .035, h / 2 + .25, .16]) });
     } else {
       const suspended = exhibit.furniture === 'suspendue';
@@ -298,8 +300,9 @@ function buildChunk(id, area, detail) {
     const s = sides[door.side];
     const along = s.from + door.center;
     const inset = { north: .3, south: -.3, west: .3, east: -.3 }[door.side];
-    if (s.along === 'x') orient(along, 0, s.at + inset, inward);
-    else orient(s.at + inset, 0, along, inward);
+    if (s.along === 'x') orient(along, 0, s.at + inset * .43, inward);
+    else orient(s.at + inset * .43, 0, along, inward);
+    sign(0, door.height + .95, 0, 2.2, .55, 'Hall d’entrée', 'Retour', 'wall');
     transform = null;
   } else {
     floorAndCeiling();
@@ -312,8 +315,11 @@ function buildChunk(id, area, detail) {
       const px = side === 'east' ? r.maxX : side === 'west' ? r.minX : r.minX + center;
       const pz = side === 'south' ? r.maxZ : side === 'north' ? r.minZ : r.minZ + center;
       portal(px, pz, doorAngle[side], dw, dh, room.title,
-        'SALLE ' + String(index + 1).padStart(2, '0') + ' • ' + room.exhibits.length + ' ŒUVRES');
+        'Salle ' + String(index + 1).padStart(2, '0') + ' · ' + room.exhibits.length + ' œuvres');
     }
+    orient(x, 0, maxZ - .13, Math.PI);
+    sign(0, 3.4, 0, 5.2, 1.3, 'Les réussites de l’Humanité', layout.period + ' · trois salles à explorer', 'wall');
+    transform = null;
     bench(-4.2, 2.5);
     bench(4.2, 2.5);
     orient(x, 0, maxZ - .14, Math.PI);
