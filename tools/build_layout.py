@@ -21,7 +21,7 @@ GROUPS = [
         'id': 'explorer', 'title': 'Explorer',
         'description': 'L’Univers, les secrets de la science et les mystères de nos origines.',
         'sources': ['univers', 'sciences', 'origines'],
-        'position': {'x': -35, 'y': 0, 'z': -12}, 'dimensions': {'width': 26, 'depth': 22},
+        'position': {'x': -39, 'y': 0, 'z': -12}, 'dimensions': {'width': 30, 'depth': 22},
         'door': 'east', 'accent': '#c89b5e',
     },
     {
@@ -35,7 +35,7 @@ GROUPS = [
         'id': 'proteger', 'title': 'Protéger',
         'description': 'Les victoires de la médecine, la sauvegarde de la planète et la force de l’union.',
         'sources': ['medecine', 'planete', 'cooperation'],
-        'position': {'x': 9, 'y': 0, 'z': -12}, 'dimensions': {'width': 26, 'depth': 22},
+        'position': {'x': 9, 'y': 0, 'z': -12}, 'dimensions': {'width': 30, 'depth': 22},
         'door': 'west', 'accent': '#6f9a7c',
     },
 ]
@@ -84,24 +84,117 @@ def overlaps(a, b, gap):
             abs(a[1] - b[1]) * 2 < a[3] + b[3] + 2 * gap)
 
 
-def place(group, exhibits):
+SIZES = {1: (1.65, 1.3), 2: (1.85, 1.7), 3: (2.65, 2.4), 4: (3.4, 2.9)}
+
+PARTITION = {'length': 8.0, 'thickness': .3, 'height': 3.6}
+
+
+def partitions_for(group):
+    """Deux cimaises parallèles à l'axe de la porte, de part et d'autre de la pièce maîtresse."""
+    w, d = group['dimensions']['width'], group['dimensions']['depth']
+    if group['door'] in ('east', 'west'):
+        return [dict(PARTITION, x=w / 2, z=z, along='x') for z in (d * .24, d * .76)]
+    return [dict(PARTITION, x=x, z=d / 2, along='z') for x in (w * .24, w * .76)]
+
+
+def benches_for(group, parts):
+    """Un banc dans chaque allée extérieure et un banc central face au mur du fond."""
+    w, d = group['dimensions']['width'], group['dimensions']['depth']
+    out = []
+    if group['door'] == 'east':
+        out.append({'x': w * .3, 'z': d / 2, 'rotation': PI / 2})
+    elif group['door'] == 'west':
+        out.append({'x': w * .7, 'z': d / 2, 'rotation': PI / 2})
+    else:
+        out.append({'x': w / 2, 'z': d * .32, 'rotation': 0.0})
+    for p in parts:
+        if p['along'] == 'x':
+            side = -1 if p['z'] < group['dimensions']['depth'] / 2 else 1
+            out.append({'x': p['x'], 'z': p['z'] + side * 2.3, 'rotation': 0.0})
+        else:
+            side = -1 if p['x'] < group['dimensions']['width'] / 2 else 1
+            out.append({'x': p['x'] + side * 2.3, 'z': p['z'], 'rotation': PI / 2})
+    return out
+
+
+def place(group, exhibits, parts, benches):
     w, d = group['dimensions']['width'], group['dimensions']['depth']
     door = group['door']
     dc = door_center(group)
 
     # Tableaux : murs latéraux et mur du fond.
     paintings = [e for e in exhibits if e['furniture'] == 'tableau']
+    paintings.sort(key=lambda e: -e['importance'])
+    far = OPPOSITE[door]
+    masters = [e for e in paintings if e['importance'] == 4][:1]
+    paintings = [e for e in paintings if e not in masters]
+    for k, e in enumerate(masters):
+        offset = (k - (len(masters) - 1) / 2) * 4.6
+        if far == 'west':
+            x, z = .23, d / 2 + offset
+        elif far == 'east':
+            x, z = w - .23, d / 2 + offset
+        else:
+            x, z = w / 2 + offset, .23
+        e['position'] = {'x': round(x, 2), 'y': e['position']['y'], 'z': round(z, 2)}
+        e['rotation'] = WALL_ROTATION[far]
+    faces = []
+    for p in parts:
+        half = p['thickness'] / 2 + .11
+        if p['along'] == 'x':
+            faces += [(p, 'south', (p['x'], p['z'] + half)), (p, 'north', (p['x'], p['z'] - half))]
+        else:
+            faces += [(p, 'east', (p['x'] + half, p['z'])), (p, 'west', (p['x'] - half, p['z']))]
+    on_parts = paintings[:2 * len(faces)]
+    paintings = paintings[2 * len(faces):]
+    per_face = [[] for _ in faces]
+    for i, e in enumerate(on_parts):
+        per_face[i % len(faces)].append(e)
+    # Rotation : la face sud regarde vers +z (0), nord vers -z (π), est vers +x (π/2), ouest vers -x.
+    face_rot = {'south': 0.0, 'north': PI, 'east': PI / 2, 'west': -PI / 2}
+    for (p, face, (fx, fz)), items in zip(faces, per_face):
+        for k, e in enumerate(items):
+            offset = (k + .5) / len(items) * p['length'] - p['length'] / 2
+            x, z = (fx + offset, fz) if p['along'] == 'x' else (fx, fz + offset)
+            e['position'] = {'x': round(x, 2), 'y': e['position']['y'], 'z': round(z, 2)}
+            e['rotation'] = face_rot[face]
     walls = [s for s in ('north', 'west', 'south', 'east') if s != door]
     lengths = {s: (w if s in ('north', 'south') else d) for s in walls}
     total = sum(lengths.values())
-    counts = {s: round(len(paintings) * lengths[s] / total) for s in walls}
-    while sum(counts.values()) > len(paintings):
-        counts[max(counts, key=counts.get)] -= 1
-    while sum(counts.values()) < len(paintings):
-        counts[OPPOSITE[door]] += 1
+    # Capacité de chaque mur : un tableau tous les 3 m, centre du mur du fond réservé.
+    usable = {s: lengths[s] - 5.2 - (6.0 if s == far and masters else 0) for s in walls}
+    capacity = {s: max(0, int(usable[s] // 3.0)) for s in walls}
+    counts = {s: 0 for s in walls}
+    for _ in range(len(paintings)):
+        free = [s for s in walls if counts[s] < capacity[s]]
+        if not free:
+            raise SystemExit(f'Plus de place aux murs dans {group["id"]}')
+        side = min(free, key=lambda s: (counts[s] + 1) / max(capacity[s], 1))
+        counts[side] += 1
     queue = list(paintings)
     for side in walls:
-        for (x, z) in wall_points(side, w, d, counts[side]):
+        points = wall_points(side, w, d, counts[side])
+        if side == far and masters:
+            span = 3.0
+            length = w if side in ('north', 'south') else d
+            pos = lambda pt: pt[0] if side in ('north', 'south') else pt[1]
+            left = max(1, counts[side] // 2)
+            right = counts[side] - left
+            a = wall_points(side, w, d, left * 2, margin=2.6)[:left] if left else []
+            b = wall_points(side, w, d, right * 2, margin=2.6)[right:] if right else []
+            # Recalcule pour laisser libre la zone centrale.
+            def spread(n, lo, hi):
+                return [lo + (hi - lo) * (i + .5) / n for i in range(n)] if n else []
+            ts = spread(left, 2.6, length / 2 - span) + spread(right, length / 2 + span, length - 2.6)
+            if side == 'north':
+                points = [(t, .23) for t in ts]
+            elif side == 'south':
+                points = [(t, d - .23) for t in ts]
+            elif side == 'west':
+                points = [(.23, t) for t in ts]
+            else:
+                points = [(w - .23, t) for t in ts]
+        for (x, z) in points:
             e = queue.pop(0)
             e['position'] = {'x': round(x, 2), 'y': e['position']['y'], 'z': round(z, 2)}
             e['rotation'] = WALL_ROTATION[side]
@@ -117,6 +210,11 @@ def place(group, exhibits):
         taken.append((x0 + 2.5, dc, 5.0, 4.0))
     else:
         taken.append((dc, d - 2.5, 4.0, 5.0))
+    for p in parts:
+        length, thick = p['length'] + 1.2, p['thickness'] + 2.2
+        taken.append((p['x'], p['z'], length, thick) if p['along'] == 'x' else (p['x'], p['z'], thick, length))
+    for b in benches:
+        taken.append((b['x'], b['z'], 2.2, 1.4) if b['rotation'] == 0 else (b['x'], b['z'], 1.4, 2.2))
 
     def axis_point(t):
         # t = 0 près de la porte, 1 au fond
@@ -153,10 +251,10 @@ def place(group, exhibits):
         fw, fd = footprint(e, rotation)
         best, best_score = None, -1
         for (cx, cz) in candidates:
-            if cx - fw / 2 < 2.2 or cx + fw / 2 > w - 2.2 or cz - fd / 2 < 2.2 or cz + fd / 2 > d - 2.2:
+            if cx - fw / 2 < 2.0 or cx + fw / 2 > w - 2.0 or cz - fd / 2 < 2.0 or cz + fd / 2 > d - 2.0:
                 continue
             rect = (cx, cz, fw, fd)
-            if any(overlaps(rect, t, 1.25) for t in taken):
+            if any(overlaps(rect, t, 1.0) for t in taken):
                 continue
             score = min(math.hypot(cx - t[0], cz - t[1]) for t in taken)
             if score > best_score:
@@ -182,21 +280,30 @@ def main():
             src = by_id[sid]
             for e in src['exhibits']:
                 e = dict(e)
+                size = SIZES[e['importance']]
+                e['furniture'] = 'tableau'
+                e['dimensions'] = {'width': size[0], 'height': size[1], 'depth': .25}
+                e['footprint'] = {'width': size[0], 'depth': .25, 'allocationM2': e['footprint'].get('allocationM2', 3)}
+                e['position'] = {'x': 0, 'y': 1.85 if e['importance'] >= 3 else 1.77, 'z': 0}
                 e['room'] = g['id']
                 e['theme'] = src['title']
                 exhibits.append(e)
             values += [v for v in src.get('values', []) if v not in values]
         exhibits.sort(key=lambda e: (e['year'], e['title']))
-        place(g, exhibits)
+        parts = partitions_for(g)
+        benches = benches_for(g, parts)
+        place(g, exhibits, parts, benches)
         dims = dict(g['dimensions'], height=HEIGHT)
         rooms.append({
             'id': g['id'], 'title': g['title'], 'description': g['description'],
             'dimensions': dims, 'position': g['position'],
             'door': {'side': g['door'], 'center': door_center(g), **DOOR},
-            'colors': {'wall': '#f7f6f2', 'floor': '#9c8466', 'accent': g['accent']},
+            'colors': {'wall': '#e9e7e3', 'floor': '#6b4a30', 'accent': g['accent']},
             'floorMaterial': 'oak',
             'lighting': {'height': HEIGHT - .6, 'ambient': .9},
             'values': values[:4],
+            'partitions': parts,
+            'benches': benches,
             'exhibits': exhibits,
         })
     out = {

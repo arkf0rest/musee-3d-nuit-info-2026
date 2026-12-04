@@ -1,6 +1,10 @@
 # Musée des réussites de l’Humanité
 
-L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes salles : **Explorer** à gauche, **Inventer** en face et **Protéger** à droite. Les 64 œuvres sont classées par année dans chaque salle.
+L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes salles : **Explorer** à gauche, **Inventer** en face et **Protéger** à droite. Les 64 œuvres sont présentées en tableaux, sur les murs et sur deux cimaises par salle ; la pièce maîtresse occupe le centre du mur du fond.
+
+## Mise en ligne
+
+Le workflow `.github/workflows/deploy-infomaniak.yml` publie le site par FTP sur Infomaniak à chaque push sur `main`. Renseigner une fois les secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` et, si besoin, la variable `FTP_DIR` (par défaut `/web/`) dans *Settings > Secrets and variables > Actions*.
 
 ## Lancer la visite
 
