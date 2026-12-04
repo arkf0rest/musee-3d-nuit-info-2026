@@ -115,62 +115,51 @@ function buildChunk(id, area, detail) {
   }
 
   function wall(x, z, width, depth, height, color, accent) {
-    box(x, height / 2, z, width, height, depth, color, { solid: true });
-    box(x, .56, z, width + .029, .93, depth + .029, color, { surface: oak });
-    const alongX = width > depth;
-    const length = alongX ? width : depth;
-    const bays = Math.max(1, Math.round(length / 2.4));
-    const span = length / bays;
-    for (let bay = 0; bay < bays; bay++) {
-      const offset = (bay + .5) * span - length / 2;
-      if (alongX) {
-        box(x + offset, .59, z, span * .86, .54, depth + .052, '#836c55', { surface: oak });
-        box(x + offset, .59, z, span * .83, .49, depth + .064, color, { surface: oak });
-      } else {
-        box(x, .59, z + offset, width + .052, .54, span * .86, '#836c55', { surface: oak });
-        box(x, .59, z + offset, width + .064, .49, span * .83, color, { surface: oak });
-      }
-    }
-    box(x, .12, z, width + .05, .24, depth + .05, '#4e3a32', { surface: oak });
-    box(x, 1.03, z, width + .065, .035, depth + .065, accent, { surface: brass });
-    box(x, height - .21, z, width + .15, .16, depth + .15, '#bda88a');
-    box(x, height - .1, z, width + .24, .12, depth + .24, '#d7c6a9');
+    const plasterTone = '#eeeae3';
+    box(x, height / 2, z, width, height, depth, plasterTone, { solid: true });
+    box(x, .12, z, width + .045, .24, depth + .045, '#dad5cb', { surface: stone });
   }
 
-  function portal(x, z, angle, width, height, title, caption, labelSide = 1) {
+  function portal(x, z, angle, width, height, title, caption) {
     orient(x, 0, z, angle);
+    const radius = width / 2;
+    const spring = height - radius;
+    const top = height + .6;
+    const halfDepth = .27;
     for (const side of [-1, 1]) {
-      box(side * (width / 2 + .12), height / 2, 0, .24, height, .52, '#a18c70', { surface: stone, solid: true });
-      box(side * (width / 2 + .12), .17, 0, .31, .34, .6, '#bc9d75', { surface: stone });
-      box(side * (width / 2 + .12), height - .17, 0, .35, .20, .58, '#b99863', { surface: brass });
+      box(side * (radius + .16), top / 2, 0, .32, top, halfDepth * 2, '#ede9e2', { solid: true });
+      box(side * (radius + .16), .19, 0, .37, .38, .60, '#dedbd3', { surface: stone });
     }
-    box(0, height + .14, 0, width + .62, .28, .57, '#b99b6d', { surface: stone });
-    box(0, height + .31, 0, width + .74, .11, .65, '#d9c6a2', { surface: stone });
-    box(0, .006, 0, width, .012, .66, '#8e785b', { surface: brass });
-    if (labelSide === 1) {
-      sign(0, height + .145, .294, width * .89, .245, title, caption, true);
-    } else {
-      orient(x, 0, z, angle + Math.PI);
-      sign(0, height + .145, .294, width * .89, .245, title, caption, true);
+    for (let i = 0; i < 40; i++) {
+      const a = i * Math.PI / 40, b = (i + 1) * Math.PI / 40;
+      const ax = Math.cos(a) * radius, ay = spring + Math.sin(a) * radius;
+      const bx = Math.cos(b) * radius, by = spring + Math.sin(b) * radius;
+      for (const side of [-1, 1]) {
+        const depth = side * halfDepth, n = [0, 0, side];
+        quad([[ax, ay, depth], [bx, by, depth], [bx, top, depth], [ax, top, depth]],
+          [n,n,n,n], '#ede9e2');
+      }
+      const na = [-Math.cos(a), -Math.sin(a), 0], nb = [-Math.cos(b), -Math.sin(b), 0];
+      quad([[ax,ay,-halfDepth],[bx,by,-halfDepth],[bx,by,halfDepth],[ax,ay,halfDepth]],
+        [na,nb,nb,na], '#e3ded5');
     }
+    sign(0, height + .30, halfDepth + .012, width * .8, .38, title, caption);
     transform = null;
   }
 
-  function floorAndCeiling(floor, surface) {
+  function floorAndCeiling() {
     const { minX, maxX, minZ, maxZ, height } = area;
     const w = maxX - minX, d = maxZ - minZ;
     const x = (minX + maxX) / 2, z = (minZ + maxZ) / 2;
-    box(x, -.12, z, w, .24, d, floor, { surface });
-    box(x, height + .06, z, w, .12, d, '#787166');
-    for (const edge of [-1, 1]) {
-      box(x + edge * (w / 2 - .53), .003, z, .026, .006, d - .8, '#b28b55', { surface: brass });
-      box(x, .004, z + edge * (d / 2 - .42), w - 1, .008, .023, '#b28b55', { surface: brass });
-    }
-    for (let beam = minZ + 3; beam < maxZ - 1; beam += 5) {
-      box(x, height - .21, beam, w - .18, .24, .30, '#b3a287', { surface: oak });
-      for (const dx of [-w * .28, 0, w * .28]) {
-        box(x + dx, height - .39, beam, .48, .16, .32, '#564837', { surface: metal });
-        box(x + dx, height - .48, beam, .42, .025, .24, '#f4dbae', { glow: .65 });
+    box(x, -.10, z, w, .20, d, '#e1dcd1', { surface: stone });
+    box(x, height + .055, z, w, .11, d, '#aaa9a5');
+    const nx = Math.ceil(w / 3), nz = Math.ceil(d / 3);
+    const sx = w / nx, sz = d / nz;
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < nz; j++) {
+        const px = minX + (i + .5) * sx, pz = minZ + (j + .5) * sz;
+        box(px, height - .035, pz, sx - .055, .065, sz - .055, '#f2f0ec');
+        if (i % 2 === 0) box(px + sx / 2, height - .022, pz, .026, .016, sz - .07, '#fff8e9', { glow: .65 });
       }
     }
   }
@@ -192,7 +181,7 @@ function buildChunk(id, area, detail) {
       const h = exhibit.dimensions.height * .69;
       box(0, .18, 0, w, h, .16, '#ae8850', { surface: brass, solid: true });
       box(0, .18, .081, w - .12, h - .12, .029, '#3c3029', { surface: oak });
-      sign(0, .18, .098, w - .25, h - .24, title, caption, true, { model: exhibit.model, accent,
+      sign(0, .18, .108, w - .25, h - .24, title, caption, true, { model: exhibit.model, accent,
         image: exhibit.image, aspect: (w - .25) / (h - .24) });
       sign(0, -.54 - (h - .9) / 2, .15, w * .80, .24, title, caption);
       targets.push({ exhibit, bounds: volume([0, .08, .02], [w / 2 + .035, h / 2 + .25, .16]) });
@@ -257,13 +246,13 @@ function buildChunk(id, area, detail) {
   const thickness = .24;
   if (detail) {
     const { colors, door } = detail;
-    floorAndCeiling(colors.floor, detail.floorMaterial === 'oak' ? oak : stone);
+    floorAndCeiling();
     wall(x, minZ, w, thickness, height, colors.wall, colors.accent);
     wall(x, maxZ, w, thickness, height, colors.wall, colors.accent);
     const doorX = door.side === 'west' ? minX : maxX;
     const outerX = door.side === 'west' ? maxX : minX;
     wall(outerX, z, thickness, d, height, colors.wall, colors.accent);
-    box(doorX, (height + door.height) / 2, z, thickness, height - door.height, door.width + .12, colors.wall);
+    box(doorX, (height + door.height + .60) / 2, z, thickness, height - door.height - .60, door.width + .12, '#eeeae3');
     for (const exhibit of detail.exhibits) display(exhibit, detail);
     if (id === 'univers') {
       for (let i = 0; i < 114; i++) {
@@ -274,10 +263,10 @@ function buildChunk(id, area, detail) {
       }
     }
     orient(doorX + (door.side === 'west' ? .19 : -.19), 0, z, door.side === 'west' ? Math.PI / 2 : -Math.PI / 2);
-    sign(0, 3.48, 0, 2.25, .31, 'Galerie centrale', 'RETOUR', true);
+    sign(0, 3.48, .105, 2.25, .31, 'Galerie centrale', 'RETOUR', true);
     transform = null;
   } else {
-    floorAndCeiling(id === 'corridor' ? '#bcb09d' : '#cdbda7', stone);
+    floorAndCeiling();
     const tone = '#d9cdb7', accent = '#b99869';
     if (id === 'corridor') {
       for (const side of [-1, 1]) {
