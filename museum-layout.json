@@ -1,5 +1,5 @@
 {
-  "period": "2006–2025",
+  "period": "2006–2046",
   "unit": "m",
   "axis": "X largeur, Y hauteur, Z profondeur. L’origine d’une salle est son coin nord-ouest.",
   "entrance": {
@@ -18,9 +18,9 @@
   },
   "rooms": [
     {
-      "id": "explorer",
-      "title": "Explorer",
-      "description": "L’Univers, les secrets de la science et les mystères de nos origines.",
+      "id": "passe",
+      "title": "Passé",
+      "description": "De 2006 à 2015 : les premières grandes réussites du siècle.",
       "dimensions": {
         "width": 30,
         "depth": 22,
@@ -38,79 +38,155 @@
         "height": 3.9
       },
       "colors": {
-        "wall": "#e9e7e3",
-        "floor": "#6b4a30",
-        "accent": "#c89b5e"
+        "wall": "#e3dccd",
+        "floor": "#4f3d2e",
+        "accent": "#b48a52"
       },
       "floorMaterial": "oak",
       "lighting": {
         "height": 5.4,
         "ambient": 0.9
       },
-      "values": [
-        "Curiosité",
-        "Transmission",
-        "Exploration",
-        "Recherche"
-      ],
       "partitions": [
         {
-          "length": 8.0,
+          "x": 24.0,
+          "z": 8.9,
+          "length": 17.8,
+          "along": "z",
           "thickness": 0.3,
-          "height": 3.6,
-          "x": 15.0,
-          "z": 5.279999999999999,
-          "along": "x"
+          "height": 3.8
         },
         {
-          "length": 8.0,
+          "x": 18.0,
+          "z": 13.1,
+          "length": 17.8,
+          "along": "z",
           "thickness": 0.3,
-          "height": 3.6,
-          "x": 15.0,
-          "z": 16.72,
-          "along": "x"
+          "height": 3.8
+        },
+        {
+          "x": 12.0,
+          "z": 8.9,
+          "length": 17.8,
+          "along": "z",
+          "thickness": 0.3,
+          "height": 3.8
+        },
+        {
+          "x": 6.0,
+          "z": 13.1,
+          "length": 17.8,
+          "along": "z",
+          "thickness": 0.3,
+          "height": 3.8
         }
       ],
       "benches": [
+        {
+          "x": 27.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        },
+        {
+          "x": 21.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        },
+        {
+          "x": 15.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        },
         {
           "x": 9.0,
           "z": 11.0,
           "rotation": 1.5707963267948966
         },
         {
-          "x": 15.0,
-          "z": 2.9799999999999995,
-          "rotation": 0.0
+          "x": 3.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        }
+      ],
+      "plants": [
+        {
+          "x": 29.0,
+          "z": 1.0
         },
         {
-          "x": 15.0,
-          "z": 19.02,
-          "rotation": 0.0
+          "x": 29.0,
+          "z": 21.0
+        },
+        {
+          "x": 1.0,
+          "z": 1.0
+        },
+        {
+          "x": 1.0,
+          "z": 21.0
         }
       ],
       "exhibits": [
         {
+          "id": "papahanaumokuakea",
+          "title": "Papahānaumokuākea",
+          "year": "2006",
+          "room": "passe",
+          "text": "Une vaste zone marine protégée est créée autour des îles hawaïennes du Nord-Ouest.",
+          "credit": "États-Unis et partenaires hawaïens",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 24.26,
+            "y": 1.75,
+            "z": 2.82
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "map",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Papahānaumokuākea ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 0
+        },
+        {
           "id": "tiktaalik",
           "title": "Tiktaalik",
           "year": "2006",
-          "room": "explorer",
+          "room": "passe",
           "text": "La description de ce fossile éclaire la transition entre poissons à nageoires charnues et premiers vertébrés à membres.",
           "credit": "Neil Shubin, Edward Daeschler et Farish Jenkins",
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 4.67,
-            "y": 1.77,
-            "z": 21.77
+            "x": 24.26,
+            "y": 1.75,
+            "z": 5.86
           },
-          "rotation": 3.141592653589793,
+          "rotation": 1.5707963267948966,
           "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
+            "width": 1.5,
+            "height": 1.2,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.65,
+            "width": 1.5,
             "depth": 0.25,
             "allocationM2": 3
           },
@@ -125,30 +201,410 @@
             "Transmission"
           ],
           "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
+          "order": 1
+        },
+        {
+          "id": "hpv",
+          "title": "Vaccin contre les HPV",
+          "year": "2006",
+          "room": "passe",
+          "text": "Les premiers vaccins contre certains papillomavirus humains ouvrent une voie de prévention pour plusieurs cancers.",
+          "credit": "Équipes de recherche et autorités sanitaires",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 24.26,
+            "y": 1.75,
+            "z": 11.94
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "vial",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Vaccin contre les HPV ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 2
+        },
+        {
+          "id": "ips",
+          "title": "Cellules souches pluripotentes induites",
+          "year": "2006–2007",
+          "room": "passe",
+          "text": "Des cellules adultes retrouvent un état pluripotent en laboratoire, d’abord chez la souris, puis chez l’humain.",
+          "credit": "Shinya Yamanaka et équipes de recherche",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 24.26,
+            "y": 1.75,
+            "z": 14.98
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "cells",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Cellules souches pluripotentes induites ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 3
+        },
+        {
+          "id": "galaxyzoo",
+          "title": "Galaxy Zoo",
+          "year": "2007",
+          "room": "passe",
+          "text": "Des internautes aident les astronomes à classer un grand nombre de galaxies.",
+          "credit": "Équipe Galaxy Zoo et bénévoles",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 18.26,
+            "y": 1.75,
+            "z": 16.14
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "stars",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Galaxy Zoo ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 4
+        },
+        {
+          "id": "hanny",
+          "title": "Hanny’s Voorwerp",
+          "year": "2007",
+          "room": "passe",
+          "text": "Une bénévole repère un nuage de gaz éclairé par l’activité passée d’un noyau galactique.",
+          "credit": "Hanny van Arkel et Galaxy Zoo",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 23.74,
+            "y": 1.75,
+            "z": 14.98
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "stars",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Hanny’s Voorwerp ».",
+          "values": [
+            "Sérendipité",
+            "Transmission"
+          ],
+          "legacy": "Prêter attention aux résultats inattendus.",
+          "order": 5
+        },
+        {
+          "id": "iphone",
+          "title": "Premier iPhone",
+          "year": "2007",
+          "room": "passe",
+          "text": "Apple présente un appareil qui réunit téléphone, lecteur multimédia et navigation web autour d’un écran tactile.",
+          "credit": "Apple",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 23.74,
+            "y": 1.75,
+            "z": 11.94
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "chip",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Premier iPhone ».",
+          "values": [
+            "Ingéniosité",
+            "Transmission"
+          ],
+          "legacy": "Repousser les limites des techniques disponibles.",
+          "order": 6
+        },
+        {
+          "id": "github",
+          "title": "Création de GitHub",
+          "year": "2008",
+          "room": "passe",
+          "text": "La plateforme facilite l’hébergement de projets Git et la collaboration autour du code source.",
+          "credit": "Équipe fondatrice de GitHub",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 18.26,
+            "y": 1.75,
+            "z": 10.06
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "chip",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Création de GitHub ».",
+          "values": [
+            "Ingéniosité",
+            "Transmission"
+          ],
+          "legacy": "Repousser les limites des techniques disponibles.",
+          "order": 7
+        },
+        {
+          "id": "khan",
+          "title": "Khan Academy",
+          "year": "2008",
+          "room": "passe",
+          "text": "Un projet éducatif devient une organisation qui diffuse gratuitement des ressources d’apprentissage.",
+          "credit": "Sal Khan et Khan Academy",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 18.26,
+            "y": 1.75,
+            "z": 7.02
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "book",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Khan Academy ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 8
+        },
+        {
+          "id": "svalbard",
+          "title": "La réserve mondiale de semences",
+          "year": "2008",
+          "room": "passe",
+          "text": "La réserve des îles Svalbard ouvre pour conserver des copies de sécurité des collections de semences du monde entier.",
+          "credit": "Norvège, NordGen et Crop Trust",
+          "importance": 4,
+          "furniture": "tableau",
+          "position": {
+            "x": 23.74,
+            "y": 1.75,
+            "z": 5.86
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.8,
+            "height": 2.25,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.8,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "vault",
+          "source": "https://www.seedvault.no/about/history/",
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « La réserve mondiale de semences ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 9
+        },
+        {
+          "id": "yinmn",
+          "title": "Le bleu YInMn",
+          "year": "2009",
+          "room": "passe",
+          "text": "Une expérience sur des oxydes révèle par hasard un pigment bleu intense, nommé d’après l’yttrium, l’indium et le manganèse.",
+          "credit": "Mas Subramanian, Andrew Smith et leur équipe",
+          "importance": 4,
+          "furniture": "tableau",
+          "position": {
+            "x": 23.74,
+            "y": 1.75,
+            "z": 2.82
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.8,
+            "height": 2.25,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.8,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "pigment",
+          "source": "https://chemistry.oregonstate.edu/impact/2016/06/the-story-of-yinmn-blue",
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Le bleu YInMn ».",
+          "values": [
+            "Sérendipité",
+            "Transmission"
+          ],
+          "legacy": "Prêter attention aux résultats inattendus.",
+          "order": 10
+        },
+        {
+          "id": "haiti",
+          "title": "Cartographier Haïti après le séisme",
+          "year": "2010",
+          "room": "passe",
+          "text": "Des bénévoles actualisent OpenStreetMap pour soutenir le travail des équipes humanitaires.",
+          "credit": "Communauté OpenStreetMap",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 12.26,
+            "y": 1.75,
+            "z": 5.86
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "map",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Cartographier Haïti après le séisme ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 11
         },
         {
           "id": "hayabusa",
           "title": "Hayabusa",
           "year": "2010",
-          "room": "explorer",
+          "room": "passe",
           "text": "La capsule japonaise rapporte sur Terre des grains de l’astéroïde Itokawa.",
           "credit": "JAXA",
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 8.8,
-            "y": 1.77,
-            "z": 21.77
+            "x": 17.74,
+            "y": 1.75,
+            "z": 7.02
           },
-          "rotation": 3.141592653589793,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
+            "width": 1.5,
+            "height": 1.2,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.65,
+            "width": 1.5,
             "depth": 0.25,
             "allocationM2": 3
           },
@@ -163,32 +619,32 @@
             "Transmission"
           ],
           "legacy": "Explorer l’Univers et partager les observations.",
-          "theme": "À la conquête de l’univers"
+          "order": 12
         },
         {
           "id": "neandertal",
           "title": "Le génome néandertalien",
           "year": "2010",
-          "room": "explorer",
+          "room": "passe",
           "text": "Une première ébauche de séquence révèle des traces de métissage avec des populations humaines modernes.",
           "credit": "Svante Pääbo et équipe internationale",
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 16.98
+            "x": 17.74,
+            "y": 1.75,
+            "z": 10.06
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 2.65,
+            "width": 2.3,
             "depth": 0.25,
-            "allocationM2": 15
+            "allocationM2": 3
           },
           "model": "helix",
           "source": null,
@@ -201,32 +657,70 @@
             "Transmission"
           ],
           "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
+          "order": 13
         },
         {
-          "id": "denisova",
-          "title": "Les Dénisoviens",
+          "id": "chili",
+          "title": "Les 33 mineurs chiliens",
           "year": "2010",
-          "room": "explorer",
-          "text": "L’analyse de l’ADN ancien révèle une lignée humaine jusque-là inconnue à partir de restes découverts en Sibérie.",
-          "credit": "Institut Max-Planck et équipes partenaires",
+          "room": "passe",
+          "text": "Des équipes de secours remontent les mineurs piégés grâce à un forage et à une capsule de sauvetage.",
+          "credit": "Mineurs et secours chiliens",
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 11.46,
-            "y": 1.77,
-            "z": 0.23
+            "x": 12.26,
+            "y": 1.75,
+            "z": 11.94
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
+          },
+          "model": "capsule",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Les 33 mineurs chiliens ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 14
+        },
+        {
+          "id": "denisova",
+          "title": "Les Dénisoviens",
+          "year": "2010",
+          "room": "passe",
+          "text": "L’analyse de l’ADN ancien révèle une lignée humaine jusque-là inconnue à partir de restes découverts en Sibérie.",
+          "credit": "Institut Max-Planck et équipes partenaires",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 12.26,
+            "y": 1.75,
+            "z": 14.98
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
           },
           "model": "fossil",
           "source": null,
@@ -239,30 +733,30 @@
             "Transmission"
           ],
           "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
+          "order": 15
         },
         {
           "id": "cellule",
           "title": "Un génome synthétique contrôle une cellule",
           "year": "2010",
-          "room": "explorer",
+          "room": "passe",
           "text": "Une cellule bactérienne est contrôlée par un génome assemblé en laboratoire.",
           "credit": "J. Craig Venter Institute",
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 12.93,
-            "y": 1.77,
-            "z": 21.77
+            "x": 17.74,
+            "y": 1.75,
+            "z": 16.14
           },
-          "rotation": 3.141592653589793,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
+            "width": 1.5,
+            "height": 1.2,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.65,
+            "width": 1.5,
             "depth": 0.25,
             "allocationM2": 3
           },
@@ -277,32 +771,70 @@
             "Transmission"
           ],
           "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
+          "order": 16
+        },
+        {
+          "id": "foldit",
+          "title": "Les joueurs de Foldit",
+          "year": "2011",
+          "room": "passe",
+          "text": "Des joueurs construisent des modèles qui aident à résoudre la structure d’une protéine étudiée par les chercheurs.",
+          "credit": "Communauté Foldit et équipes universitaires",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 17.74,
+            "y": 1.75,
+            "z": 19.18
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helix",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Les joueurs de Foldit ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 17
         },
         {
           "id": "crispr",
           "title": "CRISPR-Cas9",
           "year": "2012",
-          "room": "explorer",
+          "room": "passe",
           "text": "Des chercheuses et chercheurs démontrent que Cas9 peut être guidée pour cibler des séquences d’ADN en laboratoire.",
           "credit": "Jennifer Doudna, Emmanuelle Charpentier et collègues",
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 16.46
+            "x": 6.26,
+            "y": 1.75,
+            "z": 16.14
           },
-          "rotation": 3.141592653589793,
+          "rotation": 1.5707963267948966,
           "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 2.65,
+            "width": 2.3,
             "depth": 0.25,
-            "allocationM2": 15
+            "allocationM2": 3
           },
           "model": "helix",
           "source": null,
@@ -315,32 +847,32 @@
             "Transmission"
           ],
           "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
+          "order": 18
         },
         {
           "id": "higgs",
           "title": "Le boson de Higgs",
           "year": "2012",
-          "room": "explorer",
+          "room": "passe",
           "text": "Les expériences ATLAS et CMS du LHC annoncent l’observation d’une nouvelle particule, ensuite confirmée comme un boson de Higgs.",
           "credit": "CERN, ATLAS et CMS",
           "importance": 4,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
-            "y": 1.85,
-            "z": 11.0
+            "x": 11.74,
+            "y": 1.75,
+            "z": 14.98
           },
-          "rotation": 1.5707963267948966,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
+            "width": 2.8,
+            "height": 2.25,
             "depth": 0.25
           },
           "footprint": {
-            "width": 3.4,
+            "width": 2.8,
             "depth": 0.25,
-            "allocationM2": 32
+            "allocationM2": 3
           },
           "model": "detector",
           "source": "https://home.cern/science/physics/higgs-boson",
@@ -353,32 +885,260 @@
             "Transmission"
           ],
           "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
+          "order": 19
         },
         {
-          "id": "rosetta",
-          "title": "Rosetta et Philae",
-          "year": "2014",
-          "room": "explorer",
-          "text": "Le module Philae atteint la surface de la comète 67P, accompagné en orbite par Rosetta.",
-          "credit": "ESA et partenaires",
+          "id": "raspberry",
+          "title": "Raspberry Pi",
+          "year": "2012",
+          "room": "passe",
+          "text": "Un ordinateur sur carte à faible coût rend l’expérimentation informatique plus accessible.",
+          "credit": "Raspberry Pi Foundation",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 11.74,
+            "y": 1.75,
+            "z": 11.94
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "chip",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Raspberry Pi ».",
+          "values": [
+            "Ingéniosité",
+            "Transmission"
+          ],
+          "legacy": "Repousser les limites des techniques disponibles.",
+          "order": 20
+        },
+        {
+          "id": "3doodler",
+          "title": "3Doodler",
+          "year": "2013",
+          "room": "passe",
+          "text": "Un stylo extrude un filament qui se rigidifie pour permettre de dessiner des formes dans l’espace.",
+          "credit": "WobbleWorks",
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 15.0,
-            "y": 1.77,
-            "z": 0.23
+            "x": 6.26,
+            "y": 1.75,
+            "z": 10.06
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
+          },
+          "model": "vial",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « 3Doodler ».",
+          "values": [
+            "Ingéniosité",
+            "Transmission"
+          ],
+          "legacy": "Repousser les limites des techniques disponibles.",
+          "order": 21
+        },
+        {
+          "id": "enable",
+          "title": "La communauté e-NABLE",
+          "year": "2013",
+          "room": "passe",
+          "text": "Un réseau de bénévoles partage des modèles de dispositifs d’assistance de la main imprimables en 3D.",
+          "credit": "Communauté e-NABLE",
+          "importance": 4,
+          "furniture": "tableau",
+          "position": {
+            "x": 6.26,
+            "y": 1.75,
+            "z": 7.02
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.8,
+            "height": 2.25,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.8,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "hand",
+          "source": "https://enablingthefuture.org/about/",
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « La communauté e-NABLE ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 22
+        },
+        {
+          "id": "burger",
+          "title": "Un hamburger issu de cellules cultivées",
+          "year": "2013",
+          "room": "passe",
+          "text": "Une dégustation publique présente un prototype de viande cultivée en laboratoire.",
+          "credit": "Mark Post et équipe de Maastricht",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 11.74,
+            "y": 1.75,
+            "z": 5.86
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "cells",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Un hamburger issu de cellules cultivées ».",
+          "values": [
+            "Sérendipité",
+            "Transmission"
+          ],
+          "legacy": "Prêter attention aux résultats inattendus.",
+          "order": 23
+        },
+        {
+          "id": "hepatite",
+          "title": "Antiviraux contre l’hépatite C",
+          "year": "2013–2014",
+          "room": "passe",
+          "text": "De nouveaux antiviraux à action directe facilitent des traitements courts à taux de guérison élevés.",
+          "credit": "Recherche clinique et pharmaceutique",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 11.74,
+            "y": 1.75,
+            "z": 2.82
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "vial",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Antiviraux contre l’hépatite C ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 24
+        },
+        {
+          "id": "missingmaps",
+          "title": "Missing Maps",
+          "year": "2014",
+          "room": "passe",
+          "text": "Des organisations et bénévoles cartographient des zones insuffisamment documentées pour soutenir les actions humanitaires.",
+          "credit": "Croix-Rouge, MSF et Humanitarian OpenStreetMap Team",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 0.23,
+            "y": 1.75,
+            "z": 5.46
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "map",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Missing Maps ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 25
+        },
+        {
+          "id": "rosetta",
+          "title": "Rosetta et Philae",
+          "year": "2014",
+          "room": "passe",
+          "text": "Le module Philae atteint la surface de la comète 67P, accompagné en orbite par Rosetta.",
+          "credit": "ESA et partenaires",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 5.74,
+            "y": 1.75,
+            "z": 7.02
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
           },
           "model": "lander",
           "source": null,
@@ -391,32 +1151,108 @@
             "Transmission"
           ],
           "legacy": "Explorer l’Univers et partager les observations.",
-          "theme": "À la conquête de l’univers"
+          "order": 26
         },
         {
-          "id": "naledi",
-          "title": "Homo naledi",
+          "id": "beton",
+          "title": "Béton autoréparant",
           "year": "2015",
-          "room": "explorer",
-          "text": "Une espèce humaine fossile est décrite à partir de nombreux restes d’une grotte sud-africaine.",
-          "credit": "Lee Berger et équipe Rising Star",
+          "room": "passe",
+          "text": "Des bactéries incorporées au matériau favorisent le colmatage de petites fissures par des dépôts minéraux.",
+          "credit": "Henk Jonkers et TU Delft",
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 18.54,
-            "y": 1.77,
-            "z": 0.23
+            "x": 5.74,
+            "y": 1.75,
+            "z": 10.06
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
+          },
+          "model": "vault",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Béton autoréparant ».",
+          "values": [
+            "Sérendipité",
+            "Transmission"
+          ],
+          "legacy": "Prêter attention aux résultats inattendus.",
+          "order": 27
+        },
+        {
+          "id": "falcon",
+          "title": "Falcon 9 revient se poser",
+          "year": "2015",
+          "room": "passe",
+          "text": "Le premier étage d’une Falcon 9 atterrit après avoir participé à un lancement orbital.",
+          "credit": "SpaceX",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 0.23,
+            "y": 1.75,
+            "z": 11.0
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "rocket",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Falcon 9 revient se poser ».",
+          "values": [
+            "Ingéniosité",
+            "Transmission"
+          ],
+          "legacy": "Repousser les limites des techniques disponibles.",
+          "order": 28
+        },
+        {
+          "id": "naledi",
+          "title": "Homo naledi",
+          "year": "2015",
+          "room": "passe",
+          "text": "Une espèce humaine fossile est décrite à partir de nombreux restes d’une grotte sud-africaine.",
+          "credit": "Lee Berger et équipe Rising Star",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 0.23,
+            "y": 1.75,
+            "z": 13.77
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
           },
           "model": "fossil",
           "source": null,
@@ -429,32 +1265,70 @@
             "Transmission"
           ],
           "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
+          "order": 29
+        },
+        {
+          "id": "paris",
+          "title": "L’Accord de Paris",
+          "year": "2015",
+          "room": "passe",
+          "text": "Les parties à la convention climat adoptent un accord international qui organise leur réponse au réchauffement.",
+          "credit": "Parties à la CCNUCC",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 5.74,
+            "y": 1.75,
+            "z": 16.14
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "rings",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « L’Accord de Paris ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 30
         },
         {
           "id": "pluton",
           "title": "New Horizons survole Pluton",
           "year": "2015",
-          "room": "explorer",
+          "room": "passe",
           "text": "Le survol révèle des montagnes et des plaines glacées sur Pluton.",
           "credit": "NASA et Johns Hopkins APL",
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 5.54
+            "x": 5.74,
+            "y": 1.75,
+            "z": 19.18
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 2.65,
+            "width": 2.3,
             "depth": 0.25,
-            "allocationM2": 15
+            "allocationM2": 3
           },
           "model": "planet",
           "source": "https://science.nasa.gov/photojournal/the-rich-color-variations-of-pluto/",
@@ -469,32 +1343,32 @@
           "legacy": "Explorer l’Univers et partager les observations.",
           "image": "assets/pluton.webp",
           "licenseUrl": null,
-          "theme": "À la conquête de l’univers"
+          "order": 31
         },
         {
           "id": "ligo",
           "title": "Ondes gravitationnelles",
           "year": "2015",
-          "room": "explorer",
+          "room": "passe",
           "text": "LIGO observe directement un signal produit par la fusion de deux trous noirs. L’annonce intervient en 2016.",
           "credit": "LIGO et Virgo",
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 22.09,
-            "y": 1.77,
-            "z": 0.23
+            "x": 0.23,
+            "y": 1.75,
+            "z": 19.31
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
           },
           "model": "wave",
           "source": null,
@@ -507,510 +1381,14 @@
             "Transmission"
           ],
           "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
-        },
-        {
-          "id": "jebel",
-          "title": "Les fossiles de Jebel Irhoud",
-          "year": "2017",
-          "room": "explorer",
-          "text": "De nouvelles datations au Maroc éclairent les débuts de l’histoire d’Homo sapiens.",
-          "credit": "Institut Max-Planck et équipe marocaine",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 5.02
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "fossil",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Les fossiles de Jebel Irhoud ».",
-          "values": [
-            "Mémoire",
-            "Transmission"
-          ],
-          "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
-        },
-        {
-          "id": "kheops",
-          "title": "Une cavité dans la pyramide de Khéops",
-          "year": "2017",
-          "room": "explorer",
-          "text": "Les muons cosmiques révèlent un grand vide dont l’usage reste indéterminé.",
-          "credit": "ScanPyramids",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.07,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "vault",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Une cavité dans la pyramide de Khéops ».",
-          "values": [
-            "Mémoire",
-            "Transmission"
-          ],
-          "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
-        },
-        {
-          "id": "change",
-          "title": "Chang’e 4",
-          "year": "2019",
-          "room": "explorer",
-          "text": "La mission chinoise réussit le premier alunissage sur la face cachée de la Lune.",
-          "credit": "CNSA",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 25.63,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "lander",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Chang’e 4 ».",
-          "values": [
-            "Exploration",
-            "Transmission"
-          ],
-          "legacy": "Explorer l’Univers et partager les observations.",
-          "theme": "À la conquête de l’univers"
-        },
-        {
-          "id": "m87",
-          "title": "Le portrait de M87*",
-          "year": "2019",
-          "room": "explorer",
-          "text": "Un réseau mondial de radiotélescopes révèle l’ombre d’un trou noir entourée d’un anneau lumineux.",
-          "credit": "Event Horizon Telescope",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 16.98
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "blackhole",
-          "source": "https://www.eso.org/public/images/eso1907a/",
-          "medium": "Image d’archive",
-          "assetCredit": "EHT Collaboration",
-          "license": "CC BY 4.0",
-          "alt": "Un anneau orange asymétrique entoure l’ombre centrale du trou noir M87*.",
-          "values": [
-            "Exploration",
-            "Transmission"
-          ],
-          "legacy": "Explorer l’Univers et partager les observations.",
-          "image": "assets/m87.webp",
-          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
-          "theme": "À la conquête de l’univers"
-        },
-        {
-          "id": "alphafold",
-          "title": "AlphaFold",
-          "year": "2021",
-          "room": "explorer",
-          "text": "Un système d’intelligence artificielle permet de prédire la structure de nombreuses protéines à partir de leur séquence.",
-          "credit": "DeepMind et EMBL-EBI",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 16.46
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "helix",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « AlphaFold ».",
-          "values": [
-            "Recherche",
-            "Transmission"
-          ],
-          "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
-        },
-        {
-          "id": "ingenuity",
-          "title": "Ingenuity",
-          "year": "2021",
-          "room": "explorer",
-          "text": "Le petit hélicoptère démontre qu’un vol motorisé et contrôlé est possible sur Mars.",
-          "credit": "NASA / JPL",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 21.2,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "helicopter",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Ingenuity ».",
-          "values": [
-            "Exploration",
-            "Transmission"
-          ],
-          "legacy": "Explorer l’Univers et partager les observations.",
-          "theme": "À la conquête de l’univers"
-        },
-        {
-          "id": "nif",
-          "title": "Allumage de fusion au NIF",
-          "year": "2022",
-          "room": "explorer",
-          "text": "L’énergie dégagée par la fusion dépasse l’énergie laser livrée à la cible. Le bilan énergétique global de l’installation reste déficitaire.",
-          "credit": "Lawrence Livermore National Laboratory",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 4.37,
-            "y": 1.85,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "detector",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Allumage de fusion au NIF ».",
-          "values": [
-            "Recherche",
-            "Transmission"
-          ],
-          "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
-        },
-        {
-          "id": "dart",
-          "title": "DART dévie Dimorphos",
-          "year": "2022",
-          "room": "explorer",
-          "text": "L’impact volontaire de la sonde modifie la période orbitale de la petite lune d’astéroïde.",
-          "credit": "NASA et Johns Hopkins APL",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 5.3
-          },
-          "rotation": 1.5707963267948966,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "lander",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « DART dévie Dimorphos ».",
-          "values": [
-            "Exploration",
-            "Transmission"
-          ],
-          "legacy": "Explorer l’Univers et partager les observations.",
-          "theme": "À la conquête de l’univers"
-        },
-        {
-          "id": "webb",
-          "title": "James-Webb",
-          "year": "2022",
-          "room": "explorer",
-          "text": "Les premières images scientifiques sont publiées en juillet 2022. Le miroir à 18 segments collecte la lumière, dont l’infrarouge, pour étudier des astres lointains.",
-          "credit": "NASA, ESA et ASC",
-          "importance": 4,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 5.54
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 3.4,
-            "depth": 0.25,
-            "allocationM2": 32
-          },
-          "model": "webb",
-          "source": "https://science.nasa.gov/mission/webb/webbs-first-images/",
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « James-Webb ».",
-          "values": [
-            "Exploration",
-            "Transmission"
-          ],
-          "legacy": "Explorer l’Univers et partager les observations.",
-          "theme": "À la conquête de l’univers"
-        },
-        {
-          "id": "endurance",
-          "title": "L’épave de l’Endurance",
-          "year": "2022",
-          "room": "explorer",
-          "text": "L’expédition Endurance22 retrouve le navire de Shackleton au fond de la mer de Weddell.",
-          "credit": "Falklands Maritime Heritage Trust et Endurance22",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 7.91,
-            "y": 1.85,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "ship",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « L’épave de l’Endurance ».",
-          "values": [
-            "Mémoire",
-            "Transmission"
-          ],
-          "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
-        },
-        {
-          "id": "t2t",
-          "title": "Un génome humain de référence sans lacunes",
-          "year": "2022",
-          "room": "explorer",
-          "text": "Le consortium Telomere-to-Telomere comble les lacunes restantes dans les chromosomes de la référence étudiée, qui ne comprend pas le chromosome Y.",
-          "credit": "Consortium T2T",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 25.33,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "helix",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Un génome humain de référence sans lacunes ».",
-          "values": [
-            "Recherche",
-            "Transmission"
-          ],
-          "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
-        },
-        {
-          "id": "papyrus",
-          "title": "Les papyrus d’Herculanum",
-          "year": "2024",
-          "room": "explorer",
-          "text": "L’imagerie et l’analyse numérique permettent de déchiffrer des passages d’un rouleau carbonisé sans l’ouvrir physiquement.",
-          "credit": "Équipes du Vesuvius Challenge",
-          "importance": 4,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 5.02
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 3.4,
-            "depth": 0.25,
-            "allocationM2": 32
-          },
-          "model": "scroll",
-          "source": "https://scrollprize.org/grandprize",
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Les papyrus d’Herculanum ».",
-          "values": [
-            "Mémoire",
-            "Transmission"
-          ],
-          "legacy": "Conserver et interpréter les traces du passé.",
-          "theme": "Les mystères de nos origines"
-        },
-        {
-          "id": "willow",
-          "title": "Willow et les erreurs quantiques",
-          "year": "2024",
-          "room": "explorer",
-          "text": "L’augmentation de la taille du code expérimental réduit le taux d’erreur logique sous le seuil de correction.",
-          "credit": "Google Quantum AI",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 16.7
-          },
-          "rotation": 1.5707963267948966,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "chip",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Willow et les erreurs quantiques ».",
-          "values": [
-            "Recherche",
-            "Transmission"
-          ],
-          "legacy": "Construire sur des observations et des outils reproductibles.",
-          "theme": "Les secrets de la science"
+          "order": 32
         }
       ]
     },
     {
-      "id": "inventer",
-      "title": "Inventer",
-      "description": "Le génie des inventeurs et le cabinet des curiosités.",
+      "id": "present",
+      "title": "Présent",
+      "description": "De 2016 à 2025 : les réussites qui façonnent notre quotidien.",
       "dimensions": {
         "width": 26,
         "depth": 24,
@@ -1028,8 +1406,8 @@
         "height": 3.9
       },
       "colors": {
-        "wall": "#e9e7e3",
-        "floor": "#6b4a30",
+        "wall": "#e3dccd",
+        "floor": "#4f3d2e",
         "accent": "#5d7f99"
       },
       "floorMaterial": "oak",
@@ -1037,414 +1415,97 @@
         "height": 5.4,
         "ambient": 0.9
       },
-      "values": [
-        "Curiosité",
-        "Transmission",
-        "Ingéniosité",
-        "Sérendipité"
-      ],
       "partitions": [
         {
-          "length": 8.0,
+          "x": 10.9,
+          "z": 18.0,
+          "length": 21.8,
+          "along": "x",
           "thickness": 0.3,
-          "height": 3.6,
-          "x": 6.24,
-          "z": 12.0,
-          "along": "z"
+          "height": 3.8
         },
         {
-          "length": 8.0,
-          "thickness": 0.3,
-          "height": 3.6,
-          "x": 19.76,
+          "x": 15.1,
           "z": 12.0,
-          "along": "z"
+          "length": 21.8,
+          "along": "x",
+          "thickness": 0.3,
+          "height": 3.8
+        },
+        {
+          "x": 10.9,
+          "z": 6.0,
+          "length": 21.8,
+          "along": "x",
+          "thickness": 0.3,
+          "height": 3.8
         }
       ],
       "benches": [
         {
           "x": 13.0,
-          "z": 7.68,
+          "z": 21.0,
           "rotation": 0.0
         },
         {
-          "x": 3.9400000000000004,
-          "z": 12.0,
-          "rotation": 1.5707963267948966
+          "x": 13.0,
+          "z": 15.0,
+          "rotation": 0.0
         },
         {
-          "x": 22.060000000000002,
-          "z": 12.0,
-          "rotation": 1.5707963267948966
+          "x": 13.0,
+          "z": 9.0,
+          "rotation": 0.0
+        },
+        {
+          "x": 13.0,
+          "z": 3.0,
+          "rotation": 0.0
+        }
+      ],
+      "plants": [
+        {
+          "x": 1.0,
+          "z": 23.0
+        },
+        {
+          "x": 25.0,
+          "z": 23.0
+        },
+        {
+          "x": 1.0,
+          "z": 1.0
+        },
+        {
+          "x": 25.0,
+          "z": 1.0
         }
       ],
       "exhibits": [
         {
-          "id": "hanny",
-          "title": "Hanny’s Voorwerp",
-          "year": "2007",
-          "room": "inventer",
-          "text": "Une bénévole repère un nuage de gaz éclairé par l’activité passée d’un noyau galactique.",
-          "credit": "Hanny van Arkel et Galaxy Zoo",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 18.27
-          },
-          "rotation": 1.5707963267948966,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "stars",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Hanny’s Voorwerp ».",
-          "values": [
-            "Sérendipité",
-            "Transmission"
-          ],
-          "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
-        },
-        {
-          "id": "iphone",
-          "title": "Premier iPhone",
-          "year": "2007",
-          "room": "inventer",
-          "text": "Apple présente un appareil qui réunit téléphone, lecteur multimédia et navigation web autour d’un écran tactile.",
-          "credit": "Apple",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 25.77,
-            "y": 1.77,
-            "z": 7.3
-          },
-          "rotation": -1.5707963267948966,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "chip",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Premier iPhone ».",
-          "values": [
-            "Ingéniosité",
-            "Transmission"
-          ],
-          "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
-        },
-        {
-          "id": "github",
-          "title": "Création de GitHub",
-          "year": "2008",
-          "room": "inventer",
-          "text": "La plateforme facilite l’hébergement de projets Git et la collaboration autour du code source.",
-          "credit": "Équipe fondatrice de GitHub",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 19.5,
-            "y": 1.77,
-            "z": 14.0
-          },
-          "rotation": -1.5707963267948966,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "chip",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Création de GitHub ».",
-          "values": [
-            "Ingéniosité",
-            "Transmission"
-          ],
-          "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
-        },
-        {
-          "id": "yinmn",
-          "title": "Le bleu YInMn",
-          "year": "2009",
-          "room": "inventer",
-          "text": "Une expérience sur des oxydes révèle par hasard un pigment bleu intense, nommé d’après l’yttrium, l’indium et le manganèse.",
-          "credit": "Mas Subramanian, Andrew Smith et leur équipe",
-          "importance": 4,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 3.4,
-            "depth": 0.25,
-            "allocationM2": 32
-          },
-          "model": "pigment",
-          "source": "https://chemistry.oregonstate.edu/impact/2016/06/the-story-of-yinmn-blue",
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Le bleu YInMn ».",
-          "values": [
-            "Sérendipité",
-            "Transmission"
-          ],
-          "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
-        },
-        {
-          "id": "raspberry",
-          "title": "Raspberry Pi",
-          "year": "2012",
-          "room": "inventer",
-          "text": "Un ordinateur sur carte à faible coût rend l’expérimentation informatique plus accessible.",
-          "credit": "Raspberry Pi Foundation",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 5.98,
-            "y": 1.85,
-            "z": 10.0
-          },
-          "rotation": -1.5707963267948966,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "chip",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Raspberry Pi ».",
-          "values": [
-            "Ingéniosité",
-            "Transmission"
-          ],
-          "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
-        },
-        {
-          "id": "3doodler",
-          "title": "3Doodler",
-          "year": "2013",
-          "room": "inventer",
-          "text": "Un stylo extrude un filament qui se rigidifie pour permettre de dessiner des formes dans l’espace.",
-          "credit": "WobbleWorks",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 6.3,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "vial",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « 3Doodler ».",
-          "values": [
-            "Ingéniosité",
-            "Transmission"
-          ],
-          "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
-        },
-        {
-          "id": "burger",
-          "title": "Un hamburger issu de cellules cultivées",
-          "year": "2013",
-          "room": "inventer",
-          "text": "Une dégustation publique présente un prototype de viande cultivée en laboratoire.",
-          "credit": "Mark Post et équipe de Maastricht",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 20.02,
-            "y": 1.85,
-            "z": 10.0
-          },
-          "rotation": 1.5707963267948966,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "cells",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Un hamburger issu de cellules cultivées ».",
-          "values": [
-            "Sérendipité",
-            "Transmission"
-          ],
-          "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
-        },
-        {
-          "id": "beton",
-          "title": "Béton autoréparant",
-          "year": "2015",
-          "room": "inventer",
-          "text": "Des bactéries incorporées au matériau favorisent le colmatage de petites fissures par des dépôts minéraux.",
-          "credit": "Henk Jonkers et TU Delft",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 19.7,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "vault",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Béton autoréparant ».",
-          "values": [
-            "Sérendipité",
-            "Transmission"
-          ],
-          "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
-        },
-        {
-          "id": "falcon",
-          "title": "Falcon 9 revient se poser",
-          "year": "2015",
-          "room": "inventer",
-          "text": "Le premier étage d’une Falcon 9 atterrit après avoir participé à un lancement orbital.",
-          "credit": "SpaceX",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 19.5,
-            "y": 1.85,
-            "z": 10.0
-          },
-          "rotation": -1.5707963267948966,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "rocket",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Falcon 9 revient se poser ».",
-          "values": [
-            "Ingéniosité",
-            "Transmission"
-          ],
-          "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
-        },
-        {
           "id": "alphago",
           "title": "AlphaGo et Lee Sedol",
           "year": "2016",
-          "room": "inventer",
+          "room": "present",
           "text": "Le programme remporte quatre parties sur cinq contre le champion de go Lee Sedol.",
           "credit": "DeepMind et Lee Sedol",
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 6.5,
-            "y": 1.85,
-            "z": 14.0
+            "x": 2.9,
+            "y": 1.75,
+            "z": 18.26
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 2.65,
+            "width": 2.3,
             "depth": 0.25,
-            "allocationM2": 15
+            "allocationM2": 3
           },
           "model": "chip",
           "source": null,
@@ -1457,32 +1518,70 @@
             "Transmission"
           ],
           "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
+          "order": 0
+        },
+        {
+          "id": "panda",
+          "title": "Le panda géant devient « vulnérable »",
+          "year": "2016",
+          "room": "present",
+          "text": "L’UICN revoit le statut du panda géant après la hausse de sa population, grâce notamment à la protection de son habitat.",
+          "credit": "UICN et partenaires chinois",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 6.1,
+            "y": 1.75,
+            "z": 18.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "panda",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Le panda géant devient « vulnérable » ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 1
         },
         {
           "id": "solar",
           "title": "Solar Impulse 2",
           "year": "2016",
-          "room": "inventer",
+          "room": "present",
           "text": "L’avion solaire termine son tour du monde par étapes, sans carburant à bord.",
           "credit": "Bertrand Piccard, André Borschberg et leur équipe",
           "importance": 4,
           "furniture": "tableau",
           "position": {
-            "x": 6.5,
-            "y": 1.85,
-            "z": 10.0
+            "x": 12.5,
+            "y": 1.75,
+            "z": 18.26
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
+            "width": 2.8,
+            "height": 2.25,
             "depth": 0.25
           },
           "footprint": {
-            "width": 3.4,
+            "width": 2.8,
             "depth": 0.25,
-            "allocationM2": 32
+            "allocationM2": 3
           },
           "model": "plane",
           "source": "https://www.fai.org/news/10-years-since-solar-impulse-2-circumnavigation-complete",
@@ -1495,32 +1594,70 @@
             "Transmission"
           ],
           "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
+          "order": 2
+        },
+        {
+          "id": "pet",
+          "title": "Une bactérie dégrade le PET",
+          "year": "2016",
+          "room": "present",
+          "text": "Une équipe décrit une bactérie capable de dégrader un plastique courant, le PET, dans les conditions étudiées.",
+          "credit": "Shosuke Yoshida et collègues",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 15.7,
+            "y": 1.75,
+            "z": 18.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "cells",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Une bactérie dégrade le PET ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 3
         },
         {
           "id": "buso",
           "title": "Une supernova aperçue par hasard",
           "year": "2016",
-          "room": "inventer",
+          "room": "present",
           "text": "Víctor Buso photographie une étoile au début de son explosion. L’analyse scientifique est publiée en 2018.",
           "credit": "Víctor Buso et équipe de Melina Bersten",
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 5.98,
-            "y": 1.85,
-            "z": 14.0
+            "x": 23.1,
+            "y": 1.75,
+            "z": 12.26
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 2.65,
+            "width": 2.3,
             "depth": 0.25,
-            "allocationM2": 15
+            "allocationM2": 3
           },
           "model": "stars",
           "source": null,
@@ -1533,30 +1670,220 @@
             "Transmission"
           ],
           "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
+          "order": 4
+        },
+        {
+          "id": "hywind",
+          "title": "Hywind Scotland",
+          "year": "2017",
+          "room": "present",
+          "text": "Des éoliennes flottantes alimentent le réseau depuis un premier parc commercial au large de l’Écosse.",
+          "credit": "Equinor et Masdar",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 19.9,
+            "y": 1.75,
+            "z": 12.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helicopter",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Hywind Scotland ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 5
+        },
+        {
+          "id": "jebel",
+          "title": "Les fossiles de Jebel Irhoud",
+          "year": "2017",
+          "room": "present",
+          "text": "De nouvelles datations au Maroc éclairent les débuts de l’histoire d’Homo sapiens.",
+          "credit": "Institut Max-Planck et équipe marocaine",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 16.7,
+            "y": 1.75,
+            "z": 12.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "fossil",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Les fossiles de Jebel Irhoud ».",
+          "values": [
+            "Mémoire",
+            "Transmission"
+          ],
+          "legacy": "Conserver et interpréter les traces du passé.",
+          "order": 6
+        },
+        {
+          "id": "cart",
+          "title": "Thérapies CAR-T",
+          "year": "2017",
+          "room": "present",
+          "text": "Des traitements utilisant les cellules immunitaires des patients sont autorisés pour certains cancers du sang.",
+          "credit": "Équipes cliniques et FDA",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 15.7,
+            "y": 1.75,
+            "z": 17.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "cells",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Thérapies CAR-T ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 7
+        },
+        {
+          "id": "kheops",
+          "title": "Une cavité dans la pyramide de Khéops",
+          "year": "2017",
+          "room": "present",
+          "text": "Les muons cosmiques révèlent un grand vide dont l’usage reste indéterminé.",
+          "credit": "ScanPyramids",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 13.5,
+            "y": 1.75,
+            "z": 12.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "vault",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Une cavité dans la pyramide de Khéops ».",
+          "values": [
+            "Mémoire",
+            "Transmission"
+          ],
+          "legacy": "Conserver et interpréter les traces du passé.",
+          "order": 8
+        },
+        {
+          "id": "tham",
+          "title": "Le sauvetage de Tham Luang",
+          "year": "2018",
+          "room": "present",
+          "text": "Des équipes thaïlandaises et internationales évacuent douze jeunes footballeurs et leur entraîneur d’une grotte inondée.",
+          "credit": "Secours thaïlandais et plongeurs internationaux",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 10.3,
+            "y": 1.75,
+            "z": 12.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "rings",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Le sauvetage de Tham Luang ».",
+          "values": [
+            "Entraide",
+            "Transmission"
+          ],
+          "legacy": "Mettre les connaissances et compétences en commun.",
+          "order": 9
         },
         {
           "id": "petase",
           "title": "Une enzyme plus efficace sur le PET",
           "year": "2018",
-          "room": "inventer",
+          "room": "present",
           "text": "Des modifications destinées à étudier une enzyme améliorent de façon inattendue son activité sur ce plastique.",
           "credit": "Université de Portsmouth et NREL",
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 25.77,
-            "y": 1.77,
-            "z": 16.7
+            "x": 9.3,
+            "y": 1.75,
+            "z": 17.74
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
+            "width": 1.5,
+            "height": 1.2,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.65,
+            "width": 1.5,
             "depth": 0.25,
             "allocationM2": 3
           },
@@ -1571,32 +1898,148 @@
             "Transmission"
           ],
           "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
+          "order": 10
+        },
+        {
+          "id": "change",
+          "title": "Chang’e 4",
+          "year": "2019",
+          "room": "present",
+          "text": "La mission chinoise réussit le premier alunissage sur la face cachée de la Lune.",
+          "credit": "CNSA",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 6.1,
+            "y": 1.75,
+            "z": 17.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "lander",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Chang’e 4 ».",
+          "values": [
+            "Exploration",
+            "Transmission"
+          ],
+          "legacy": "Explorer l’Univers et partager les observations.",
+          "order": 11
+        },
+        {
+          "id": "m87",
+          "title": "Le portrait de M87*",
+          "year": "2019",
+          "room": "present",
+          "text": "Un réseau mondial de radiotélescopes révèle l’ombre d’un trou noir entourée d’un anneau lumineux.",
+          "credit": "Event Horizon Telescope",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 2.9,
+            "y": 1.75,
+            "z": 17.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "blackhole",
+          "source": "https://www.eso.org/public/images/eso1907a/",
+          "medium": "Image d’archive",
+          "assetCredit": "EHT Collaboration",
+          "license": "CC BY 4.0",
+          "alt": "Un anneau orange asymétrique entoure l’ombre centrale du trou noir M87*.",
+          "values": [
+            "Exploration",
+            "Transmission"
+          ],
+          "legacy": "Explorer l’Univers et partager les observations.",
+          "image": "assets/m87.webp",
+          "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+          "order": 12
+        },
+        {
+          "id": "arn",
+          "title": "Vaccins à ARN messager",
+          "year": "2020",
+          "room": "present",
+          "text": "Les premières autorisations de vaccins à ARN messager contre la COVID-19 mettent en pratique des décennies de recherche.",
+          "credit": "BioNTech, Pfizer, Moderna et équipes de recherche",
+          "importance": 4,
+          "furniture": "tableau",
+          "position": {
+            "x": 6.1,
+            "y": 1.75,
+            "z": 6.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.8,
+            "height": 2.25,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.8,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helix",
+          "source": "https://www.who.int/news/item/31-12-2020-who-issues-its-first-emergency-use-validation-for-a-covid-19-vaccine-and-emphasizes-need-for-equitable-global-access",
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Vaccins à ARN messager ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 13
         },
         {
           "id": "xenobots",
           "title": "Xénobots expérimentaux",
           "year": "2020",
-          "room": "inventer",
+          "room": "present",
           "text": "Des chercheurs assemblent des cellules de grenouille en structures vivantes étudiées en laboratoire.",
           "credit": "Université du Vermont et université Tufts",
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 20.02,
-            "y": 1.85,
-            "z": 14.0
+            "x": 7.1,
+            "y": 1.75,
+            "z": 11.74
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 2.65,
+            "width": 2.3,
             "depth": 0.25,
-            "allocationM2": 15
+            "allocationM2": 3
           },
           "model": "cells",
           "source": null,
@@ -1609,32 +2052,298 @@
             "Transmission"
           ],
           "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
+          "order": 14
         },
         {
-          "id": "chatgpt",
-          "title": "Lancement public de ChatGPT",
+          "id": "alphafold",
+          "title": "AlphaFold",
+          "year": "2021",
+          "room": "present",
+          "text": "Un système d’intelligence artificielle permet de prédire la structure de nombreuses protéines à partir de leur séquence.",
+          "credit": "DeepMind et EMBL-EBI",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 10.3,
+            "y": 1.75,
+            "z": 11.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helix",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « AlphaFold ».",
+          "values": [
+            "Recherche",
+            "Transmission"
+          ],
+          "legacy": "Construire sur des observations et des outils reproductibles.",
+          "order": 15
+        },
+        {
+          "id": "orca",
+          "title": "Captage du CO₂ avec Orca",
+          "year": "2021",
+          "room": "present",
+          "text": "Une installation islandaise extrait du CO₂ de l’air, destiné à être stocké dans la roche.",
+          "credit": "Climeworks et Carbfix",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 12.5,
+            "y": 1.75,
+            "z": 6.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "vault",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Captage du CO₂ avec Orca ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 16
+        },
+        {
+          "id": "ingenuity",
+          "title": "Ingenuity",
+          "year": "2021",
+          "room": "present",
+          "text": "Le petit hélicoptère démontre qu’un vol motorisé et contrôlé est possible sur Mars.",
+          "credit": "NASA / JPL",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 13.5,
+            "y": 1.75,
+            "z": 11.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helicopter",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Ingenuity ».",
+          "values": [
+            "Exploration",
+            "Transmission"
+          ],
+          "legacy": "Explorer l’Univers et partager les observations.",
+          "order": 17
+        },
+        {
+          "id": "paludisme",
+          "title": "Un vaccin contre le paludisme",
+          "year": "2021",
+          "room": "present",
+          "text": "L’OMS recommande pour la première fois un vaccin antipaludique destiné aux enfants dans les zones à risque.",
+          "credit": "OMS et partenaires",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 16.7,
+            "y": 1.75,
+            "z": 11.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "vial",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Un vaccin contre le paludisme ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 18
+        },
+        {
+          "id": "nif",
+          "title": "Allumage de fusion au NIF",
           "year": "2022",
-          "room": "inventer",
-          "text": "La mise en ligne d’une interface conversationnelle rend les grands modèles de langage accessibles à un large public.",
-          "credit": "OpenAI",
+          "room": "present",
+          "text": "L’énergie dégagée par la fusion dépasse l’énergie laser livrée à la cible. Le bilan énergétique global de l’installation reste déficitaire.",
+          "credit": "Lawrence Livermore National Laboratory",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 18.9,
+            "y": 1.75,
+            "z": 6.26
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "detector",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Allumage de fusion au NIF ».",
+          "values": [
+            "Recherche",
+            "Transmission"
+          ],
+          "legacy": "Construire sur des observations et des outils reproductibles.",
+          "order": 19
+        },
+        {
+          "id": "dart",
+          "title": "DART dévie Dimorphos",
+          "year": "2022",
+          "room": "present",
+          "text": "L’impact volontaire de la sonde modifie la période orbitale de la petite lune d’astéroïde.",
+          "credit": "NASA et Johns Hopkins APL",
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 5.73
+            "x": 23.1,
+            "y": 1.75,
+            "z": 11.74
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
+          },
+          "model": "lander",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « DART dévie Dimorphos ».",
+          "values": [
+            "Exploration",
+            "Transmission"
+          ],
+          "legacy": "Explorer l’Univers et partager les observations.",
+          "order": 20
+        },
+        {
+          "id": "webb",
+          "title": "James-Webb",
+          "year": "2022",
+          "room": "present",
+          "text": "Les premières images scientifiques sont publiées en juillet 2022. Le miroir à 18 segments collecte la lumière, dont l’infrarouge, pour étudier des astres lointains.",
+          "credit": "NASA, ESA et ASC",
+          "importance": 4,
+          "furniture": "tableau",
+          "position": {
+            "x": 23.24,
+            "y": 1.75,
+            "z": 0.23
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.8,
+            "height": 2.25,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.8,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "webb",
+          "source": "https://science.nasa.gov/mission/webb/webbs-first-images/",
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « James-Webb ».",
+          "values": [
+            "Exploration",
+            "Transmission"
+          ],
+          "legacy": "Explorer l’Univers et partager les observations.",
+          "order": 21
+        },
+        {
+          "id": "chatgpt",
+          "title": "Lancement public de ChatGPT",
+          "year": "2022",
+          "room": "present",
+          "text": "La mise en ligne d’une interface conversationnelle rend les grands modèles de langage accessibles à un large public.",
+          "credit": "OpenAI",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 18.9,
+            "y": 1.75,
+            "z": 5.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
           },
           "model": "chip",
           "source": null,
@@ -1647,32 +2356,298 @@
             "Transmission"
           ],
           "legacy": "Repousser les limites des techniques disponibles.",
-          "theme": "Le génie des inventeurs"
+          "order": 22
         },
         {
-          "id": "edition",
-          "title": "Une thérapie génétique personnalisée",
-          "year": "2025",
-          "room": "inventer",
-          "text": "Un nourrisson atteint d’une maladie métabolique reçoit un traitement d’édition génétique conçu pour son cas.",
-          "credit": "Children’s Hospital of Philadelphia et Penn Medicine",
+          "id": "endurance",
+          "title": "L’épave de l’Endurance",
+          "year": "2022",
+          "room": "present",
+          "text": "L’expédition Endurance22 retrouve le navire de Shackleton au fond de la mer de Weddell.",
+          "credit": "Falklands Maritime Heritage Trust et Endurance22",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 17.39,
+            "y": 1.75,
+            "z": 0.23
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "ship",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « L’épave de l’Endurance ».",
+          "values": [
+            "Mémoire",
+            "Transmission"
+          ],
+          "legacy": "Conserver et interpréter les traces du passé.",
+          "order": 23
+        },
+        {
+          "id": "t2t",
+          "title": "Un génome humain de référence sans lacunes",
+          "year": "2022",
+          "room": "present",
+          "text": "Le consortium Telomere-to-Telomere comble les lacunes restantes dans les chromosomes de la référence étudiée, qui ne comprend pas le chromosome Y.",
+          "credit": "Consortium T2T",
+          "importance": 1,
+          "furniture": "tableau",
+          "position": {
+            "x": 15.7,
+            "y": 1.75,
+            "z": 5.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.5,
+            "height": 1.2,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.5,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helix",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Un génome humain de référence sans lacunes ».",
+          "values": [
+            "Recherche",
+            "Transmission"
+          ],
+          "legacy": "Construire sur des observations et des outils reproductibles.",
+          "order": 24
+        },
+        {
+          "id": "casgevy",
+          "title": "Casgevy",
+          "year": "2023",
+          "room": "present",
+          "text": "Le Royaume-Uni autorise le premier traitement utilisant CRISPR-Cas9, destiné à certaines maladies héréditaires du sang.",
+          "credit": "MHRA, Vertex et CRISPR Therapeutics",
+          "importance": 3,
+          "furniture": "tableau",
+          "position": {
+            "x": 12.5,
+            "y": 1.75,
+            "z": 5.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "helix",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Casgevy ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 25
+        },
+        {
+          "id": "bbnj",
+          "title": "Traité sur la biodiversité en haute mer",
+          "year": "2023",
+          "room": "present",
+          "text": "L’ONU adopte un accord pour protéger la biodiversité marine au-delà des juridictions nationales.",
+          "credit": "Nations unies",
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 12.0
+            "x": 11.54,
+            "y": 1.75,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
+          },
+          "model": "map",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « Traité sur la biodiversité en haute mer ».",
+          "values": [
+            "Responsabilité",
+            "Transmission"
+          ],
+          "legacy": "Préserver des ressources pour les générations futures.",
+          "order": 26
+        },
+        {
+          "id": "papyrus",
+          "title": "Les papyrus d’Herculanum",
+          "year": "2024",
+          "room": "present",
+          "text": "L’imagerie et l’analyse numérique permettent de déchiffrer des passages d’un rouleau carbonisé sans l’ouvrir physiquement.",
+          "credit": "Équipes du Vesuvius Challenge",
+          "importance": 4,
+          "furniture": "tableau",
+          "position": {
+            "x": 8.61,
+            "y": 1.75,
+            "z": 0.23
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 2.8,
+            "height": 2.25,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.8,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "scroll",
+          "source": "https://scrollprize.org/grandprize",
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Les papyrus d’Herculanum ».",
+          "values": [
+            "Mémoire",
+            "Transmission"
+          ],
+          "legacy": "Conserver et interpréter les traces du passé.",
+          "order": 27
+        },
+        {
+          "id": "egypte",
+          "title": "L’Égypte élimine le paludisme",
+          "year": "2024",
+          "room": "present",
+          "text": "L’OMS certifie l’Égypte exempte de transmission locale du paludisme après des décennies de lutte.",
+          "credit": "Égypte et OMS",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 6.1,
+            "y": 1.75,
+            "z": 5.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "map",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Illustration de l’œuvre « L’Égypte élimine le paludisme ».",
+          "values": [
+            "Soin",
+            "Transmission"
+          ],
+          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
+          "order": 28
+        },
+        {
+          "id": "willow",
+          "title": "Willow et les erreurs quantiques",
+          "year": "2024",
+          "room": "present",
+          "text": "L’augmentation de la taille du code expérimental réduit le taux d’erreur logique sous le seuil de correction.",
+          "credit": "Google Quantum AI",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 2.9,
+            "y": 1.75,
+            "z": 5.74
+          },
+          "rotation": 3.141592653589793,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "model": "chip",
+          "source": null,
+          "medium": "Maquette procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "alt": "Maquette de l’œuvre « Willow et les erreurs quantiques ».",
+          "values": [
+            "Recherche",
+            "Transmission"
+          ],
+          "legacy": "Construire sur des observations et des outils reproductibles.",
+          "order": 29
+        },
+        {
+          "id": "edition",
+          "title": "Une thérapie génétique personnalisée",
+          "year": "2025",
+          "room": "present",
+          "text": "Un nourrisson atteint d’une maladie métabolique reçoit un traitement d’édition génétique conçu pour son cas.",
+          "credit": "Children’s Hospital of Philadelphia et Penn Medicine",
+          "importance": 2,
+          "furniture": "tableau",
+          "position": {
+            "x": 2.76,
+            "y": 1.75,
+            "z": 0.23
+          },
+          "rotation": 0.0,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
           },
           "model": "helix",
           "source": null,
@@ -1685,14 +2660,14 @@
             "Transmission"
           ],
           "legacy": "Prêter attention aux résultats inattendus.",
-          "theme": "Le cabinet des curiosités"
+          "order": 30
         }
       ]
     },
     {
-      "id": "proteger",
-      "title": "Protéger",
-      "description": "Les victoires de la médecine, la sauvegarde de la planète et la force de l’union.",
+      "id": "futur",
+      "title": "Futur",
+      "description": "Les découvertes de demain, telles que nous les imaginons.",
       "dimensions": {
         "width": 30,
         "depth": 22,
@@ -1710,968 +2685,410 @@
         "height": 3.9
       },
       "colors": {
-        "wall": "#e9e7e3",
-        "floor": "#6b4a30",
-        "accent": "#6f9a7c"
+        "wall": "#e3dccd",
+        "floor": "#4f3d2e",
+        "accent": "#7a6aa8"
       },
       "floorMaterial": "oak",
       "lighting": {
         "height": 5.4,
         "ambient": 0.9
       },
-      "values": [
-        "Curiosité",
-        "Transmission",
-        "Soin",
-        "Responsabilité"
-      ],
       "partitions": [
         {
-          "length": 8.0,
+          "x": 10.0,
+          "z": 13.1,
+          "length": 17.8,
+          "along": "z",
           "thickness": 0.3,
-          "height": 3.6,
-          "x": 15.0,
-          "z": 5.279999999999999,
-          "along": "x"
+          "height": 3.8
         },
         {
-          "length": 8.0,
+          "x": 20.0,
+          "z": 8.9,
+          "length": 17.8,
+          "along": "z",
           "thickness": 0.3,
-          "height": 3.6,
-          "x": 15.0,
-          "z": 16.72,
-          "along": "x"
+          "height": 3.8
         }
       ],
       "benches": [
         {
-          "x": 21.0,
+          "x": 5.0,
           "z": 11.0,
           "rotation": 1.5707963267948966
         },
         {
           "x": 15.0,
-          "z": 2.9799999999999995,
-          "rotation": 0.0
+          "z": 11.0,
+          "rotation": 1.5707963267948966
         },
         {
-          "x": 15.0,
-          "z": 19.02,
-          "rotation": 0.0
+          "x": 25.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        }
+      ],
+      "plants": [
+        {
+          "x": 1.0,
+          "z": 21.0
+        },
+        {
+          "x": 1.0,
+          "z": 1.0
+        },
+        {
+          "x": 29.0,
+          "z": 21.0
+        },
+        {
+          "x": 29.0,
+          "z": 1.0
         }
       ],
       "exhibits": [
         {
-          "id": "papahanaumokuakea",
-          "title": "Papahānaumokuākea",
-          "year": "2006",
-          "room": "proteger",
-          "text": "Une vaste zone marine protégée est créée autour des îles hawaïennes du Nord-Ouest.",
-          "credit": "États-Unis et partenaires hawaïens",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.07,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "map",
+          "credit": "Musée des réussites de l’Humanité",
           "source": null,
           "medium": "Illustration procédurale",
           "assetCredit": "Les Bronzés font du code",
           "license": null,
-          "alt": "Illustration de l’œuvre « Papahānaumokuākea ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "hpv",
-          "title": "Vaccin contre les HPV",
-          "year": "2006",
-          "room": "proteger",
-          "text": "Les premiers vaccins contre certains papillomavirus humains ouvrent une voie de prévention pour plusieurs cancers.",
-          "credit": "Équipes de recherche et autorités sanitaires",
-          "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 21.2,
-            "y": 1.77,
-            "z": 21.77
+            "x": 9.74,
+            "y": 1.75,
+            "z": 19.18
           },
-          "rotation": 3.141592653589793,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
+            "width": 2.8,
+            "height": 2.25,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.65,
+            "width": 2.8,
             "depth": 0.25,
             "allocationM2": 3
           },
-          "model": "vial",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Vaccin contre les HPV ».",
-          "values": [
-            "Soin",
-            "Transmission"
-          ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
-        },
-        {
-          "id": "ips",
-          "title": "Cellules souches pluripotentes induites",
-          "year": "2006–2007",
-          "room": "proteger",
-          "text": "Des cellules adultes retrouvent un état pluripotent en laboratoire, d’abord chez la souris, puis chez l’humain.",
-          "credit": "Shinya Yamanaka et équipes de recherche",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 11.46,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "cells",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Cellules souches pluripotentes induites ».",
-          "values": [
-            "Soin",
-            "Transmission"
-          ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
-        },
-        {
-          "id": "galaxyzoo",
-          "title": "Galaxy Zoo",
-          "year": "2007",
-          "room": "proteger",
-          "text": "Des internautes aident les astronomes à classer un grand nombre de galaxies.",
-          "credit": "Équipe Galaxy Zoo et bénévoles",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 25.33,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
-            "depth": 0.25,
-            "allocationM2": 3
-          },
-          "model": "stars",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Galaxy Zoo ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "khan",
-          "title": "Khan Academy",
-          "year": "2008",
-          "room": "proteger",
-          "text": "Un projet éducatif devient une organisation qui diffuse gratuitement des ressources d’apprentissage.",
-          "credit": "Sal Khan et Khan Academy",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 15.0,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "book",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Khan Academy ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "svalbard",
-          "title": "La réserve mondiale de semences",
-          "year": "2008",
-          "room": "proteger",
-          "text": "La réserve des îles Svalbard ouvre pour conserver des copies de sécurité des collections de semences du monde entier.",
-          "credit": "Norvège, NordGen et Crop Trust",
+          "id": "pernicies",
+          "title": "Télescope Pernicies",
+          "year": "2030",
           "importance": 4,
+          "model": "stars",
+          "text": "Lancé par l’ESA, le télescope Pernicies observe directement la matière noire. Son capteur ultra-performant transmet les données en temps réel aux centres de recherche.",
+          "theme": "L’Homme et la science",
+          "legacy": "Rendre visible l’invisible.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « Télescope Pernicies ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 0
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "furniture": "tableau",
+          "position": {
+            "x": 9.74,
+            "y": 1.75,
+            "z": 10.06
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "id": "scire",
+          "title": "Implant Scire",
+          "year": "2034",
+          "importance": 3,
+          "model": "chip",
+          "text": "Développé par les laboratoires ShareLife, l’implant Scire transfère l’ensemble des connaissances et souvenirs de son porteur vers un autre individu équipé du même dispositif.",
+          "theme": "L’Homme et la science",
+          "legacy": "Partager le savoir en quelques secondes.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « Implant Scire ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 1
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "furniture": "tableau",
+          "position": {
+            "x": 19.74,
+            "y": 1.75,
+            "z": 5.86
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "id": "apternasis",
+          "title": "Apternasis",
+          "year": "2037",
+          "importance": 2,
+          "model": "fossil",
+          "text": "Espèce découverte dans la fosse de Nilhur, à près de 20 000 mètres de profondeur. Classification : Animalia, Actioageti, Carpaeate, Liuale, plusar.",
+          "theme": "L’Homme et la science",
+          "legacy": "Le vivant s’adapte aux milieux les plus hostiles.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « Apternasis ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 2
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "furniture": "tableau",
+          "position": {
+            "x": 19.74,
+            "y": 1.75,
+            "z": 11.94
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "id": "samuel",
+          "title": "Portrait de Samuel – « Un travail retrouvé »",
+          "year": "2039",
+          "importance": 2,
+          "model": "hand",
+          "text": "Analyste financier, Samuel retrouve le plaisir de son métier : l’intelligence artificielle automatise une grande partie de ses tâches administratives.",
+          "theme": "L’Homme et le travail",
+          "legacy": "Se libérer des tâches répétitives.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « Portrait de Samuel – « Un travail retrouvé » ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 3
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "furniture": "tableau",
+          "position": {
+            "x": 10.26,
+            "y": 1.75,
+            "z": 16.14
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 1.85,
+            "height": 1.5,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 1.85,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "id": "stanford",
+          "title": "« L’IA au service de l’épanouissement professionnel »",
+          "year": "2040",
+          "importance": 2,
+          "model": "map",
+          "text": "Étude fictive de l’Université de Stanford menée auprès de 90 000 professionnels sur les gains de temps et le bien-être au travail.",
+          "theme": "L’Homme et le travail",
+          "legacy": "Mesurer ce que la technologie change pour les travailleurs.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « « L’IA au service de l’épanouissement professionnel » ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 4
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
           "furniture": "tableau",
           "position": {
             "x": 29.77,
-            "y": 1.85,
+            "y": 1.75,
+            "z": 16.54
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 1.9,
+            "depth": 0.25
+          },
+          "footprint": {
+            "width": 2.3,
+            "depth": 0.25,
+            "allocationM2": 3
+          },
+          "id": "bonheur",
+          "title": "« Un bonheur retrouvé »",
+          "year": "2041",
+          "importance": 3,
+          "model": "planet",
+          "text": "Huile sur toile, 800 × 526 mm, conservée au Musée de l’Orangerie. Un père partage un moment de complicité avec ses enfants en pleine nature.",
+          "theme": "L’Homme et le travail",
+          "legacy": "Retrouver du temps pour soi et pour ses proches.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « « Un bonheur retrouvé » ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 5
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
+          "source": null,
+          "medium": "Illustration procédurale",
+          "assetCredit": "Les Bronzés font du code",
+          "license": null,
+          "furniture": "tableau",
+          "position": {
+            "x": 29.77,
+            "y": 1.75,
             "z": 11.0
           },
           "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 3.4,
-            "depth": 0.25,
-            "allocationM2": 32
-          },
-          "model": "vault",
-          "source": "https://www.seedvault.no/about/history/",
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « La réserve mondiale de semences ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "haiti",
-          "title": "Cartographier Haïti après le séisme",
-          "year": "2010",
-          "room": "proteger",
-          "text": "Des bénévoles actualisent OpenStreetMap pour soutenir le travail des équipes humanitaires.",
-          "credit": "Communauté OpenStreetMap",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 16.98
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "map",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Cartographier Haïti après le séisme ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "chili",
-          "title": "Les 33 mineurs chiliens",
-          "year": "2010",
-          "room": "proteger",
-          "text": "Des équipes de secours remontent les mineurs piégés grâce à un forage et à une capsule de sauvetage.",
-          "credit": "Mineurs et secours chiliens",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 18.54,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
             "width": 1.85,
-            "height": 1.7,
+            "height": 1.5,
             "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "capsule",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Les 33 mineurs chiliens ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "foldit",
-          "title": "Les joueurs de Foldit",
-          "year": "2011",
-          "room": "proteger",
-          "text": "Des joueurs construisent des modèles qui aident à résoudre la structure d’une protéine étudiée par les chercheurs.",
-          "credit": "Communauté Foldit et équipes universitaires",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 16.46
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "helix",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Les joueurs de Foldit ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "enable",
-          "title": "La communauté e-NABLE",
-          "year": "2013",
-          "room": "proteger",
-          "text": "Un réseau de bénévoles partage des modèles de dispositifs d’assistance de la main imprimables en 3D.",
-          "credit": "Communauté e-NABLE",
-          "importance": 4,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 5.54
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 3.4,
-            "depth": 0.25,
-            "allocationM2": 32
-          },
-          "model": "hand",
-          "source": "https://enablingthefuture.org/about/",
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « La communauté e-NABLE ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "hepatite",
-          "title": "Antiviraux contre l’hépatite C",
-          "year": "2013–2014",
-          "room": "proteger",
-          "text": "De nouveaux antiviraux à action directe facilitent des traitements courts à taux de guérison élevés.",
-          "credit": "Recherche clinique et pharmaceutique",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 5.54
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "vial",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Antiviraux contre l’hépatite C ».",
-          "values": [
-            "Soin",
-            "Transmission"
-          ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
-        },
-        {
-          "id": "missingmaps",
-          "title": "Missing Maps",
-          "year": "2014",
-          "room": "proteger",
-          "text": "Des organisations et bénévoles cartographient des zones insuffisamment documentées pour soutenir les actions humanitaires.",
-          "credit": "Croix-Rouge, MSF et Humanitarian OpenStreetMap Team",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 5.02
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "map",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Missing Maps ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "paris",
-          "title": "L’Accord de Paris",
-          "year": "2015",
-          "room": "proteger",
-          "text": "Les parties à la convention climat adoptent un accord international qui organise leur réponse au réchauffement.",
-          "credit": "Parties à la CCNUCC",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 16.98
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "rings",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « L’Accord de Paris ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "panda",
-          "title": "Le panda géant devient « vulnérable »",
-          "year": "2016",
-          "room": "proteger",
-          "text": "L’UICN revoit le statut du panda géant après la hausse de sa population, grâce notamment à la protection de son habitat.",
-          "credit": "UICN et partenaires chinois",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 22.09,
-            "y": 1.77,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "panda",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Le panda géant devient « vulnérable » ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "pet",
-          "title": "Une bactérie dégrade le PET",
-          "year": "2016",
-          "room": "proteger",
-          "text": "Une équipe décrit une bactérie capable de dégrader un plastique courant, le PET, dans les conditions étudiées.",
-          "credit": "Shosuke Yoshida et collègues",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 17.0,
-            "y": 1.85,
-            "z": 16.46
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "cells",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Une bactérie dégrade le PET ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "hywind",
-          "title": "Hywind Scotland",
-          "year": "2017",
-          "room": "proteger",
-          "text": "Des éoliennes flottantes alimentent le réseau depuis un premier parc commercial au large de l’Écosse.",
-          "credit": "Equinor et Masdar",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 29.77,
-            "y": 1.77,
-            "z": 5.3
-          },
-          "rotation": -1.5707963267948966,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
             "depth": 0.25,
             "allocationM2": 3
           },
-          "model": "helicopter",
+          "id": "mochelle",
+          "title": "Recueil de Bernard Mochelle – « L’essence de l’Homme »",
+          "year": "2043",
+          "importance": 2,
+          "model": "book",
+          "text": "Le philosophe Bernard Mochelle explore la beauté de l’existence humaine, la richesse des émotions et l’importance des relations entre les individus.",
+          "theme": "La connaissance de l’Homme",
+          "legacy": "Penser ce qui reste humain.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « Recueil de Bernard Mochelle – « L’essence de l’Homme » ».",
+          "values": [
+            "Imagination"
+          ],
+          "order": 6
+        },
+        {
+          "credit": "Musée des réussites de l’Humanité",
           "source": null,
           "medium": "Illustration procédurale",
           "assetCredit": "Les Bronzés font du code",
           "license": null,
-          "alt": "Illustration de l’œuvre « Hywind Scotland ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "cart",
-          "title": "Thérapies CAR-T",
-          "year": "2017",
-          "room": "proteger",
-          "text": "Des traitements utilisant les cellules immunitaires des patients sont autorisés pour certains cancers du sang.",
-          "credit": "Équipes cliniques et FDA",
-          "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 25.63,
-            "y": 1.77,
-            "z": 0.23
+            "x": 20.26,
+            "y": 1.75,
+            "z": 5.86
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
+            "width": 2.3,
+            "height": 1.9,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "cells",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Thérapies CAR-T ».",
-          "values": [
-            "Soin",
-            "Transmission"
-          ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
-        },
-        {
-          "id": "tham",
-          "title": "Le sauvetage de Tham Luang",
-          "year": "2018",
-          "room": "proteger",
-          "text": "Des équipes thaïlandaises et internationales évacuent douze jeunes footballeurs et leur entraîneur d’une grotte inondée.",
-          "credit": "Secours thaïlandais et plongeurs internationaux",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 4.67,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "rings",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Le sauvetage de Tham Luang ».",
-          "values": [
-            "Entraide",
-            "Transmission"
-          ],
-          "legacy": "Mettre les connaissances et compétences en commun.",
-          "theme": "L’union fait la force"
-        },
-        {
-          "id": "arn",
-          "title": "Vaccins à ARN messager",
-          "year": "2020",
-          "room": "proteger",
-          "text": "Les premières autorisations de vaccins à ARN messager contre la COVID-19 mettent en pratique des décennies de recherche.",
-          "credit": "BioNTech, Pfizer, Moderna et équipes de recherche",
-          "importance": 4,
-          "furniture": "tableau",
-          "position": {
-            "x": 13.0,
-            "y": 1.85,
-            "z": 5.02
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 3.4,
-            "height": 2.9,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 3.4,
-            "depth": 0.25,
-            "allocationM2": 32
-          },
-          "model": "helix",
-          "source": "https://www.who.int/news/item/31-12-2020-who-issues-its-first-emergency-use-validation-for-a-covid-19-vaccine-and-emphasizes-need-for-equitable-global-access",
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Vaccins à ARN messager ».",
-          "values": [
-            "Soin",
-            "Transmission"
-          ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
-        },
-        {
-          "id": "orca",
-          "title": "Captage du CO₂ avec Orca",
-          "year": "2021",
-          "room": "proteger",
-          "text": "Une installation islandaise extrait du CO₂ de l’air, destiné à être stocké dans la roche.",
-          "credit": "Climeworks et Carbfix",
-          "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 4.37,
-            "y": 1.85,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "vault",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Captage du CO₂ avec Orca ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "paludisme",
-          "title": "Un vaccin contre le paludisme",
-          "year": "2021",
-          "room": "proteger",
-          "text": "L’OMS recommande pour la première fois un vaccin antipaludique destiné aux enfants dans les zones à risque.",
-          "credit": "OMS et partenaires",
-          "importance": 1,
-          "furniture": "tableau",
-          "position": {
-            "x": 29.77,
-            "y": 1.77,
-            "z": 16.7
-          },
-          "rotation": -1.5707963267948966,
-          "dimensions": {
-            "width": 1.65,
-            "height": 1.3,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.65,
+            "width": 2.3,
             "depth": 0.25,
             "allocationM2": 3
           },
-          "model": "vial",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « Un vaccin contre le paludisme ».",
-          "values": [
-            "Soin",
-            "Transmission"
-          ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
-        },
-        {
-          "id": "casgevy",
-          "title": "Casgevy",
-          "year": "2023",
-          "room": "proteger",
-          "text": "Le Royaume-Uni autorise le premier traitement utilisant CRISPR-Cas9, destiné à certaines maladies héréditaires du sang.",
-          "credit": "MHRA, Vertex et CRISPR Therapeutics",
+          "id": "surveillance",
+          "title": "« L’Homme sous surveillance »",
+          "year": "2045",
           "importance": 3,
-          "furniture": "tableau",
-          "position": {
-            "x": 7.91,
-            "y": 1.85,
-            "z": 0.23
-          },
-          "rotation": 0.0,
-          "dimensions": {
-            "width": 2.65,
-            "height": 2.4,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 2.65,
-            "depth": 0.25,
-            "allocationM2": 15
-          },
-          "model": "helix",
-          "source": null,
-          "medium": "Maquette procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Maquette de l’œuvre « Casgevy ».",
+          "model": "cells",
+          "text": "Installation immersive : une cellule entièrement contrôlée par une IA omniprésente. À partir de quel moment la recherche de sécurité devient-elle une privation de liberté ?",
+          "theme": "La connaissance de l’Homme",
+          "legacy": "Garder le contrôle de nos outils.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « « L’Homme sous surveillance » ».",
           "values": [
-            "Soin",
-            "Transmission"
+            "Imagination"
           ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
+          "order": 7
         },
         {
-          "id": "bbnj",
-          "title": "Traité sur la biodiversité en haute mer",
-          "year": "2023",
-          "room": "proteger",
-          "text": "L’ONU adopte un accord pour protéger la biodiversité marine au-delà des juridictions nationales.",
-          "credit": "Nations unies",
-          "importance": 2,
-          "furniture": "tableau",
-          "position": {
-            "x": 8.8,
-            "y": 1.77,
-            "z": 21.77
-          },
-          "rotation": 3.141592653589793,
-          "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
-            "depth": 0.25
-          },
-          "footprint": {
-            "width": 1.85,
-            "depth": 0.25,
-            "allocationM2": 8
-          },
-          "model": "map",
+          "credit": "Musée des réussites de l’Humanité",
           "source": null,
           "medium": "Illustration procédurale",
           "assetCredit": "Les Bronzés font du code",
           "license": null,
-          "alt": "Illustration de l’œuvre « Traité sur la biodiversité en haute mer ».",
-          "values": [
-            "Responsabilité",
-            "Transmission"
-          ],
-          "legacy": "Préserver des ressources pour les générations futures.",
-          "theme": "Sauvegarder notre planète"
-        },
-        {
-          "id": "egypte",
-          "title": "L’Égypte élimine le paludisme",
-          "year": "2024",
-          "room": "proteger",
-          "text": "L’OMS certifie l’Égypte exempte de transmission locale du paludisme après des décennies de lutte.",
-          "credit": "Égypte et OMS",
-          "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 12.93,
-            "y": 1.77,
-            "z": 21.77
+            "x": 29.77,
+            "y": 1.75,
+            "z": 2.69
           },
-          "rotation": 3.141592653589793,
+          "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 1.85,
-            "height": 1.7,
+            "width": 2.8,
+            "height": 2.25,
             "depth": 0.25
           },
           "footprint": {
-            "width": 1.85,
+            "width": 2.8,
             "depth": 0.25,
-            "allocationM2": 8
+            "allocationM2": 3
           },
-          "model": "map",
-          "source": null,
-          "medium": "Illustration procédurale",
-          "assetCredit": "Les Bronzés font du code",
-          "license": null,
-          "alt": "Illustration de l’œuvre « L’Égypte élimine le paludisme ».",
+          "id": "contemplation",
+          "title": "« Contemplation »",
+          "year": "2046",
+          "importance": 4,
+          "model": "blackhole",
+          "text": "Un homme seul face à la Lune. Malgré les progrès, la curiosité, le rêve et le besoin de donner un sens à son existence restent profondément humains.",
+          "theme": "La connaissance de l’Homme",
+          "legacy": "Continuer à rêver.",
+          "room": "futur",
+          "alt": "Illustration de l’œuvre « « Contemplation » ».",
           "values": [
-            "Soin",
-            "Transmission"
+            "Imagination"
           ],
-          "legacy": "Développer de nouveaux moyens de prévention et de soin.",
-          "theme": "Les victoires de la médecine"
+          "order": 8
         }
       ]
     }

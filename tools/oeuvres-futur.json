@@ -1,0 +1,335 @@
+[
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "pernicies",
+    "title": "Télescope Pernicies",
+    "year": "2030",
+    "importance": 4,
+    "model": "stars",
+    "text": "Lancé par l’ESA, le télescope Pernicies observe directement la matière noire. Son capteur ultra-performant transmet les données en temps réel aux centres de recherche.",
+    "theme": "L’Homme et la science",
+    "legacy": "Rendre visible l’invisible.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « Télescope Pernicies ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "scire",
+    "title": "Implant Scire",
+    "year": "2034",
+    "importance": 3,
+    "model": "chip",
+    "text": "Développé par les laboratoires ShareLife, l’implant Scire transfère l’ensemble des connaissances et souvenirs de son porteur vers un autre individu équipé du même dispositif.",
+    "theme": "L’Homme et la science",
+    "legacy": "Partager le savoir en quelques secondes.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « Implant Scire ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "apternasis",
+    "title": "Apternasis",
+    "year": "2037",
+    "importance": 2,
+    "model": "fossil",
+    "text": "Espèce découverte dans la fosse de Nilhur, à près de 20 000 mètres de profondeur. Classification : Animalia, Actioageti, Carpaeate, Liuale, plusar.",
+    "theme": "L’Homme et la science",
+    "legacy": "Le vivant s’adapte aux milieux les plus hostiles.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « Apternasis ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "samuel",
+    "title": "Portrait de Samuel – « Un travail retrouvé »",
+    "year": "2039",
+    "importance": 2,
+    "model": "hand",
+    "text": "Analyste financier, Samuel retrouve le plaisir de son métier : l’intelligence artificielle automatise une grande partie de ses tâches administratives.",
+    "theme": "L’Homme et le travail",
+    "legacy": "Se libérer des tâches répétitives.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « Portrait de Samuel – « Un travail retrouvé » ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "stanford",
+    "title": "« L’IA au service de l’épanouissement professionnel »",
+    "year": "2040",
+    "importance": 2,
+    "model": "map",
+    "text": "Étude fictive de l’Université de Stanford menée auprès de 90 000 professionnels sur les gains de temps et le bien-être au travail.",
+    "theme": "L’Homme et le travail",
+    "legacy": "Mesurer ce que la technologie change pour les travailleurs.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « « L’IA au service de l’épanouissement professionnel » ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "bonheur",
+    "title": "« Un bonheur retrouvé »",
+    "year": "2041",
+    "importance": 3,
+    "model": "planet",
+    "text": "Huile sur toile, 800 × 526 mm, conservée au Musée de l’Orangerie. Un père partage un moment de complicité avec ses enfants en pleine nature.",
+    "theme": "L’Homme et le travail",
+    "legacy": "Retrouver du temps pour soi et pour ses proches.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « « Un bonheur retrouvé » ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "mochelle",
+    "title": "Recueil de Bernard Mochelle – « L’essence de l’Homme »",
+    "year": "2043",
+    "importance": 2,
+    "model": "book",
+    "text": "Le philosophe Bernard Mochelle explore la beauté de l’existence humaine, la richesse des émotions et l’importance des relations entre les individus.",
+    "theme": "La connaissance de l’Homme",
+    "legacy": "Penser ce qui reste humain.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « Recueil de Bernard Mochelle – « L’essence de l’Homme » ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "surveillance",
+    "title": "« L’Homme sous surveillance »",
+    "year": "2045",
+    "importance": 3,
+    "model": "cells",
+    "text": "Installation immersive : une cellule entièrement contrôlée par une IA omniprésente. À partir de quel moment la recherche de sécurité devient-elle une privation de liberté ?",
+    "theme": "La connaissance de l’Homme",
+    "legacy": "Garder le contrôle de nos outils.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « « L’Homme sous surveillance » ».",
+    "values": [
+      "Imagination"
+    ]
+  },
+  {
+    "credit": "Musée des réussites de l’Humanité",
+    "source": null,
+    "medium": "Illustration procédurale",
+    "assetCredit": "Les Bronzés font du code",
+    "license": null,
+    "furniture": "tableau",
+    "position": {
+      "x": 0,
+      "y": 1.75,
+      "z": 0
+    },
+    "rotation": 0,
+    "dimensions": {
+      "width": 1.85,
+      "height": 1.5,
+      "depth": 0.25
+    },
+    "footprint": {
+      "width": 1.85,
+      "depth": 0.25,
+      "allocationM2": 3
+    },
+    "id": "contemplation",
+    "title": "« Contemplation »",
+    "year": "2046",
+    "importance": 4,
+    "model": "blackhole",
+    "text": "Un homme seul face à la Lune. Malgré les progrès, la curiosité, le rêve et le besoin de donner un sens à son existence restent profondément humains.",
+    "theme": "La connaissance de l’Homme",
+    "legacy": "Continuer à rêver.",
+    "room": "futur",
+    "alt": "Illustration de l’œuvre « « Contemplation » ».",
+    "values": [
+      "Imagination"
+    ]
+  }
+]

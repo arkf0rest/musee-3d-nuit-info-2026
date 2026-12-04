@@ -1,6 +1,6 @@
 # Musée des réussites de l’Humanité
 
-L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes salles : **Explorer** à gauche, **Inventer** en face et **Protéger** à droite. Les 64 œuvres sont présentées en tableaux, sur les murs et sur deux cimaises par salle ; la pièce maîtresse occupe le centre du mur du fond.
+Le musée couvre 2006–2046. Un hall avec un escalier monumental ouvre sur trois salles : **Passé** (2006–2015) à gauche, **Présent** (2016–2025) en face et **Futur** (œuvres imaginées pour 2030–2046) à droite. Chaque salle est un parcours en labyrinthe : des cimaises en zigzag imposent un sens de visite, et les tableaux sont accrochés dans l’ordre chronologique du parcours. Une mini-carte montre la position du visiteur et une barre de progression indique les œuvres vues dans chaque salle.
 
 ## Mise en ligne
 
@@ -32,7 +32,8 @@ Ouvrir [la visite 3D](http://127.0.0.1:8765/visite.html) ou [le catalogue](http:
 
 | Fichier | Responsabilité |
 | --- | --- |
-| `tools/build_layout.py` | Regroupe les huit thèmes d’origine (`tools/salles-origine.json`) en trois salles et place automatiquement les œuvres. Relancer `python3 tools/build_layout.py` après une modification. |
+| `tools/build_layout.py` | Construit les trois salles en labyrinthe à partir des œuvres historiques (`tools/salles-origine.json`) et des œuvres du futur (`tools/oeuvres-futur.json`). Relancer `python3 tools/build_layout.py` après une modification. |
+| `src/hud.js` | Mini-carte vue de dessus et barre de progression du parcours. |
 | `museum-layout.json` | Architecture, coordonnées, couleurs, ambiances, mobilier et cartels. Les coordonnées sont en mètres. L’origine locale de chaque salle est son coin nord-ouest. |
 | `src/gallery.js` | Chargement des données, zones et points d’entrée. |
 | `src/scene.js` | Géométrie, chargement des salles proches, collisions, recherche des œuvres visées. |
