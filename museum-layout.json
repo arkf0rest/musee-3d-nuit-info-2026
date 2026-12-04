@@ -54,14 +54,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#232e46",
-        "floor": "#493c3a",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#d7ac62"
       },
-      "floorMaterial": "oak",
+      "floorMaterial": "stone",
       "lighting": {
         "height": 6.35,
-        "ambient": 0.74
+        "ambient": 0.86
       },
       "values": [
         "Curiosité",
@@ -392,14 +392,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#dbdacf",
-        "floor": "#c5c6b8",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#438e88"
       },
       "floorMaterial": "stone",
       "lighting": {
         "height": 3.85,
-        "ambient": 0.83
+        "ambient": 0.95
       },
       "values": [
         "Curiosité",
@@ -726,14 +726,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#535063",
-        "floor": "#434353",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#b7a3dc"
       },
       "floorMaterial": "stone",
       "lighting": {
         "height": 4.85,
-        "ambient": 0.68
+        "ambient": 0.8
       },
       "values": [
         "Curiosité",
@@ -1060,14 +1060,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#657a68",
-        "floor": "#746c52",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#9fc9bd"
       },
       "floorMaterial": "stone",
       "lighting": {
         "height": 5.35,
-        "ambient": 0.78
+        "ambient": 0.9
       },
       "values": [
         "Curiosité",
@@ -1394,14 +1394,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#637989",
-        "floor": "#72543f",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#d4ab6c"
       },
-      "floorMaterial": "oak",
+      "floorMaterial": "stone",
       "lighting": {
         "height": 6.35,
-        "ambient": 0.74
+        "ambient": 0.86
       },
       "values": [
         "Curiosité",
@@ -1728,14 +1728,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#ccb593",
-        "floor": "#886f58",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#b47546"
       },
-      "floorMaterial": "oak",
+      "floorMaterial": "stone",
       "lighting": {
         "height": 4.35,
-        "ambient": 0.87
+        "ambient": 0.99
       },
       "values": [
         "Curiosité",
@@ -2062,14 +2062,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#bca585",
-        "floor": "#765c48",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#d4a36a"
       },
       "floorMaterial": "stone",
       "lighting": {
         "height": 4.35,
-        "ambient": 0.82
+        "ambient": 0.94
       },
       "values": [
         "Curiosité",
@@ -2396,14 +2396,14 @@
         "height": 3.1
       },
       "colors": {
-        "wall": "#6b3444",
-        "floor": "#593a37",
+        "wall": "#f3f2ec",
+        "floor": "#e2ded3",
         "accent": "#d8ac68"
       },
-      "floorMaterial": "oak",
+      "floorMaterial": "stone",
       "lighting": {
         "height": 3.85,
-        "ambient": 0.71
+        "ambient": 0.83
       },
       "values": [
         "Curiosité",

@@ -133,8 +133,8 @@ function buildChunk(id, area, detail) {
     }
     box(x, .12, z, width + .05, .24, depth + .05, '#4e3a32', { surface: oak });
     box(x, 1.03, z, width + .065, .035, depth + .065, accent, { surface: brass });
-    box(x, height - .21, z, width + .15, .16, depth + .15, '#bda88a');
-    box(x, height - .1, z, width + .24, .12, depth + .24, '#d7c6a9');
+    box(x, height - .21, z, width + .15, .16, depth + .15, '#efeee9');
+    box(x, height - .1, z, width + .24, .12, depth + .24, '#f5f4ef');
   }
 
   function portal(x, z, angle, width, height, title, caption, labelSide = 1) {
@@ -205,9 +205,9 @@ function buildChunk(id, area, detail) {
       const top = suspended ? .72 : main ? .79 : .94;
       const base = suspended ? -y : 0;
       const oldSolids = solids.length;
-      box(0, base + .08, 0, plinthWidth, .16, plinthDepth, '#343534', { solid: true });
-      box(0, base + top / 2, 0, plinthWidth - .10, top - .15, plinthDepth - .10, '#594739', { surface: oak });
-      box(0, base + top, 0, plinthWidth + .02, .10, plinthDepth + .02, '#c6b393', { surface: stone });
+      box(0, base + .08, 0, plinthWidth, .16, plinthDepth, '#e6e4dd', { solid: true });
+      box(0, base + top / 2, 0, plinthWidth - .10, top - .15, plinthDepth - .10, '#eeede8', { surface: oak });
+      box(0, base + top, 0, plinthWidth + .02, .10, plinthDepth + .02, '#f4f3ee', { surface: stone });
       box(0, base + top - .07, 0, plinthWidth + .01, .034, plinthDepth + .01, '#be9e64', { surface: brass });
       sign(0, base + top - .30, plinthDepth / 2 + .018, plinthWidth * .77, .35, title, caption, true);
       if (showcase) {

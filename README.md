@@ -10,7 +10,7 @@ Ouvrir PowerShell dans le dossier `musee-3d` et lancer un serveur HTTP local.
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Ouvrir [la visite 3D](http://127.0.0.1:8765/visite.html) ou [le catalogue](http://127.0.0.1:8765/). Le dossier complet peut aussi être servi tel quel par un hébergeur statique. La 3D utilise WebGL 2. Le catalogue et les cartels HTML sont accessibles sans WebGL.
+Ouvrir [la visite 3D](http://127.0.0.1:8765/visite.html) ou [le catalogue](http://127.0.0.1:8765/catalogue.html). La page d’accueil est [index.html](http://127.0.0.1:8765/). Le dossier complet peut aussi être servi tel quel par un hébergeur statique. La 3D utilise WebGL 2. Le catalogue et les cartels HTML sont accessibles sans WebGL.
 
 - **Clavier**. Tabuler jusqu’à la vue 3D. Avancer ou reculer avec Z/S, W/S ou ↑/↓. Utiliser Q/D ou A/D pour les pas latéraux, ←/→ pour tourner et E pour lire le cartel visé.
 - **Souris**. Faire glisser la vue pour regarder puis cliquer sur une œuvre à proximité.

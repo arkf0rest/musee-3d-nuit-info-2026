@@ -50,6 +50,12 @@ flat in int surface;
 in float viewDepth;
 out vec4 fragment;
 
+const float EXPOSURE = 1.6;
+
+vec3 filmic(vec3 x) {
+  return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
+}
+
 float hash2(vec2 point) {
   vec3 seed = fract(vec3(point.xyx) * .1031);
   seed += dot(seed, seed.yzx + 33.33);
@@ -165,7 +171,8 @@ void main() {
   float key = max(dot(normal, vec3(.24, .81, .53)), 0.0);
   vec3 light = vec3(localLighting.z * vec3(1., .98, .93)) + vec3(.16, .17, .16) * key
     + vec3(.43, .37, .28) * direct + vec3(.21, .18, .12) * cove;
-  vec3 lit = albedo * light * softShadow;
+  vec3 linearAlbedo = pow(max(albedo, vec3(0.0)), vec3(2.2));
+  vec3 lit = linearAlbedo * light * softShadow * EXPOSURE;
   bool reflectiveMetal = surface == 3 || surface == 6;
   if (reflectiveMetal || polished) {
     vec3 halfVector = normalize(lamp + normalize(eye - p));
@@ -175,7 +182,8 @@ void main() {
   }
 
   float haze = smoothstep(14.0, 85.0, viewDepth) * .76;
-  fragment = vec4(mix(lit, vec3(.26, .27, .23), haze), 1.0);
+  vec3 display = pow(filmic(lit), vec3(1.0 / 2.2));
+  fragment = vec4(mix(display, vec3(.26, .27, .23), haze), 1.0);
 }
 `;
 
@@ -387,7 +395,7 @@ export function createRenderer(canvas, marbleImage, images) {
   }
 
   gl.enable(gl.DEPTH_TEST);
-  gl.clearColor(.13, .18, .15, 1);
+  gl.clearColor(.91, .905, .88, 1);
 
   return {
     refreshIllustration(path) {
