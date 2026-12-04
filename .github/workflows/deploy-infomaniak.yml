@@ -4,7 +4,8 @@
 #   Secrets   FTP_SERVER    hôte Infomaniak (ex. xxxx.ftp.infomaniak.com)
 #             FTP_USERNAME  utilisateur FTP
 #             FTP_PASSWORD  mot de passe FTP
-#   Variables FTP_DIR       dossier du site sur le serveur, terminé par / (par défaut /web/)
+#   Variables FTP_DIR       sous-dossier dédié au musée, terminé par / (par défaut /web/musee/).
+#                           La racine du site (/web/) est refusée pour protéger le site existant.
 #             FTP_PORT      port SFTP (par défaut 22)
 #
 # Tant que les secrets ne sont pas renseignés, le déploiement est simplement ignoré.
@@ -45,8 +46,15 @@ jobs:
           SFTP_USER: ${{ secrets.FTP_USERNAME }}
           LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
           SFTP_PORT: ${{ vars.FTP_PORT || '22' }}
-          SFTP_DIR: ${{ vars.FTP_DIR || '/web/' }}
+          SFTP_DIR: ${{ vars.FTP_DIR || '/web/musee/' }}
         run: |
+          # Garde-fou : le musée va toujours dans un sous-dossier dédié,
+          # jamais à la racine du site existant (algolprod.fr).
+          case "$SFTP_DIR" in
+            ""|"/"|"."|"./"|"/web"|"/web/"|"web"|"web/")
+              echo "::error::FTP_DIR ($SFTP_DIR) pointe vers la racine du site. Utiliser un sous-dossier, par exemple /web/musee/."
+              exit 1;;
+          esac
           sudo apt-get install -y -qq lftp > /dev/null
           lftp --env-password -p "$SFTP_PORT" -u "$SFTP_USER" "sftp://$FTP_SERVER" -e "
             set sftp:auto-confirm yes;
