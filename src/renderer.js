@@ -101,7 +101,9 @@ float marblePattern(vec2 coords, bool floorSurface, bool dark) {
 void main() {
   if (surface == 4) {
     vec2 uv = surfaceUv * vec2(.5, .125 * float(textureSize(plaqueAtlas, 0).x) / float(textureSize(plaqueAtlas, 0).y));
-    fragment = vec4(texture(plaqueAtlas, uv).rgb, 1.0);
+    vec4 plaque = texture(plaqueAtlas, uv);
+    if (plaque.a < .35) discard;
+    fragment = vec4(plaque.rgb, 1.0);
     return;
   }
   if (surface == 7) {
@@ -344,15 +346,36 @@ function uploadSigns(gl, signs, images) {
       drawIllustration(pen, x, y, illustration, images);
       continue;
     }
-    pen.fillStyle = dark ? '#151515' : '#ffffff';
-    pen.fillRect(x, y, 512, 128);
-    pen.fillStyle = dark ? '#bdbdbd' : '#6e6e6e';
-    pen.fillRect(x + 25, y + 97, 58, 2);
-    pen.font = '500 17px "Helvetica Neue", Inter, Arial, sans-serif';
-    pen.fillText(caption, x + 25, y + 38, 462);
-    pen.fillStyle = dark ? '#f5f5f5' : '#0d0d0d';
-    pen.font = '300 40px "Helvetica Neue", Inter, Arial, sans-serif';
-    pen.fillText(title, x + 25, y + 81, 462);
+    const sans = '"Helvetica Neue", Inter, Arial, sans-serif';
+    if (dark === 'wall') {
+      // Lettrage peint sur le mur : fond transparent, texte centré.
+      pen.textAlign = 'center';
+      pen.fillStyle = '#6d655b';
+      pen.font = '500 15px ' + sans;
+      if ('letterSpacing' in pen) pen.letterSpacing = '4px';
+      pen.fillText(caption.toUpperCase(), x + 256, y + 34, 470);
+      if ('letterSpacing' in pen) pen.letterSpacing = '1px';
+      pen.fillStyle = '#2a2621';
+      pen.font = '300 50px ' + sans;
+      pen.fillText(title, x + 256, y + 94, 490);
+      pen.textAlign = 'left';
+      if ('letterSpacing' in pen) pen.letterSpacing = '0px';
+    } else {
+      // Cartel : carte crème à filet fin.
+      pen.fillStyle = '#f2eee6';
+      pen.fillRect(x, y, 512, 128);
+      pen.strokeStyle = '#cfc7b9';
+      pen.lineWidth = 2;
+      pen.strokeRect(x + 1, y + 1, 510, 126);
+      pen.fillStyle = '#1d1b18';
+      pen.font = '500 34px ' + sans;
+      pen.fillText(title, x + 30, y + 60, 452);
+      pen.fillStyle = '#7a7268';
+      pen.font = '400 18px ' + sans;
+      if ('letterSpacing' in pen) pen.letterSpacing = '2px';
+      pen.fillText(caption.toUpperCase(), x + 30, y + 96, 452);
+      if ('letterSpacing' in pen) pen.letterSpacing = '0px';
+    }
   }
   const texture = gl.createTexture();
   gl.bindTexture(gl.TEXTURE_2D, texture);
