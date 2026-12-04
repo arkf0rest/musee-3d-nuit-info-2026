@@ -23,7 +23,7 @@ void main() {
   vec3 offset = position - eye;
   viewDepth = dot(offset, forward);
   gl_Position = vec4(dot(offset, right) / lens.x, dot(offset, up) / lens.y,
-    viewDepth * 1.00185 - 0.24022, viewDepth);
+    viewDepth * 1.00083 - 0.10004, viewDepth);
   worldPosition = position;
   surfaceNormal = normal;
   baseColor = color;
@@ -100,7 +100,7 @@ float marblePattern(vec2 coords, bool floorSurface, bool dark) {
 
 void main() {
   if (surface == 4) {
-    vec2 uv = surfaceUv * vec2(.5, .125 * float(textureSize(plaqueAtlas, 0).x) / float(textureSize(plaqueAtlas, 0).y));
+    vec2 uv = surfaceUv * vec2(512, 128) / vec2(textureSize(plaqueAtlas, 0));
     fragment = vec4(texture(plaqueAtlas, uv).rgb, 1.0);
     return;
   }
@@ -130,7 +130,7 @@ void main() {
       float vein = smoothstep(.19, .74, 1.0 - pattern);
       albedo = baseColor * (.79 + pattern * .21) + vec3(.32, .33, .24) * vein;
     } else {
-      albedo = baseColor * (.85 + .15 * pattern)
+      albedo = baseColor * (.40 + .60 * pattern)
         + vec3(.066, .038, .017) * smoothstep(.13, .63, 1.0 - pattern);
     }
     if (floorSurface) {
@@ -169,7 +169,7 @@ void main() {
   float direct = max(dot(normal, lamp), 0.0) * (1.0 / (1.0 + distanceSquared * .085));
   float cove = exp(-abs(localLighting.w - abs(p.x - localLighting.x)) * .68) * smoothstep(1.35, 4.18, p.y);
   float key = max(dot(normal, vec3(.24, .81, .53)), 0.0);
-  vec3 light = vec3((.47 + .40 * localLighting.z) * vec3(1., .994, .98)) + vec3(.16, .17, .16) * key
+  vec3 light = vec3(localLighting.z * vec3(1., .98, .93)) + vec3(.16, .17, .16) * key
     + vec3(.43, .37, .28) * direct + vec3(.21, .18, .12) * cove;
   vec3 linearAlbedo = pow(max(albedo, vec3(0.0)), vec3(2.2));
   vec3 lit = linearAlbedo * light * softShadow * EXPOSURE;
@@ -183,7 +183,7 @@ void main() {
 
   float haze = smoothstep(14.0, 85.0, viewDepth) * .76;
   vec3 display = pow(filmic(lit), vec3(1.0 / 2.2));
-  fragment = vec4(mix(display, vec3(.26, .27, .23), haze), 1.0);
+  fragment = vec4(mix(display, vec3(.93, .925, .91), haze), 1.0);
 }
 `;
 
@@ -299,12 +299,9 @@ function drawIllustration(pen, x, y, { model, accent, image, aspect }, images) {
 
 function uploadSigns(gl, signs, images) {
   const atlas = document.createElement('canvas');
-  const scale = gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096 ? 2 : 1;
-  atlas.width = 1024 * scale;
-  atlas.height = Math.max(1, Math.ceil(signs.length / 2)) * 128 * scale;
+  atlas.width = 1024;
+  atlas.height = Math.max(1, Math.ceil(signs.length / 2)) * 128;
   const pen = atlas.getContext('2d');
-  pen.scale(scale, scale);
-  pen.imageSmoothingQuality = 'high';
   for (const [index, { title, caption, dark, illustration }] of signs.entries()) {
     const x = index % 2 * 512;
     const y = Math.floor(index / 2) * 128;
@@ -312,14 +309,14 @@ function uploadSigns(gl, signs, images) {
       drawIllustration(pen, x, y, illustration, images);
       continue;
     }
-    pen.fillStyle = dark ? '#25382e' : '#ece7d9';
+    pen.fillStyle = dark ? '#151515' : '#ffffff';
     pen.fillRect(x, y, 512, 128);
-    pen.fillStyle = dark ? '#dbc28d' : '#75613d';
+    pen.fillStyle = dark ? '#bdbdbd' : '#6e6e6e';
     pen.fillRect(x + 25, y + 97, 58, 2);
-    pen.font = '600 19px system-ui, sans-serif';
+    pen.font = '500 17px "Helvetica Neue", Inter, Arial, sans-serif';
     pen.fillText(caption, x + 25, y + 38, 462);
-    pen.fillStyle = dark ? '#f5edd9' : '#2c2d26';
-    pen.font = '43px Georgia, serif';
+    pen.fillStyle = dark ? '#f5f5f5' : '#0d0d0d';
+    pen.font = '300 40px "Helvetica Neue", Inter, Arial, sans-serif';
     pen.fillText(title, x + 25, y + 81, 462);
   }
   const texture = gl.createTexture();
@@ -398,7 +395,6 @@ export function createRenderer(canvas, marbleImage, images) {
   }
 
   gl.enable(gl.DEPTH_TEST);
-  gl.clearDepth(1);
   gl.clearColor(.91, .905, .88, 1);
 
   return {
@@ -412,8 +408,8 @@ export function createRenderer(canvas, marbleImage, images) {
     draw(view, chunks) {
       const { clientWidth, clientHeight } = canvas;
       if (!clientWidth || !clientHeight) return;
-      const ratio = Math.min(window.devicePixelRatio || 1, 2,
-        Math.sqrt(4200000 / (clientWidth * clientHeight)));
+      const ratio = Math.min(window.devicePixelRatio || 1, 1.35,
+        Math.sqrt(1600000 / (clientWidth * clientHeight)));
       const width = Math.max(1, Math.round(clientWidth * ratio));
       const height = Math.max(1, Math.round(clientHeight * ratio));
       if (canvas.width !== width || canvas.height !== height) {
