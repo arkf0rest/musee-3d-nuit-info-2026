@@ -31,11 +31,21 @@ jobs:
       - uses: actions/checkout@v4
         if: env.FTP_SERVER != ''
 
+      - name: Refuser une mise en ligne avec des mentions légales incomplètes
+        if: env.FTP_SERVER != ''
+        run: |
+          if grep -n "À COMPLÉTER" *.html; then
+            echo "::error::Compléter les mentions légales et la politique de confidentialité avant la mise en ligne."
+            exit 1
+          fi
+
       - name: Préparer les fichiers du site
         if: env.FTP_SERVER != ''
         run: |
-          mkdir -p public
-          cp index.html visite.html catalogue.html museum-layout.json public/
+          mkdir -p public/donnees
+          cp index.html visite.html catalogue.html mentions-legales.html confidentialite.html museum-layout.json public/
+          cp compteur.php stats.php .htaccess public/
+          cp donnees/.htaccess donnees/audience.inc.php public/donnees/
           cp -r src assets public/
 
       - name: Envoyer par FTP
@@ -48,3 +58,8 @@ jobs:
           protocol: ftps
           local-dir: ./public/
           server-dir: ${{ vars.FTP_DIR || '/web/' }}
+          # La base du compteur est créée sur le serveur : ne jamais l'écraser ni la supprimer.
+          exclude: |
+            **/.git*
+            **/.git*/**
+            donnees/audience.sqlite*

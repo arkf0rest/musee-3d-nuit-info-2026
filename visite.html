@@ -5,7 +5,9 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#151815">
   <title>Visite 3D — Musée des réussites</title>
+  <meta name="referrer" content="same-origin">
   <link rel="stylesheet" href="./src/style.css">
+  <script src="./src/site.js" defer></script>
 </head>
 <body class="visit-page">
   <header class="masthead">
@@ -39,6 +41,23 @@
     <p id="graphics-status" role="status" hidden></p>
     <noscript><p>Activez JavaScript pour visiter le musée en 3D.</p></noscript>
   </main>
+  <footer class="site-footer">
+    <section class="share" aria-labelledby="partage-titre" hidden>
+      <h2 id="partage-titre" class="period">Partager le musée</h2>
+      <ul>
+        <li><a data-partage="facebook" target="_blank" rel="noopener noreferrer">Facebook</a></li>
+        <li><a data-partage="linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        <li><a data-partage="x" target="_blank" rel="noopener noreferrer">X</a></li>
+        <li><a data-partage="bluesky" target="_blank" rel="noopener noreferrer">Bluesky</a></li>
+        <li><button id="partage-copier" type="button" hidden>Copier le lien</button></li>
+      </ul>
+    </section>
+    <nav aria-label="Informations légales">
+      <a href="./mentions-legales.html">Mentions légales</a>
+      <a href="./confidentialite.html">Confidentialité</a>
+      <a href="./stats.php">Statistiques de visite</a>
+    </nav>
+  </footer>
   <dialog id="cartel" aria-labelledby="cartel-title">
     <form method="dialog"><button autofocus aria-label="Fermer le cartel">Fermer</button></form>
     <p id="cartel-date" class="period"></p>

@@ -6,6 +6,15 @@ L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes 
 
 Le workflow `.github/workflows/deploy-infomaniak.yml` publie le site par FTP sur Infomaniak à chaque push sur `main`. Renseigner une fois les secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` et, si besoin, la variable `FTP_DIR` (par défaut `/web/`) dans *Settings > Secrets and variables > Actions*.
 
+## Conformité RGPD (défi « Conforme by design »)
+
+- **Aucune ressource tierce** : polices système, images et code servis par le site. `ci/verif_rgpd.py` fait échouer la CI si une police Google, une vidéo, un script tiers ou un cookie apparaît.
+- **Mesure d’audience maison** : `src/site.js` envoie le nom de la page à `compteur.php`, qui enregistre page + heure dans `donnees/audience.sqlite` (ni IP, ni navigateur, ni cookie ; purge à 13 mois). Statistiques publiques en lecture seule sur `stats.php`. Opposition en un clic sur `confidentialite.html`, signal Global Privacy Control respecté.
+- **Partage** : simples liens vers Facebook, LinkedIn, X et Bluesky, sans script des réseaux.
+- `mentions-legales.html`, `confidentialite.html`, `.htaccess` (CSP, Referrer-Policy) et `donnees/.htaccess` (dossier interdit au public).
+- Dossier de preuve : `docs/conformite/dossier.html` → PDF de 4 pages. Le déploiement refuse de publier tant qu’il reste « À COMPLÉTER » dans les pages.
+- Test local du compteur : `php -S 127.0.0.1:8765` (le serveur Python ne sait pas exécuter le PHP).
+
 ## Lancer la visite
 
 Ouvrir PowerShell dans le dossier `musee-3d` et lancer un serveur HTTP local.

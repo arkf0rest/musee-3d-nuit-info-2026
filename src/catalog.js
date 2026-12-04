@@ -47,6 +47,7 @@ for (const room of rooms) {
       if (exhibit.licenseUrl) {
         const license = document.createElement('a');
         license.href = exhibit.licenseUrl;
+        license.rel = 'noreferrer';
         license.textContent = exhibit.license;
         label.append(license);
       } else {
@@ -58,6 +59,7 @@ for (const room of rooms) {
     if (exhibit.source) {
       const source = document.createElement('a');
       source.href = exhibit.source;
+      source.rel = 'noreferrer';
       source.textContent = 'Source historique';
       details.append(source);
     }
