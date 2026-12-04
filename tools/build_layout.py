@@ -6,6 +6,7 @@ locales, l'origine étant son coin nord-ouest (X largeur, Z profondeur).
 """
 import json
 import math
+from future_wing import build_future
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -306,10 +307,11 @@ def main():
             'benches': benches,
             'exhibits': exhibits,
         })
+    rooms.append(build_future())
     out = {
         'period': data['period'], 'unit': data['unit'], 'axis': data['axis'],
-        'entrance': {'x': 0, 'z': 7, 'yaw': 0, 'pitch': .02},
-        'hall': {'title': 'Hall d’entrée', 'minX': -9, 'maxX': 9, 'minZ': -12, 'maxZ': 10, 'height': HEIGHT},
+        'entrance': {'x': 0, 'z': -4, 'yaw': math.pi, 'pitch': .02},
+        'hall': {'title': 'Le présent · Hall', 'minX': -9, 'maxX': 9, 'minZ': -12, 'maxZ': 10, 'height': HEIGHT},
         'rooms': rooms,
     }
     PATH.write_text(json.dumps(out, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')

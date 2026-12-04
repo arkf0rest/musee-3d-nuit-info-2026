@@ -292,6 +292,18 @@ function buildChunk(id, area, detail) {
       if (side.along === 'x') box(side.from + door.center, door.height + lintel / 2, side.at, door.width + .1, lintel, thickness, WHITE);
       else box(side.at, door.height + lintel / 2, side.from + door.center, thickness, lintel, door.width + .1, WHITE);
     }
+    for (const chapter of detail.chapters ?? []) {
+      const threshold = minZ + chapter.start + .8;
+      box(x,.008,threshold,w-.36,.012,.09,'#69978e',{surface:metal});
+      // Les portiques encadrent la vue sans couper le passage.
+      for (const side of [-1,1]) {
+        box(x+side*7.7,2.1,threshold,.18,4.2,.22,'#476862',{surface:metal,solid:true});
+      }
+      box(x,4.21,threshold,15.58,.22,.22,'#476862',{surface:metal});
+      orient(x,0,threshold-.13,Math.PI);
+      sign(0,4.2,0,4,.46,chapter.year+' · '+chapter.title,'HORIZON IMAGINAIRE');
+      transform=null;
+    }
     for (const p of detail.partitions ?? []) partition(p, detail);
     for (const b of detail.benches ?? []) bench(detail.position.x + b.x, detail.position.z + b.z, b.rotation);
     for (const exhibit of detail.exhibits) display(exhibit, detail);
@@ -306,8 +318,9 @@ function buildChunk(id, area, detail) {
     transform = null;
   } else {
     floorAndCeiling();
-    // Mur d'entrée, au sud ; les trois autres côtés sont les murs des salles.
-    wall(x, maxZ, w, thickness, height);
+    // Laiton côté archives, émail vert côté prospective.
+    box(0,.009,-6.5,.09,.014,11,'#bd9757',{surface:brass});
+    box(0,.009,4.5,.09,.014,11,'#487e77',{surface:metal});
     const doorAngle = { east: Math.PI / 2, west: -Math.PI / 2, south: 0, north: Math.PI };
     for (const [index, room] of layout.rooms.entries()) {
       const r = roomBounds(room);
@@ -315,12 +328,10 @@ function buildChunk(id, area, detail) {
       const px = side === 'east' ? r.maxX : side === 'west' ? r.minX : r.minX + center;
       const pz = side === 'south' ? r.maxZ : side === 'north' ? r.minZ : r.minZ + center;
       portal(px, pz, doorAngle[side], dw, dh, room.title,
-        'SALLE ' + String(index + 1).padStart(2, '0') + ' • ' + room.exhibits.length + ' ŒUVRES');
+        (room.id === 'futur' ? 'FUTUR · FICTIONS' : 'PASSÉ · ARCHIVES') + ' • ' + room.exhibits.length + ' ŒUVRES');
     }
     bench(-4.2, 2.5);
     bench(4.2, 2.5);
-    orient(x, 0, maxZ - .14, Math.PI);
-    sign(0, 3.2, 0, 4.6, 1.1, 'Les réussites de l’Humanité', layout.period + ' • TROIS SALLES À EXPLORER');
     transform = null;
   }
   const verticesAll = new Float32Array(vertices.length + glassVertices.length);
