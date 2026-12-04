@@ -100,7 +100,7 @@ float marblePattern(vec2 coords, bool floorSurface, bool dark) {
 
 void main() {
   if (surface == 4) {
-    vec2 uv = surfaceUv * vec2(512, 128) / vec2(textureSize(plaqueAtlas, 0));
+    vec2 uv = surfaceUv * vec2(.5, .125 * float(textureSize(plaqueAtlas, 0).x) / float(textureSize(plaqueAtlas, 0).y));
     fragment = vec4(texture(plaqueAtlas, uv).rgb, 1.0);
     return;
   }
@@ -148,11 +148,22 @@ void main() {
     float filteredGrain = mix(grain, .5, smoothstep(.10, 1.0, fwidth(grainScale.x)));
     albedo *= .91 + filteredGrain * .14 + noise2(plane * vec2(9.0, .9)) * .038;
     if (normal.y > .5 && p.y < .01) {
-      vec2 plank = vec2(p.x / .22, (p.z + .55 * mod(floor(p.x / .22), 3.0)) / 1.68);
-      vec2 seam = min(fract(plank), 1.0 - fract(plank));
-      float joint = min(smoothstep(.011, .018 + fwidth(plank.x), seam.x),
-        smoothstep(.001, .006 + fwidth(plank.y), seam.y));
-      albedo *= mix(.74, .94 + .10 * hash2(floor(plank)), joint);
+      // Oak boards in metres. Shift the grain independently on each board.
+      float lane = floor(p.x / .19);
+      vec2 plank = vec2(p.x / .19, p.z / 1.85 + hash2(vec2(lane, 4.0)));
+      float seed = hash2(floor(plank));
+      vec2 local = fract(plank);
+      float bend = noise2(vec2(local.y * 3.2, seed * 100.0));
+      float phase = local.x * 32.0 + bend * 6.0 + seed * 41.0;
+      float ring = sin(phase + 2.0 * sin(local.y * 5.0 + seed * 16.0));
+      float filterWidth = fwidth(p.x) * 170.0 + fwidth(p.z) * 4.0;
+      float figure = ring * (1.0 - smoothstep(.5, 3.0, filterWidth));
+      vec2 seam = min(local, 1.0 - local) * vec2(.19, 1.85);
+      vec2 footprint = max(fwidth(p.xz), vec2(.0001));
+      vec2 edge = 1.0 - smoothstep(vec2(0), footprint + .0013, seam);
+      edge *= min(vec2(1), .0013 / footprint);
+      albedo *= (.87 + seed * .22 + figure * .053) * (1.0 - .29 * max(edge.x, edge.y));
+      normal = normalize(normal + vec3(figure * .022, 0, 0));
       softShadow = contactShadow(p.xz);
     }
   } else if (surface == 0) {
@@ -181,6 +192,13 @@ void main() {
     lit += vec3(1.0, .88, .68) * reflection * softShadow;
   }
 
+  if (surface == 2 && normal.y > .9 && p.y < .01) {
+    vec3 reflected = reflect(normalize(p - eye), normal);
+    vec2 ceilingPoint = p.xz + reflected.xz * (localLighting.y / max(.06, reflected.y));
+    float strip = abs(fract((ceilingPoint.x - localLighting.x) / 5.8) - .5);
+    float fresnel = .035 + .20 * pow(1.0 - max(dot(normalize(eye - p), normal), 0.0), 4.0);
+    lit += vec3(.96, .91, .80) * fresnel * (.24 + .76 * exp(-strip * strip * 95.0)) * softShadow;
+  }
   float haze = smoothstep(14.0, 85.0, viewDepth) * .76;
   vec3 display = pow(filmic(lit), vec3(1.0 / 2.2));
   fragment = vec4(mix(display, vec3(.93, .925, .91), haze), 1.0);
@@ -299,9 +317,15 @@ function drawIllustration(pen, x, y, { model, accent, image, aspect }, images) {
 
 function uploadSigns(gl, signs, images) {
   const atlas = document.createElement('canvas');
-  atlas.width = 1024;
-  atlas.height = Math.max(1, Math.ceil(signs.length / 2)) * 128;
+  const tileRows = Math.max(1, Math.ceil(signs.length / 2));
+  const limit = gl.getParameter(gl.MAX_TEXTURE_SIZE);
+  const preferred = signs.some(sign => sign.illustration?.image) ? 4 : 2;
+  const scale = Math.min(preferred, Math.floor(limit / Math.max(1024, tileRows * 128)));
+  atlas.width = 1024 * scale;
+  atlas.height = Math.max(1, Math.ceil(signs.length / 2)) * 128 * scale;
   const pen = atlas.getContext('2d');
+  pen.scale(scale, scale);
+  pen.imageSmoothingQuality = 'high';
   for (const [index, { title, caption, dark, illustration }] of signs.entries()) {
     const x = index % 2 * 512;
     const y = Math.floor(index / 2) * 128;
