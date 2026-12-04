@@ -151,7 +151,7 @@ function buildChunk(id, area, detail) {
     const { minX, maxX, minZ, maxZ, height } = area;
     const w = maxX - minX, d = maxZ - minZ;
     const x = (minX + maxX) / 2, z = (minZ + maxZ) / 2;
-    box(x, -.10, z, w, .20, d, '#e1dcd1', { surface: stone });
+    box(x, -.10, z, w, .20, d, '#ba936c', { surface: oak });
     box(x, height + .055, z, w, .11, d, '#aaa9a5');
     const nx = Math.ceil(w / 3), nz = Math.ceil(d / 3);
     const sx = w / nx, sz = d / nz;
