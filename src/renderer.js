@@ -50,7 +50,7 @@ flat in int surface;
 in float viewDepth;
 out vec4 fragment;
 
-const float EXPOSURE = 1.6;
+const float EXPOSURE = 1.0;
 
 vec3 filmic(vec3 x) {
   return clamp((x * (2.51 * x + 0.03)) / (x * (2.43 * x + 0.59) + 0.14), 0.0, 1.0);
@@ -75,7 +75,7 @@ float contactShadow(vec2 position) {
   for (int i = 0; i < contactCount; i++) {
     vec4 contact = floorContacts[i];
     vec2 gap = max(abs(position - contact.xy) - contact.zw, 0.0);
-    occlusion *= mix(.59, 1.0, smoothstep(0.0, .48, length(gap)));
+    occlusion *= mix(.45, 1.0, smoothstep(0.0, .65, length(gap)));
   }
   return occlusion;
 }
@@ -148,27 +148,45 @@ void main() {
     float filteredGrain = mix(grain, .5, smoothstep(.10, 1.0, fwidth(grainScale.x)));
     albedo *= .91 + filteredGrain * .14 + noise2(plane * vec2(9.0, .9)) * .038;
     if (normal.y > .5 && p.y < .01) {
-      // Oak boards in metres. Shift the grain independently on each board.
-      float lane = floor(p.x / .19);
-      vec2 plank = vec2(p.x / .19, p.z / 1.85 + hash2(vec2(lane, 4.0)));
-      float seed = hash2(floor(plank));
-      vec2 local = fract(plank);
-      float bend = noise2(vec2(local.y * 3.2, seed * 100.0));
-      float phase = local.x * 32.0 + bend * 6.0 + seed * 41.0;
-      float ring = sin(phase + 2.0 * sin(local.y * 5.0 + seed * 16.0));
-      float filterWidth = fwidth(p.x) * 170.0 + fwidth(p.z) * 4.0;
-      float figure = ring * (1.0 - smoothstep(.5, 3.0, filterWidth));
-      vec2 seam = min(local, 1.0 - local) * vec2(.19, 1.85);
-      vec2 footprint = max(fwidth(p.xz), vec2(.0001));
-      vec2 edge = 1.0 - smoothstep(vec2(0), footprint + .0013, seam);
-      edge *= min(vec2(1), .0013 / footprint);
-      albedo *= (.87 + seed * .22 + figure * .053) * (1.0 - .29 * max(edge.x, edge.y));
-      normal = normalize(normal + vec3(figure * .022, 0, 0));
+      // Parquet à bâtons rompus : lames de 11 cm × 44 cm posées à 45°.
+      // Dans le repère tourné, le motif se répète selon (1, 1) et (n, -n).
+      const float plankWidth = .11;
+      const float n = 4.0;
+      vec2 q0 = vec2(p.x + p.z, p.z - p.x) * .70710678 / plankWidth;
+      float b0 = floor((q0.x - q0.y) / (2.0 * n));
+      vec3 hit = vec3(0.0);
+      vec2 coord = vec2(0.0);
+      for (int k = -1; k <= 1; k++) {
+        vec2 q = q0 - (b0 + float(k)) * vec2(n, -n);
+        float ah = floor(q.y);
+        if (q.x - ah >= 0.0 && q.x - ah < n) {
+          hit = vec3(ah, b0 + float(k), 0.0);
+          coord = vec2(q.x - ah, q.y - ah);
+          break;
+        }
+        float av = floor(q.x);
+        if (q.y - av >= 1.0 && q.y - av < n + 1.0) {
+          hit = vec3(av, b0 + float(k), 1.0);
+          coord = vec2(q.y - av - 1.0, q.x - av);
+          break;
+        }
+      }
+      float seed = hash2(hit.xy * vec2(1.0, 7.0) + hit.z * 13.0);
+      float detail = 1.0 - smoothstep(.02, .12, fwidth(q0.x));
+      float grain = noise2(vec2(coord.x * 2.5, coord.y * 9.0 + seed * 50.0));
+      float seam = min(min(coord.x, n - coord.x), min(coord.y, 1.0 - coord.y)) * plankWidth;
+      float joint = smoothstep(0.0, .0025 + fwidth(seam), seam);
+      albedo *= (.86 + seed * .18 + (grain - .5) * .10 * detail) * mix(.72, 1.0, mix(1.0, joint, detail));
+      float toWall = localLighting.w - abs(p.x - localLighting.x);
+      albedo *= mix(.62, 1.0, smoothstep(0.0, 1.1, toWall));
       softShadow = contactShadow(p.xz);
     }
   } else if (surface == 0) {
-    float plaster = noise2(plane * 5.0);
-    albedo *= .984 + .032 * plaster;
+    // Enduit à la chaux : grandes nuances douces et grain fin, estompés au loin.
+    float cloud = noise2(plane * .9) * .55 + noise2(plane * 2.3) * .45;
+    float fine = noise2(plane * 18.0) * .6 + noise2(plane * 47.0) * .4;
+    float fade = 1.0 - smoothstep(.04, .25, fwidth(plane.x * 18.0));
+    albedo *= .955 + .06 * cloud + (fine - .5) * .05 * fade;
     if (abs(normal.y) < .5) softShadow = .76 + .24 * smoothstep(.06, .69, p.y);
   }
 
@@ -192,13 +210,6 @@ void main() {
     lit += vec3(1.0, .88, .68) * reflection * softShadow;
   }
 
-  if (surface == 2 && normal.y > .9 && p.y < .01) {
-    vec3 reflected = reflect(normalize(p - eye), normal);
-    vec2 ceilingPoint = p.xz + reflected.xz * (localLighting.y / max(.06, reflected.y));
-    float strip = abs(fract((ceilingPoint.x - localLighting.x) / 5.8) - .5);
-    float fresnel = .035 + .20 * pow(1.0 - max(dot(normalize(eye - p), normal), 0.0), 4.0);
-    lit += vec3(.96, .91, .80) * fresnel * (.24 + .76 * exp(-strip * strip * 95.0)) * softShadow;
-  }
   float haze = smoothstep(14.0, 85.0, viewDepth) * .76;
   vec3 display = pow(filmic(lit), vec3(1.0 / 2.2));
   fragment = vec4(mix(display, vec3(.93, .925, .91), haze), 1.0);

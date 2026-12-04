@@ -22,12 +22,12 @@
       "title": "Explorer",
       "description": "L’Univers, les secrets de la science et les mystères de nos origines.",
       "dimensions": {
-        "width": 26,
+        "width": 30,
         "depth": 22,
         "height": 6.0
       },
       "position": {
-        "x": -35,
+        "x": -39,
         "y": 0,
         "z": -12
       },
@@ -38,8 +38,8 @@
         "height": 3.9
       },
       "colors": {
-        "wall": "#f7f6f2",
-        "floor": "#9c8466",
+        "wall": "#e9e7e3",
+        "floor": "#6b4a30",
         "accent": "#c89b5e"
       },
       "floorMaterial": "oak",
@@ -53,6 +53,41 @@
         "Exploration",
         "Recherche"
       ],
+      "partitions": [
+        {
+          "length": 8.0,
+          "thickness": 0.3,
+          "height": 3.6,
+          "x": 15.0,
+          "z": 5.279999999999999,
+          "along": "x"
+        },
+        {
+          "length": 8.0,
+          "thickness": 0.3,
+          "height": 3.6,
+          "x": 15.0,
+          "z": 16.72,
+          "along": "x"
+        }
+      ],
+      "benches": [
+        {
+          "x": 9.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        },
+        {
+          "x": 15.0,
+          "z": 2.9799999999999995,
+          "rotation": 0.0
+        },
+        {
+          "x": 15.0,
+          "z": 19.02,
+          "rotation": 0.0
+        }
+      ],
       "exhibits": [
         {
           "id": "tiktaalik",
@@ -64,11 +99,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 6.07,
+            "x": 4.67,
             "y": 1.77,
-            "z": 0.23
+            "z": 21.77
           },
-          "rotation": 0.0,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -102,11 +137,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 13.0,
+            "x": 8.8,
             "y": 1.77,
-            "z": 0.23
+            "z": 21.77
           },
-          "rotation": 0.0,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -138,21 +173,21 @@
           "text": "Une première ébauche de séquence révèle des traces de métissage avec des populations humaines modernes.",
           "credit": "Svante Pääbo et équipe internationale",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 3.6,
-            "y": 0,
-            "z": 3.6
+            "x": 13.0,
+            "y": 1.85,
+            "z": 16.98
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "helix",
@@ -176,21 +211,21 @@
           "text": "L’analyse de l’ADN ancien révèle une lignée humaine jusque-là inconnue à partir de restes découverts en Sibérie.",
           "credit": "Institut Max-Planck et équipes partenaires",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 3.1,
-            "y": 0,
-            "z": 9.1
+            "x": 11.46,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "fossil",
@@ -216,11 +251,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 19.93,
+            "x": 12.93,
             "y": 1.77,
-            "z": 0.23
+            "z": 21.77
           },
-          "rotation": 0.0,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -252,21 +287,21 @@
           "text": "Des chercheuses et chercheurs démontrent que Cas9 peut être guidée pour cibler des séquences d’ADN en laboratoire.",
           "credit": "Jennifer Doudna, Emmanuelle Charpentier et collègues",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 3.6,
-            "y": 0,
-            "z": 18.1
+            "x": 13.0,
+            "y": 1.85,
+            "z": 16.46
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "helix",
@@ -290,21 +325,21 @@
           "text": "Les expériences ATLAS et CMS du LHC annoncent l’observation d’une nouvelle particule, ensuite confirmée comme un boson de Higgs.",
           "credit": "CERN, ATLAS et CMS",
           "importance": 4,
-          "furniture": "socle monumental",
+          "furniture": "tableau",
           "position": {
-            "x": 17.9,
-            "y": 0,
+            "x": 0.23,
+            "y": 1.85,
             "z": 11.0
           },
           "rotation": 1.5707963267948966,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "detector",
@@ -328,21 +363,21 @@
           "text": "Le module Philae atteint la surface de la comète 67P, accompagné en orbite par Rosetta.",
           "credit": "ESA et partenaires",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 15.6,
-            "y": 0,
-            "z": 16.1
+            "x": 15.0,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "lander",
@@ -366,21 +401,21 @@
           "text": "Une espèce humaine fossile est décrite à partir de nombreux restes d’une grotte sud-africaine.",
           "credit": "Lee Berger et équipe Rising Star",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 16.1,
-            "y": 0,
-            "z": 5.6
+            "x": 18.54,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "fossil",
@@ -406,11 +441,11 @@
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 5.4
+            "x": 17.0,
+            "y": 1.85,
+            "z": 5.54
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
@@ -446,11 +481,11 @@
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
+            "x": 22.09,
             "y": 1.77,
-            "z": 11.0
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
@@ -482,21 +517,21 @@
           "text": "De nouvelles datations au Maroc éclairent les débuts de l’histoire d’Homo sapiens.",
           "credit": "Institut Max-Planck et équipe marocaine",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 20.6,
-            "y": 0,
-            "z": 3.6
+            "x": 17.0,
+            "y": 1.85,
+            "z": 5.02
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "fossil",
@@ -522,11 +557,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
+            "x": 17.07,
             "y": 1.77,
-            "z": 16.6
+            "z": 21.77
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -558,21 +593,21 @@
           "text": "La mission chinoise réussit le premier alunissage sur la face cachée de la Lune.",
           "credit": "CNSA",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 3.6,
-            "y": 0,
-            "z": 13.6
+            "x": 25.63,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "lander",
@@ -598,11 +633,11 @@
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 6.07,
-            "y": 1.77,
-            "z": 21.77
+            "x": 17.0,
+            "y": 1.85,
+            "z": 16.98
           },
-          "rotation": 3.141592653589793,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
@@ -636,21 +671,21 @@
           "text": "Un système d’intelligence artificielle permet de prédire la structure de nombreuses protéines à partir de leur séquence.",
           "credit": "DeepMind et EMBL-EBI",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 20.6,
-            "y": 0,
-            "z": 18.1
+            "x": 17.0,
+            "y": 1.85,
+            "z": 16.46
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "helix",
@@ -676,7 +711,7 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 13.0,
+            "x": 21.2,
             "y": 1.77,
             "z": 21.77
           },
@@ -712,21 +747,21 @@
           "text": "L’énergie dégagée par la fusion dépasse l’énergie laser livrée à la cible. Le bilan énergétique global de l’installation reste déficitaire.",
           "credit": "Lawrence Livermore National Laboratory",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 11.6,
-            "y": 0,
-            "z": 3.6
+            "x": 4.37,
+            "y": 1.85,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "detector",
@@ -750,21 +785,21 @@
           "text": "L’impact volontaire de la sonde modifie la période orbitale de la petite lune d’astéroïde.",
           "credit": "NASA et Johns Hopkins APL",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 7.6,
-            "y": 0,
-            "z": 5.6
+            "x": 0.23,
+            "y": 1.77,
+            "z": 5.3
           },
           "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "lander",
@@ -788,21 +823,21 @@
           "text": "Les premières images scientifiques sont publiées en juillet 2022. Le miroir à 18 segments collecte la lumière, dont l’infrarouge, pour étudier des astres lointains.",
           "credit": "NASA, ESA et ASC",
           "importance": 4,
-          "furniture": "suspendue",
+          "furniture": "tableau",
           "position": {
             "x": 13.0,
-            "y": 3.7,
-            "z": 11.0
+            "y": 1.85,
+            "z": 5.54
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "webb",
@@ -826,21 +861,21 @@
           "text": "L’expédition Endurance22 retrouve le navire de Shackleton au fond de la mer de Weddell.",
           "credit": "Falklands Maritime Heritage Trust et Endurance22",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 11.1,
-            "y": 0,
-            "z": 18.1
+            "x": 7.91,
+            "y": 1.85,
+            "z": 0.23
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "ship",
@@ -866,7 +901,7 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 19.93,
+            "x": 25.33,
             "y": 1.77,
             "z": 21.77
           },
@@ -902,21 +937,21 @@
           "text": "L’imagerie et l’analyse numérique permettent de déchiffrer des passages d’un rouleau carbonisé sans l’ouvrir physiquement.",
           "credit": "Équipes du Vesuvius Challenge",
           "importance": 4,
-          "furniture": "vitrine d’honneur",
+          "furniture": "tableau",
           "position": {
-            "x": 8.1,
-            "y": 0,
-            "z": 11.0
+            "x": 13.0,
+            "y": 1.85,
+            "z": 5.02
           },
-          "rotation": 1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "scroll",
@@ -940,21 +975,21 @@
           "text": "L’augmentation de la taille du code expérimental réduit le taux d’erreur logique sous le seuil de correction.",
           "credit": "Google Quantum AI",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 7.1,
-            "y": 0,
-            "z": 16.1
+            "x": 0.23,
+            "y": 1.77,
+            "z": 16.7
           },
           "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "chip",
@@ -993,8 +1028,8 @@
         "height": 3.9
       },
       "colors": {
-        "wall": "#f7f6f2",
-        "floor": "#9c8466",
+        "wall": "#e9e7e3",
+        "floor": "#6b4a30",
         "accent": "#5d7f99"
       },
       "floorMaterial": "oak",
@@ -1008,6 +1043,41 @@
         "Ingéniosité",
         "Sérendipité"
       ],
+      "partitions": [
+        {
+          "length": 8.0,
+          "thickness": 0.3,
+          "height": 3.6,
+          "x": 6.24,
+          "z": 12.0,
+          "along": "z"
+        },
+        {
+          "length": 8.0,
+          "thickness": 0.3,
+          "height": 3.6,
+          "x": 19.76,
+          "z": 12.0,
+          "along": "z"
+        }
+      ],
+      "benches": [
+        {
+          "x": 13.0,
+          "z": 7.68,
+          "rotation": 0.0
+        },
+        {
+          "x": 3.9400000000000004,
+          "z": 12.0,
+          "rotation": 1.5707963267948966
+        },
+        {
+          "x": 22.060000000000002,
+          "z": 12.0,
+          "rotation": 1.5707963267948966
+        }
+      ],
       "exhibits": [
         {
           "id": "hanny",
@@ -1019,11 +1089,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 7.8,
+            "x": 0.23,
             "y": 1.77,
-            "z": 0.23
+            "z": 18.27
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -1057,11 +1127,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 18.2,
+            "x": 25.77,
             "y": 1.77,
-            "z": 0.23
+            "z": 7.3
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -1093,21 +1163,21 @@
           "text": "La plateforme facilite l’hébergement de projets Git et la collaboration autour du code source.",
           "credit": "Équipe fondatrice de GitHub",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 5.1,
-            "y": 0,
-            "z": 21.1
+            "x": 19.5,
+            "y": 1.77,
+            "z": 14.0
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "chip",
@@ -1131,21 +1201,21 @@
           "text": "Une expérience sur des oxydes révèle par hasard un pigment bleu intense, nommé d’après l’yttrium, l’indium et le manganèse.",
           "credit": "Mas Subramanian, Andrew Smith et leur équipe",
           "importance": 4,
-          "furniture": "socle monumental",
+          "furniture": "tableau",
           "position": {
             "x": 13.0,
-            "y": 0,
-            "z": 16.2
+            "y": 1.85,
+            "z": 0.23
           },
           "rotation": 0.0,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "pigment",
@@ -1169,21 +1239,21 @@
           "text": "Un ordinateur sur carte à faible coût rend l’expérimentation informatique plus accessible.",
           "credit": "Raspberry Pi Foundation",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 3.6,
-            "y": 0,
-            "z": 3.6
+            "x": 5.98,
+            "y": 1.85,
+            "z": 10.0
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "chip",
@@ -1207,21 +1277,21 @@
           "text": "Un stylo extrude un filament qui se rigidifie pour permettre de dessiner des formes dans l’espace.",
           "credit": "WobbleWorks",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 7.1,
-            "y": 0,
-            "z": 8.6
+            "x": 6.3,
+            "y": 1.77,
+            "z": 0.23
           },
           "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "vial",
@@ -1245,21 +1315,21 @@
           "text": "Une dégustation publique présente un prototype de viande cultivée en laboratoire.",
           "credit": "Mark Post et équipe de Maastricht",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 22.1,
-            "y": 0,
-            "z": 3.6
+            "x": 20.02,
+            "y": 1.85,
+            "z": 10.0
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "cells",
@@ -1283,21 +1353,21 @@
           "text": "Des bactéries incorporées au matériau favorisent le colmatage de petites fissures par des dépôts minéraux.",
           "credit": "Henk Jonkers et TU Delft",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 9.6,
-            "y": 0,
-            "z": 3.1
+            "x": 19.7,
+            "y": 1.77,
+            "z": 0.23
           },
           "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "vault",
@@ -1321,21 +1391,21 @@
           "text": "Le premier étage d’une Falcon 9 atterrit après avoir participé à un lancement orbital.",
           "credit": "SpaceX",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 3.6,
-            "y": 0,
-            "z": 13.6
+            "x": 19.5,
+            "y": 1.85,
+            "z": 10.0
           },
-          "rotation": 0.0,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "rocket",
@@ -1359,21 +1429,21 @@
           "text": "Le programme remporte quatre parties sur cinq contre le champion de go Lee Sedol.",
           "credit": "DeepMind et Lee Sedol",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 22.1,
-            "y": 0,
-            "z": 13.1
+            "x": 6.5,
+            "y": 1.85,
+            "z": 14.0
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "chip",
@@ -1397,21 +1467,21 @@
           "text": "L’avion solaire termine son tour du monde par étapes, sans carburant à bord.",
           "credit": "Bertrand Piccard, André Borschberg et leur équipe",
           "importance": 4,
-          "furniture": "suspendue",
+          "furniture": "tableau",
           "position": {
-            "x": 13.0,
-            "y": 3.7,
-            "z": 7.8
+            "x": 6.5,
+            "y": 1.85,
+            "z": 10.0
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "plane",
@@ -1437,11 +1507,11 @@
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 0.23,
-            "y": 1.77,
-            "z": 12.0
+            "x": 5.98,
+            "y": 1.85,
+            "z": 14.0
           },
-          "rotation": 1.5707963267948966,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
@@ -1477,7 +1547,7 @@
           "position": {
             "x": 25.77,
             "y": 1.77,
-            "z": 12.0
+            "z": 16.7
           },
           "rotation": -1.5707963267948966,
           "dimensions": {
@@ -1511,21 +1581,21 @@
           "text": "Des chercheurs assemblent des cellules de grenouille en structures vivantes étudiées en laboratoire.",
           "credit": "Université du Vermont et université Tufts",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 20.6,
-            "y": 0,
-            "z": 20.6
+            "x": 20.02,
+            "y": 1.85,
+            "z": 14.0
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "cells",
@@ -1549,21 +1619,21 @@
           "text": "La mise en ligne d’une interface conversationnelle rend les grands modèles de langage accessibles à un large public.",
           "credit": "OpenAI",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 18.6,
-            "y": 0,
-            "z": 8.6
+            "x": 0.23,
+            "y": 1.77,
+            "z": 5.73
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "chip",
@@ -1587,21 +1657,21 @@
           "text": "Un nourrisson atteint d’une maladie métabolique reçoit un traitement d’édition génétique conçu pour son cas.",
           "credit": "Children’s Hospital of Philadelphia et Penn Medicine",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 16.1,
-            "y": 0,
-            "z": 3.1
+            "x": 0.23,
+            "y": 1.77,
+            "z": 12.0
           },
-          "rotation": 0.0,
+          "rotation": 1.5707963267948966,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "helix",
@@ -1624,7 +1694,7 @@
       "title": "Protéger",
       "description": "Les victoires de la médecine, la sauvegarde de la planète et la force de l’union.",
       "dimensions": {
-        "width": 26,
+        "width": 30,
         "depth": 22,
         "height": 6.0
       },
@@ -1640,8 +1710,8 @@
         "height": 3.9
       },
       "colors": {
-        "wall": "#f7f6f2",
-        "floor": "#9c8466",
+        "wall": "#e9e7e3",
+        "floor": "#6b4a30",
         "accent": "#6f9a7c"
       },
       "floorMaterial": "oak",
@@ -1655,6 +1725,41 @@
         "Soin",
         "Responsabilité"
       ],
+      "partitions": [
+        {
+          "length": 8.0,
+          "thickness": 0.3,
+          "height": 3.6,
+          "x": 15.0,
+          "z": 5.279999999999999,
+          "along": "x"
+        },
+        {
+          "length": 8.0,
+          "thickness": 0.3,
+          "height": 3.6,
+          "x": 15.0,
+          "z": 16.72,
+          "along": "x"
+        }
+      ],
+      "benches": [
+        {
+          "x": 21.0,
+          "z": 11.0,
+          "rotation": 1.5707963267948966
+        },
+        {
+          "x": 15.0,
+          "z": 2.9799999999999995,
+          "rotation": 0.0
+        },
+        {
+          "x": 15.0,
+          "z": 19.02,
+          "rotation": 0.0
+        }
+      ],
       "exhibits": [
         {
           "id": "papahanaumokuakea",
@@ -1666,11 +1771,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 6.07,
+            "x": 17.07,
             "y": 1.77,
-            "z": 0.23
+            "z": 21.77
           },
-          "rotation": 0.0,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -1704,11 +1809,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 13.0,
+            "x": 21.2,
             "y": 1.77,
-            "z": 0.23
+            "z": 21.77
           },
-          "rotation": 0.0,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -1740,21 +1845,21 @@
           "text": "Des cellules adultes retrouvent un état pluripotent en laboratoire, d’abord chez la souris, puis chez l’humain.",
           "credit": "Shinya Yamanaka et équipes de recherche",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 23.1,
-            "y": 0,
-            "z": 9.1
+            "x": 11.46,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "cells",
@@ -1780,11 +1885,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 19.93,
+            "x": 25.33,
             "y": 1.77,
-            "z": 0.23
+            "z": 21.77
           },
-          "rotation": 0.0,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -1816,21 +1921,21 @@
           "text": "Un projet éducatif devient une organisation qui diffuse gratuitement des ressources d’apprentissage.",
           "credit": "Sal Khan et Khan Academy",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 10.1,
-            "y": 0,
-            "z": 16.1
+            "x": 15.0,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "book",
@@ -1854,21 +1959,21 @@
           "text": "La réserve des îles Svalbard ouvre pour conserver des copies de sécurité des collections de semences du monde entier.",
           "credit": "Norvège, NordGen et Crop Trust",
           "importance": 4,
-          "furniture": "socle monumental",
+          "furniture": "tableau",
           "position": {
-            "x": 8.1,
-            "y": 0,
+            "x": 29.77,
+            "y": 1.85,
             "z": 11.0
           },
           "rotation": -1.5707963267948966,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "vault",
@@ -1894,11 +1999,11 @@
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 6.07,
-            "y": 1.77,
-            "z": 21.77
+            "x": 13.0,
+            "y": 1.85,
+            "z": 16.98
           },
-          "rotation": 3.141592653589793,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
@@ -1930,21 +2035,21 @@
           "text": "Des équipes de secours remontent les mineurs piégés grâce à un forage et à une capsule de sauvetage.",
           "credit": "Mineurs et secours chiliens",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 9.6,
-            "y": 0,
-            "z": 5.6
+            "x": 18.54,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "capsule",
@@ -1968,21 +2073,21 @@
           "text": "Des joueurs construisent des modèles qui aident à résoudre la structure d’une protéine étudiée par les chercheurs.",
           "credit": "Communauté Foldit et équipes universitaires",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 22.6,
-            "y": 0,
-            "z": 3.6
+            "x": 13.0,
+            "y": 1.85,
+            "z": 16.46
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "helix",
@@ -2006,21 +2111,21 @@
           "text": "Un réseau de bénévoles partage des modèles de dispositifs d’assistance de la main imprimables en 3D.",
           "credit": "Communauté e-NABLE",
           "importance": 4,
-          "furniture": "socle monumental",
+          "furniture": "tableau",
           "position": {
             "x": 13.0,
-            "y": 0,
-            "z": 11.0
+            "y": 1.85,
+            "z": 5.54
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "hand",
@@ -2044,21 +2149,21 @@
           "text": "De nouveaux antiviraux à action directe facilitent des traitements courts à taux de guérison élevés.",
           "credit": "Recherche clinique et pharmaceutique",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 22.6,
-            "y": 0,
-            "z": 18.1
+            "x": 17.0,
+            "y": 1.85,
+            "z": 5.54
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "vial",
@@ -2084,9 +2189,9 @@
           "importance": 3,
           "furniture": "tableau",
           "position": {
-            "x": 13.0,
-            "y": 1.77,
-            "z": 21.77
+            "x": 17.0,
+            "y": 1.85,
+            "z": 5.02
           },
           "rotation": 3.141592653589793,
           "dimensions": {
@@ -2120,21 +2225,21 @@
           "text": "Les parties à la convention climat adoptent un accord international qui organise leur réponse au réchauffement.",
           "credit": "Parties à la CCNUCC",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 5.1,
-            "y": 0,
-            "z": 3.6
+            "x": 17.0,
+            "y": 1.85,
+            "z": 16.98
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "rings",
@@ -2158,21 +2263,21 @@
           "text": "L’UICN revoit le statut du panda géant après la hausse de sa population, grâce notamment à la protection de son habitat.",
           "credit": "UICN et partenaires chinois",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 22.6,
-            "y": 0,
-            "z": 13.6
+            "x": 22.09,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "panda",
@@ -2196,21 +2301,21 @@
           "text": "Une équipe décrit une bactérie capable de dégrader un plastique courant, le PET, dans les conditions étudiées.",
           "credit": "Shosuke Yoshida et collègues",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 14.6,
-            "y": 0,
-            "z": 3.6
+            "x": 17.0,
+            "y": 1.85,
+            "z": 16.46
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "cells",
@@ -2236,11 +2341,11 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 19.93,
+            "x": 29.77,
             "y": 1.77,
-            "z": 21.77
+            "z": 5.3
           },
-          "rotation": 3.141592653589793,
+          "rotation": -1.5707963267948966,
           "dimensions": {
             "width": 1.65,
             "height": 1.3,
@@ -2272,21 +2377,21 @@
           "text": "Des traitements utilisant les cellules immunitaires des patients sont autorisés pour certains cancers du sang.",
           "credit": "Équipes cliniques et FDA",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 18.6,
-            "y": 0,
-            "z": 5.6
+            "x": 25.63,
+            "y": 1.77,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "cells",
@@ -2310,21 +2415,21 @@
           "text": "Des équipes thaïlandaises et internationales évacuent douze jeunes footballeurs et leur entraîneur d’une grotte inondée.",
           "credit": "Secours thaïlandais et plongeurs internationaux",
           "importance": 2,
-          "furniture": "vitrine",
+          "furniture": "tableau",
           "position": {
-            "x": 18.6,
-            "y": 0,
-            "z": 16.1
+            "x": 4.67,
+            "y": 1.77,
+            "z": 21.77
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
-            "depth": 1.38
+            "depth": 0.25
           },
           "footprint": {
             "width": 1.85,
-            "depth": 1.38,
+            "depth": 0.25,
             "allocationM2": 8
           },
           "model": "rings",
@@ -2348,21 +2453,21 @@
           "text": "Les premières autorisations de vaccins à ARN messager contre la COVID-19 mettent en pratique des décennies de recherche.",
           "credit": "BioNTech, Pfizer, Moderna et équipes de recherche",
           "importance": 4,
-          "furniture": "socle monumental",
+          "furniture": "tableau",
           "position": {
-            "x": 17.9,
-            "y": 0,
-            "z": 11.0
+            "x": 13.0,
+            "y": 1.85,
+            "z": 5.02
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
-            "width": 5.5,
-            "height": 2.6,
-            "depth": 4.6
+            "width": 3.4,
+            "height": 2.9,
+            "depth": 0.25
           },
           "footprint": {
-            "width": 5.5,
-            "depth": 4.6,
+            "width": 3.4,
+            "depth": 0.25,
             "allocationM2": 32
           },
           "model": "helix",
@@ -2386,21 +2491,21 @@
           "text": "Une installation islandaise extrait du CO₂ de l’air, destiné à être stocké dans la roche.",
           "credit": "Climeworks et Carbfix",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 5.1,
-            "y": 0,
-            "z": 18.1
+            "x": 4.37,
+            "y": 1.85,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "vault",
@@ -2426,9 +2531,9 @@
           "importance": 1,
           "furniture": "tableau",
           "position": {
-            "x": 25.77,
+            "x": 29.77,
             "y": 1.77,
-            "z": 5.4
+            "z": 16.7
           },
           "rotation": -1.5707963267948966,
           "dimensions": {
@@ -2462,21 +2567,21 @@
           "text": "Le Royaume-Uni autorise le premier traitement utilisant CRISPR-Cas9, destiné à certaines maladies héréditaires du sang.",
           "credit": "MHRA, Vertex et CRISPR Therapeutics",
           "importance": 3,
-          "furniture": "socle",
+          "furniture": "tableau",
           "position": {
-            "x": 15.1,
-            "y": 0,
-            "z": 18.1
+            "x": 7.91,
+            "y": 1.85,
+            "z": 0.23
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 0.0,
           "dimensions": {
             "width": 2.65,
             "height": 2.4,
-            "depth": 1.85
+            "depth": 0.25
           },
           "footprint": {
             "width": 2.65,
-            "depth": 1.85,
+            "depth": 0.25,
             "allocationM2": 15
           },
           "model": "helix",
@@ -2502,11 +2607,11 @@
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 25.77,
+            "x": 8.8,
             "y": 1.77,
-            "z": 11.0
+            "z": 21.77
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,
@@ -2540,11 +2645,11 @@
           "importance": 2,
           "furniture": "tableau",
           "position": {
-            "x": 25.77,
+            "x": 12.93,
             "y": 1.77,
-            "z": 16.6
+            "z": 21.77
           },
-          "rotation": -1.5707963267948966,
+          "rotation": 3.141592653589793,
           "dimensions": {
             "width": 1.85,
             "height": 1.7,

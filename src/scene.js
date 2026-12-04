@@ -1,7 +1,9 @@
 import { layout, roomBounds } from './gallery.js';
 import { sculpture } from './sculptures.js';
 
-const WHITE = '#f4f3ef';
+const WHITE = '#e3dccd';
+const TRIM = '#ece7dc';
+const WOOD = '#5a4330';
 
 const faces = [
   [[0, 0, -1], [1, 0, 0], [0, -1, 0]],
@@ -116,9 +118,24 @@ function buildChunk(id, area, detail) {
     transform = { origin: [x, y, z], c: Math.cos(angle), s: Math.sin(angle) };
   }
 
+  function skirting(x, z, width, depth) {
+    box(x, .09, z, width + .05, .18, depth + .05, TRIM);
+    box(x, .19, z, width + .07, .025, depth + .07, TRIM);
+    box(x, .015, z, width + .065, .03, depth + .065, '#dddcd8');
+  }
+
   function wall(x, z, width, depth, height, color, accent) {
     box(x, height / 2, z, width, height, depth, WHITE, { solid: true });
-    box(x, .06, z, width + .03, .12, depth + .03, '#9a7a58', { surface: oak });
+    skirting(x, z, width, depth);
+  }
+
+  function partition(p, room) {
+    const x = room.position.x + p.x, z = room.position.z + p.z;
+    const along = p.along === 'x';
+    const w = along ? p.length : p.thickness, d = along ? p.thickness : p.length;
+    box(x, p.height / 2, z, w, p.height, d, WHITE, { solid: true });
+    box(x, p.height + .015, z, w + .02, .03, d + .02, TRIM);
+    skirting(x, z, w, d);
   }
 
   function portal(x, z, angle, width, height, title, caption, labelSide = 1) {
@@ -136,34 +153,43 @@ function buildChunk(id, area, detail) {
     const { minX, maxX, minZ, maxZ, height } = area;
     const w = maxX - minX, d = maxZ - minZ;
     const x = (minX + maxX) / 2, z = (minZ + maxZ) / 2;
-    box(x, -.12, z, w, .24, d, '#7a6652', { surface: oak });
-    box(x, height + .06, z, w, .12, d, '#f6f5f1');
-    // Retombée de plafond le long des murs, comme une gorge technique.
-    const band = 1.1, drop = .42;
-    box(x, height - drop / 2, minZ + band / 2, w, drop, band, '#f3f2ee');
-    box(x, height - drop / 2, maxZ - band / 2, w, drop, band, '#f3f2ee');
-    box(minX + band / 2, height - drop / 2, z, band, drop, d - 2 * band, '#f3f2ee');
-    box(maxX - band / 2, height - drop / 2, z, band, drop, d - 2 * band, '#f3f2ee');
-    box(x, height - drop - .004, minZ + band * .55, w - 2.4, .008, .05, '#d9d8d3');
-    // Rails de spots orientables.
-    const railY = height - .08;
-    for (let rz = minZ + 3.2; rz <= maxZ - 3; rz += 4.2) {
-      box(x, railY, rz, w - 3.2, .04, .06, '#e8e8e6', { surface: metal });
-      for (let sx = minX + 2.6; sx <= maxX - 2.4; sx += 2.8) {
-        for (const tilt of [-1, 1]) {
-          const hx = sx + tilt * .35;
-          box(hx, railY - .14, rz, .03, .24, .03, '#dcdcda', { surface: metal });
-          box(hx, railY - .32, rz + tilt * .06, .11, .18, .11, '#e4e4e2', { surface: metal });
-          box(hx, railY - .42, rz + tilt * .06, .08, .012, .08, '#fffaf0', { glow: .9 });
-        }
+    box(x, -.12, z, w, .24, d, '#4f3d2e', { surface: oak });
+    // Corniche sombre le long des murs.
+    const cornice = .55, drop = .5;
+    box(x, height - drop / 2, minZ + cornice / 2, w, drop, cornice, '#57514b');
+    box(x, height - drop / 2, maxZ - cornice / 2, w, drop, cornice, '#57514b');
+    box(minX + cornice / 2, height - drop / 2, z, cornice, drop, d - 2 * cornice, '#57514b');
+    box(maxX - cornice / 2, height - drop / 2, z, cornice, drop, d - 2 * cornice, '#57514b');
+    for (const [cz, sign] of [[minZ, 1], [maxZ, -1]]) box(x, height - drop - .02, cz + sign * (cornice + .02), w - 2 * cornice, .04, .04, '#6a635c');
+    // Plafond à caissons : grille sombre et dalles lumineuses.
+    const innerW = w - 2 * cornice, innerD = d - 2 * cornice;
+    const pitch = 1.5;
+    const nx = Math.max(1, Math.round(innerW / pitch)), nz = Math.max(1, Math.round(innerD / pitch));
+    const px = innerW / nx, pz = innerD / nz;
+    box(x, height + .06, z, w, .12, d, '#35312d');
+    for (let i = 0; i <= nx; i++) box(minX + cornice + i * px, height - .14, z, .14, .28, innerD, '#45403a');
+    for (let j = 0; j <= nz; j++) box(x, height - .14, minZ + cornice + j * pz, innerW, .28, .14, '#45403a');
+    for (let i = 0; i < nx; i++) {
+      for (let j = 0; j < nz; j++) {
+        box(minX + cornice + (i + .5) * px, height - .02, minZ + cornice + (j + .5) * pz,
+          px - .3, .02, pz - .3, '#aaa69d', { glow: .36 });
       }
     }
   }
 
-  function bench(x, z) {
-    box(x, .46, z, 1.8, .10, .44, '#f1f0ec', { solid: true });
-    for (const side of [-1, 1]) box(x + side * .80, .21, z, .06, .42, .40, '#e7e5df');
-    contacts.push({ x, z, width: 1.8, depth: .44 });
+  function bench(x, z, angle = 0) {
+    orient(x, 0, z, angle);
+    const length = 1.9, depth = .46, top = .45, slats = 7;
+    const step = depth / slats;
+    for (let i = 0; i < slats; i++) {
+      const sz = -depth / 2 + step * (i + .5);
+      box(0, top - .02, sz, length, .04, step * .62, WOOD, { surface: oak });
+      for (const side of [-1, 1]) box(side * (length / 2 - .02), top / 2, sz, .04, top, step * .62, WOOD, { surface: oak });
+    }
+    solids.push(volume([0, top / 2, 0], [length / 2, top / 2, depth / 2]));
+    transform = null;
+    const swap = Math.abs(Math.sin(angle)) > .5;
+    contacts.push({ x, z, width: swap ? depth : length, depth: swap ? length : depth });
   }
 
   function display(exhibit, room) {
@@ -266,6 +292,8 @@ function buildChunk(id, area, detail) {
       if (side.along === 'x') box(side.from + door.center, door.height + lintel / 2, side.at, door.width + .1, lintel, thickness, WHITE);
       else box(side.at, door.height + lintel / 2, side.from + door.center, thickness, lintel, door.width + .1, WHITE);
     }
+    for (const p of detail.partitions ?? []) partition(p, detail);
+    for (const b of detail.benches ?? []) bench(detail.position.x + b.x, detail.position.z + b.z, b.rotation);
     for (const exhibit of detail.exhibits) display(exhibit, detail);
     // Plaque de retour, au-dessus de la porte, côté salle.
     const inward = { north: 0, south: Math.PI, west: Math.PI / 2, east: -Math.PI / 2 }[door.side];
