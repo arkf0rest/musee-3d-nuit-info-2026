@@ -72,7 +72,7 @@ export function setupPlan(travel, pause) {
         rect, String(index + 1));
       const entry = document.createElement('li');
       const link = document.createElement('a');
-      link.href = './index.html#oeuvre-' + exhibit.id;
+      link.href = './catalogue.html#oeuvre-' + exhibit.id;
       link.textContent = exhibit.year + ' · ' + exhibit.title;
       entry.append(link);
       if (exhibit.importance === 4) entry.className = 'plan-masterpiece';

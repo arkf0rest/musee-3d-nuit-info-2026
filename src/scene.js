@@ -194,9 +194,9 @@ function buildChunk(id, area, detail) {
       const top = suspended ? .72 : main ? .79 : .94;
       const base = suspended ? -y : 0;
       const oldSolids = solids.length;
-      box(0, base + .08, 0, plinthWidth, .16, plinthDepth, '#343534', { solid: true });
-      box(0, base + top / 2, 0, plinthWidth - .10, top - .15, plinthDepth - .10, '#594739', { surface: oak });
-      box(0, base + top, 0, plinthWidth + .02, .10, plinthDepth + .02, '#c6b393', { surface: stone });
+      box(0, base + .08, 0, plinthWidth, .16, plinthDepth, '#e6e4dd', { solid: true });
+      box(0, base + top / 2, 0, plinthWidth - .10, top - .15, plinthDepth - .10, '#eeede8', { surface: oak });
+      box(0, base + top, 0, plinthWidth + .02, .10, plinthDepth + .02, '#f4f3ee', { surface: stone });
       box(0, base + top - .07, 0, plinthWidth + .01, .034, plinthDepth + .01, '#be9e64', { surface: brass });
       sign(0, base + top - .30, plinthDepth / 2 + .018, plinthWidth * .77, .35, title, caption, true);
       if (showcase) {
