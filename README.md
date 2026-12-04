@@ -1,6 +1,6 @@
 # Musée des réussites de l’Humanité
 
-Le musée couvre 2006–2046. Un hall avec un escalier monumental ouvre sur trois salles : **Passé** (2006–2015) à gauche, **Présent** (2016–2025) en face et **Futur** (œuvres imaginées pour 2030–2046) à droite. Chaque salle est un parcours en labyrinthe : des cimaises en zigzag imposent un sens de visite, et les tableaux sont accrochés dans l’ordre chronologique du parcours. Une mini-carte montre la position du visiteur et une barre de progression indique les œuvres vues dans chaque salle.
+Le musée couvre 2006–2046. Un hall ouvre sur trois salles : **Passé** (2006–2015) à gauche, **Présent** (2016–2025) en face et **Futur** (œuvres imaginées pour 2030–2046) à droite. Chaque salle est un parcours en labyrinthe : des cimaises en zigzag imposent un sens de visite, et les tableaux sont accrochés dans l’ordre chronologique du parcours. Une mini-carte montre la position du visiteur et une barre de progression indique les œuvres vues dans chaque salle.
 
 ## Mise en ligne
 
