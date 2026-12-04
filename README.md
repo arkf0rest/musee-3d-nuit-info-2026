@@ -4,7 +4,14 @@ L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes 
 
 ## Mise en ligne
 
-Le workflow `.github/workflows/deploy-infomaniak.yml` publie le site par FTP sur Infomaniak à chaque push sur `main`. Renseigner une fois les secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` et, si besoin, la variable `FTP_DIR` (par défaut `/web/`) dans *Settings > Secrets and variables > Actions*.
+Le site est publié sur **Cloudflare Pages**, relié à ce dépôt : chaque push sur `main` redéploie le site.
+Réglages du projet Cloudflare Pages :
+
+- Framework : *None*
+- Commande de build : `mkdir -p public && cp index.html visite.html catalogue.html museum-layout.json public/ && cp -r src assets public/`
+- Répertoire de sortie : `public`
+
+Le site n'est pas déployé sur l'hébergement Infomaniak, pour ne pas toucher au site existant.
 
 ## Lancer la visite
 
