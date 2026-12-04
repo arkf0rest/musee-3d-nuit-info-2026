@@ -112,7 +112,7 @@ dialog p { line-height: 1.56; }
 #plan { width: min(94vw, 46rem); max-height: 92svh; }
 .plan-content { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: start; gap: 1.2rem; margin: 1rem 0; }
 #museum-map, #room-map { position: relative; width: 100%; background: #171d19; }
-#museum-map { width: min(100%, 12rem); aspect-ratio: 44 / 104; justify-self: center; }
+#museum-map { width: min(100%, 24rem); aspect-ratio: 70 / 46; justify-self: center; }
 #room-map { background: color-mix(in srgb, var(--room-color) 62%, #fff6dd); outline: 1px solid #d5bb86; overflow: clip; }
 #museum-map > span, #room-map > span { position: absolute; display: grid; place-items: center; }
 .map-public { background: #c1a982; color: #292520; font-size: clamp(.52rem, 1.65vw, .73rem); }
@@ -138,7 +138,7 @@ dialog p { line-height: 1.56; }
 @media (max-width: 42rem) {
   .entry > div:last-child { grid-column: 2; }
   .plan-content { gap: .75rem; }
-  #museum-map { width: min(100%, 9rem); }
+  #museum-map { width: min(100%, 18rem); }
 }
 @media (max-width: 32rem) {
   #room-map:not([hidden]) { grid-column: 1 / -1; max-width: 14rem; justify-self: center; }

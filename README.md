@@ -1,6 +1,6 @@
 # Musée des réussites de l’Humanité
 
-L’aile historique couvre 2006–2025. Elle comprend un hall, une galerie centrale, huit salles et une porte de transition vers la salle du présent. Les 64 œuvres sont classées par année dans chaque salle.
+L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes salles : **Explorer** à gauche, **Inventer** en face et **Protéger** à droite. Les 64 œuvres sont classées par année dans chaque salle.
 
 ## Lancer la visite
 
@@ -10,7 +10,7 @@ Ouvrir PowerShell dans le dossier `musee-3d` et lancer un serveur HTTP local.
 python -m http.server 8765 --bind 127.0.0.1
 ```
 
-Ouvrir [la visite 3D](http://127.0.0.1:8765/visite.html) ou [le catalogue](http://127.0.0.1:8765/). Le dossier complet peut aussi être servi tel quel par un hébergeur statique. La 3D utilise WebGL 2. Le catalogue et les cartels HTML sont accessibles sans WebGL.
+Ouvrir [la visite 3D](http://127.0.0.1:8765/visite.html) ou [le catalogue](http://127.0.0.1:8765/catalogue.html). La page d’accueil est [index.html](http://127.0.0.1:8765/). Le dossier complet peut aussi être servi tel quel par un hébergeur statique. La 3D utilise WebGL 2. Le catalogue et les cartels HTML sont accessibles sans WebGL.
 
 - **Clavier**. Tabuler jusqu’à la vue 3D. Avancer ou reculer avec Z/S, W/S ou ↑/↓. Utiliser Q/D ou A/D pour les pas latéraux, ←/→ pour tourner et E pour lire le cartel visé.
 - **Souris**. Faire glisser la vue pour regarder puis cliquer sur une œuvre à proximité.
@@ -21,6 +21,7 @@ Ouvrir [la visite 3D](http://127.0.0.1:8765/visite.html) ou [le catalogue](http:
 
 | Fichier | Responsabilité |
 | --- | --- |
+| `tools/build_layout.py` | Regroupe les huit thèmes d’origine (`tools/salles-origine.json`) en trois salles et place automatiquement les œuvres. Relancer `python3 tools/build_layout.py` après une modification. |
 | `museum-layout.json` | Architecture, coordonnées, couleurs, ambiances, mobilier et cartels. Les coordonnées sont en mètres. L’origine locale de chaque salle est son coin nord-ouest. |
 | `src/gallery.js` | Chargement des données, zones et points d’entrée. |
 | `src/scene.js` | Géométrie, chargement des salles proches, collisions, recherche des œuvres visées. |

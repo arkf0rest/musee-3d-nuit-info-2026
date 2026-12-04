@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f3eb">
+  <title>Le musée des réussites de l’Humanité</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body class="catalog-page">
+  <header class="masthead">
+    <a class="wordmark" href="./catalogue.html" aria-current="page">Musée des réussites</a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="#catalogue">Les œuvres</a>
+      <a href="./visite.html">Visite 3D <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+  <main>
+    <section class="intro" aria-labelledby="page-title">
+      <div class="intro-content">
+        <p class="period">2006–2025</p>
+        <h1 id="page-title">Les réussites<br>de l’Humanité</h1>
+        <p class="intro-description">Trois grandes salles, Explorer, Inventer et Protéger, retracent vingt ans de découvertes, d’inventions et de réussites collectives.</p>
+        <a class="button button-primary" href="./visite.html">Entrer dans le musée <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="intro-art" aria-hidden="true">
+        <div class="orbital">
+          <span class="orbital-ring"></span>
+          <span class="orbital-ring"></span>
+          <span class="orbital-ring"></span>
+        </div>
+      </div>
+    </section>
+    <section id="catalogue" aria-labelledby="catalog-title">
+      <h2 id="catalog-title">Les œuvres</h2>
+      <div id="entries"></div>
+      <noscript><p>Activez JavaScript pour afficher les cartels du musée.</p></noscript>
+    </section>
+  </main>
+  <script type="module" src="./src/catalog.js"></script>
+</body>
+</html>

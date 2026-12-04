@@ -22,9 +22,11 @@ export function setupPlan(travel, pause) {
   const entries = document.querySelector('#plan-entries');
   const enter = document.querySelector('#plan-enter');
   const tabs = document.querySelector('#plan-rooms');
-  const total = { minX: -22, maxX: 22, minZ: layout.transition.minZ, maxZ: layout.hall.maxZ };
-  const labels = [['Hall', layout.hall], ['', layout.spine], ['Présent', layout.transition]];
-  for (const [label, rect] of labels) block(overview, 'map-public', rect, total, label);
+  const areas = [layout.hall, ...rooms.map(roomBounds)];
+  const total = { minX: Math.min(...areas.map(a => a.minX)), maxX: Math.max(...areas.map(a => a.maxX)),
+    minZ: Math.min(...areas.map(a => a.minZ)), maxZ: Math.max(...areas.map(a => a.maxZ)) };
+  overview.style.aspectRatio = (total.maxX - total.minX) + ' / ' + (total.maxZ - total.minZ);
+  block(overview, 'map-public', layout.hall, total, 'Hall');
   for (const [index, room] of rooms.entries()) {
     const number = String(index + 1).padStart(2, '0');
     block(overview, 'map-room', roomBounds(room), total, number).style.background = room.colors.wall;
@@ -41,7 +43,7 @@ export function setupPlan(travel, pause) {
     const all = !room;
     title.textContent = all ? 'Plan du musée' : room.title;
     description.textContent = all
-      ? 'Le hall se trouve en bas du plan. Choisissez une salle pour voir ses œuvres et y entrer.'
+      ? 'Le hall est au centre, entouré des trois salles. Choisissez une salle pour voir ses œuvres et y entrer.'
       : room.description + ' · ' + room.dimensions.width + ' × ' + room.dimensions.depth + ' m';
     overview.hidden = !all;
     detail.hidden = all;
@@ -58,9 +60,12 @@ export function setupPlan(travel, pause) {
     detail.style.aspectRatio = width + ' / ' + depth;
     detail.style.setProperty('--room-color', room.colors.wall);
     const rect = { minX: 0, maxX: width, minZ: 0, maxZ: depth };
-    const x = door.side === 'west' ? 0 : width - .30;
-    block(detail, 'map-door', { minX: x, maxX: x + .30, minZ: door.center - door.width / 2,
-      maxZ: door.center + door.width / 2 }, rect);
+    const along = door.side === 'west' || door.side === 'east';
+    const edge = door.side === 'west' ? 0 : door.side === 'east' ? width - .30
+      : door.side === 'north' ? 0 : depth - .30;
+    block(detail, 'map-door', along
+      ? { minX: edge, maxX: edge + .30, minZ: door.center - door.width / 2, maxZ: door.center + door.width / 2 }
+      : { minX: door.center - door.width / 2, maxX: door.center + door.width / 2, minZ: edge, maxZ: edge + .30 }, rect);
     for (const [index, exhibit] of room.exhibits.entries()) {
       const { x, z } = exhibit.position;
       const swapped = Math.abs(Math.sin(exhibit.rotation)) > .5;
@@ -72,7 +77,7 @@ export function setupPlan(travel, pause) {
         rect, String(index + 1));
       const entry = document.createElement('li');
       const link = document.createElement('a');
-      link.href = './index.html#oeuvre-' + exhibit.id;
+      link.href = './catalogue.html#oeuvre-' + exhibit.id;
       link.textContent = exhibit.year + ' · ' + exhibit.title;
       entry.append(link);
       if (exhibit.importance === 4) entry.className = 'plan-masterpiece';

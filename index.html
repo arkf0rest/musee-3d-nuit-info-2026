@@ -3,40 +3,186 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f6f3eb">
-  <title>Le musée des réussites de l’Humanité</title>
-  <link rel="stylesheet" href="./src/style.css">
+  <meta name="theme-color" content="#f4f3ef">
+  <title>Musée des réussites de l’Humanité</title>
+  <style>
+    :root {
+      --ink: #0d0d0d;
+      --wall: #f4f3ef;
+      --font: "Helvetica Neue", "Inter", "Segoe UI", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: var(--wall); }
+    body { font-family: var(--font); color: var(--ink); }
+
+    /* Salle en perspective à un point de fuite */
+    .room {
+      position: fixed;
+      inset: 0;
+      --bw: 46vw;           /* largeur du mur du fond */
+      --bh: 46vh;           /* hauteur du mur du fond */
+      --bx: calc((100vw - var(--bw)) / 2);
+      --by: calc((100vh - var(--bh)) / 2 - 3vh);
+      transform-origin: 50% 47%;
+      transition: transform 1.6s cubic-bezier(.55, 0, .25, 1), filter 1.6s ease;
+    }
+    .face { position: absolute; inset: 0; }
+    .ceiling {
+      clip-path: polygon(0 0, 100% 0, calc(var(--bx) + var(--bw)) var(--by), var(--bx) var(--by));
+      background: linear-gradient(to bottom, #e6e5e0, #f1f0ec);
+    }
+    .floor {
+      clip-path: polygon(var(--bx) calc(var(--by) + var(--bh)), calc(var(--bx) + var(--bw)) calc(var(--by) + var(--bh)), 100% 100%, 0 100%);
+      background:
+        radial-gradient(ellipse 40% 18% at 50% 62%, rgba(255,255,255,.9), transparent 70%),
+        linear-gradient(to bottom, #e9e7e1, #dcd9d1);
+    }
+    .left {
+      clip-path: polygon(0 0, var(--bx) var(--by), var(--bx) calc(var(--by) + var(--bh)), 0 100%);
+      background: linear-gradient(to right, #e3e2dd, #efeeea);
+    }
+    .right {
+      clip-path: polygon(100% 0, calc(var(--bx) + var(--bw)) var(--by), calc(var(--bx) + var(--bw)) calc(var(--by) + var(--bh)), 100% 100%);
+      background: linear-gradient(to left, #e1e0db, #eeede9);
+    }
+    .back {
+      left: var(--bx); top: var(--by);
+      width: var(--bw); height: var(--bh);
+      right: auto; bottom: auto;
+      background: radial-gradient(ellipse 70% 60% at 50% 35%, #ffffff, #f2f1ed 75%);
+      box-shadow: inset 0 -1.2vh 2vh rgba(0,0,0,.035);
+      display: grid;
+      place-items: center;
+    }
+    /* Plafonniers linéaires */
+    .lights span {
+      position: absolute;
+      left: 50%;
+      height: 3px;
+      background: #fff;
+      box-shadow: 0 0 18px 6px rgba(255,255,255,.95), 0 0 50px 12px rgba(255,255,240,.5);
+      transform: translateX(-50%);
+      border-radius: 2px;
+    }
+    .lights span:nth-child(1) { top: 3vh;  width: 70vw; }
+    .lights span:nth-child(2) { top: 9vh;  width: 58vw; opacity: .9; }
+    .lights span:nth-child(3) { top: 14vh; width: 50vw; opacity: .8; }
+    /* Plinthes */
+    .skirting {
+      position: absolute;
+      left: var(--bx); width: var(--bw);
+      top: calc(var(--by) + var(--bh) - .7vh);
+      height: .7vh;
+      background: #e4e2dc;
+    }
+
+    /* Texte */
+    .welcome { text-align: center; padding: 0 4vw; }
+    .welcome .period {
+      margin: 0 0 1.6vh;
+      font-size: clamp(10px, 1.1vw, 14px);
+      letter-spacing: .38em;
+      text-transform: uppercase;
+      color: #6b6b6b;
+    }
+    .welcome h1 {
+      margin: 0 0 3.4vh;
+      font-size: clamp(22px, 3.4vw, 54px);
+      font-weight: 300;
+      letter-spacing: -.02em;
+      line-height: 1.05;
+    }
+    .enter {
+      font: inherit;
+      font-size: clamp(12px, 1.05vw, 15px);
+      letter-spacing: .32em;
+      text-transform: uppercase;
+      color: var(--ink);
+      background: none;
+      border: 1px solid var(--ink);
+      padding: 1.1em 2.4em;
+      cursor: pointer;
+      transition: background .3s, color .3s;
+    }
+    .enter:hover { background: var(--ink); color: var(--wall); }
+    .enter:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+    .enter .arrow { display: inline-block; margin-left: .6em; transition: transform .3s; }
+    .enter:hover .arrow { transform: translateX(.3em); }
+
+    .secondary {
+      position: fixed;
+      bottom: 3vh;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 12px;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: #555;
+      text-decoration: none;
+      border-bottom: 1px solid transparent;
+      transition: border-color .3s, opacity .4s;
+      white-space: nowrap;
+    }
+    .secondary:hover, .secondary:focus-visible { border-color: #555; outline: none; }
+
+    /* Voile blanc de transition */
+    .veil {
+      position: fixed; inset: 0;
+      background: #fff;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .9s ease .8s;
+    }
+
+    /* Apparition */
+    .welcome > * { opacity: 0; transform: translateY(8px); animation: rise .9s ease forwards; }
+    .welcome .period { animation-delay: .2s; }
+    .welcome h1 { animation-delay: .4s; }
+    .welcome .enter { animation-delay: .7s; }
+    @keyframes rise { to { opacity: 1; transform: none; } }
+
+    /* Entrée dans le musée */
+    body.entering .room { transform: scale(3.2); filter: blur(1px); }
+    body.entering .veil { opacity: 1; }
+    body.entering .secondary { opacity: 0; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .room, .veil { transition: opacity .3s; }
+      body.entering .room { transform: none; filter: none; }
+      .welcome > * { animation: none; opacity: 1; transform: none; }
+    }
+    @media (max-width: 700px) {
+      .room { --bw: 74vw; --bh: 44vh; }
+    }
+  </style>
 </head>
-<body class="catalog-page">
-  <header class="masthead">
-    <a class="wordmark" href="./" aria-current="page">Musée des réussites</a>
-    <nav class="navigation" aria-label="Navigation principale">
-      <a href="#catalogue">Les œuvres</a>
-      <a href="./visite.html">Visite 3D <span aria-hidden="true">↗</span></a>
-    </nav>
-  </header>
-  <main>
-    <section class="intro" aria-labelledby="page-title">
-      <div class="intro-content">
-        <p class="period">2006–2025</p>
-        <h1 id="page-title">Les réussites<br>de l’Humanité</h1>
-        <p class="intro-description">Huit salles retracent vingt ans de découvertes, d’inventions et de réussites collectives.</p>
-        <a class="button button-primary" href="./visite.html">Entrer dans le musée <span aria-hidden="true">↗</span></a>
+<body>
+  <main class="room" aria-labelledby="titre">
+    <div class="face ceiling" aria-hidden="true"></div>
+    <div class="face ceiling lights" aria-hidden="true"><span></span><span></span><span></span></div>
+    <div class="face left" aria-hidden="true"></div>
+    <div class="face right" aria-hidden="true"></div>
+    <div class="face floor" aria-hidden="true"></div>
+    <div class="face back">
+      <div class="welcome">
+        <p class="period">Musée des réussites de l’Humanité</p>
+        <h1 id="titre">Entrez dans le musée</h1>
+        <button class="enter" id="enter" type="button">Entrer <span class="arrow" aria-hidden="true">→</span></button>
       </div>
-      <div class="intro-art" aria-hidden="true">
-        <div class="orbital">
-          <span class="orbital-ring"></span>
-          <span class="orbital-ring"></span>
-          <span class="orbital-ring"></span>
-        </div>
-      </div>
-    </section>
-    <section id="catalogue" aria-labelledby="catalog-title">
-      <h2 id="catalog-title">Les œuvres</h2>
-      <div id="entries"></div>
-      <noscript><p>Activez JavaScript pour afficher les cartels du musée.</p></noscript>
-    </section>
+    </div>
+    <div class="skirting" aria-hidden="true"></div>
   </main>
-  <script type="module" src="./src/catalog.js"></script>
+  <a class="secondary" href="./catalogue.html">Voir le catalogue des œuvres</a>
+  <div class="veil" aria-hidden="true"></div>
+  <script>
+    const button = document.getElementById('enter');
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    button.addEventListener('click', () => {
+      if (document.body.classList.contains('entering')) return;
+      document.body.classList.add('entering');
+      setTimeout(() => { window.location.href = './visite.html'; }, reduced ? 350 : 1650);
+    });
+    button.focus({ preventScroll: true });
+  </script>
 </body>
 </html>
