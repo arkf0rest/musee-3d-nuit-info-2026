@@ -1,6 +1,6 @@
 // POST /compteur : reçoit le nom de la page vue (envoyé par src/site.js) et l'ajoute au compteur.
 // Seuls l'horodatage et le nom de la page sont enregistrés : ni IP, ni navigateur, ni cookie.
-import { ENTETES, PAGES, SCHEMA, limiteConservation } from '../lib/audience.js';
+import { ENTETES, PAGES, SCHEMA, limiteConservation } from './audience.js';
 
 const reponse = (status) => new Response(null, { status, headers: ENTETES });
 
