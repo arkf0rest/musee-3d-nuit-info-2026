@@ -43,3 +43,4 @@ La géométrie des salles se construit à l’approche et les données de rendu 
 | Maquettes et illustrations procédurales | Les Bronzés font du code | Représentations créées pour le musée. |
 
 Les sources historiques ajoutées aux notices sont enregistrées dans le champ `source`. La sélection et les notices qui n’ont pas encore de lien restent à relire avant publication.
+

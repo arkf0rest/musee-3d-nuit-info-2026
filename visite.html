@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#151815">
+  <title>Visite 3D — Musée des réussites</title>
+  <link rel="stylesheet" href="./src/style.css">
+</head>
+<body class="visit-page">
+  <header class="masthead">
+    <h1 class="wordmark">Visite du musée</h1>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="./index.html#catalogue"><span aria-hidden="true">←</span> Retour au catalogue</a>
+    </nav>
+  </header>
+  <main>
+    <section class="visit" id="visit" aria-labelledby="room">
+      <div class="viewport">
+        <canvas id="gallery" tabindex="0" aria-label="Visite 3D du musée" aria-describedby="controls"></canvas>
+        <div class="room"><h2 id="room">Hall d’entrée</h2></div>
+        <span class="reticle" aria-hidden="true"></span>
+        <button id="inspect" type="button" class="inspect" hidden></button>
+        <div class="mobile-controls" role="group" aria-label="Déplacements tactiles">
+          <button type="button" data-move="left" aria-label="Aller à gauche">←</button>
+          <button type="button" data-move="forward" aria-label="Avancer">↑</button>
+          <button type="button" data-move="back" aria-label="Reculer">↓</button>
+          <button type="button" data-move="right" aria-label="Aller à droite">→</button>
+        </div>
+      </div>
+      <div class="toolbar">
+        <p id="controls">ZQSD, WASD ou ↑ ↓ pour marcher · Glisser ou ← → pour regarder · E pour lire</p>
+        <div class="visit-actions">
+          <button id="open-plan" type="button">Plan des salles</button>
+          <button id="reset" type="button">Retour à l’entrée</button>
+        </div>
+      </div>
+    </section>
+    <p id="graphics-status" role="status" hidden></p>
+    <noscript><p>Activez JavaScript pour visiter le musée en 3D.</p></noscript>
+  </main>
+  <dialog id="cartel" aria-labelledby="cartel-title">
+    <form method="dialog"><button autofocus aria-label="Fermer le cartel">Fermer</button></form>
+    <p id="cartel-date" class="period"></p>
+    <h2 id="cartel-title"></h2>
+    <p id="cartel-text"></p>
+    <p id="cartel-credit" class="cartel-meta"></p>
+    <p id="cartel-medium" class="cartel-meta"></p>
+    <h3>Héritage</h3>
+    <p id="cartel-legacy"></p>
+    <a id="cartel-source" target="_blank" rel="noopener noreferrer" hidden>Consulter la source historique ↗</a>
+  </dialog>
+  <dialog id="plan" aria-labelledby="plan-title">
+    <form method="dialog"><button autofocus>Fermer</button></form>
+    <h2 id="plan-title">Plan du musée</h2>
+    <p id="plan-description"></p>
+    <div class="plan-content">
+      <div id="museum-map" aria-hidden="true"></div>
+      <div id="room-map" aria-hidden="true" hidden></div>
+      <div id="plan-rooms" aria-label="Choisir une salle"></div>
+      <ol id="plan-entries" aria-label="Œuvres de la salle" hidden></ol>
+    </div>
+    <div class="visit-actions">
+      <button id="plan-overview" type="button" hidden>Vue d’ensemble</button>
+      <button id="plan-enter" type="button" hidden>Entrer dans cette salle</button>
+    </div>
+  </dialog>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
