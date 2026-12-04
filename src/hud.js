@@ -5,22 +5,8 @@ import { layout, roomBounds, roomEntrance } from './gallery.js';
 // Une œuvre est « vue » quand on s'en approche à moins de VIEW_DISTANCE mètres,
 // ou quand on ouvre son cartel.
 const VIEW_DISTANCE = 3.2;
-const STORAGE_KEY = 'musee-oeuvres-vues';
-
-function loadSeen() {
-  try {
-    return new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'));
-  } catch {
-    return new Set();
-  }
-}
-
-function saveSeen(seen) {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify([...seen]));
-  } catch { /* stockage indisponible : la progression reste en mémoire */ }
-}
-
+// Rien n'est enregistré dans le navigateur (ni cookie ni stockage local) :
+// la progression vit seulement le temps de la visite, comme l'annonce la politique de confidentialité.
 function worldPosition(room, exhibit) {
   return [room.position.x + exhibit.position.x, room.position.z + exhibit.position.z];
 }
@@ -39,7 +25,7 @@ function doorPoint(room) {
 }
 
 export function createHud({ sidebar, progress, travel }) {
-  const seen = loadSeen();
+  const seen = new Set();
   const ordered = layout.rooms.map(room => ({
     room,
     exhibits: [...room.exhibits].sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
@@ -160,7 +146,6 @@ export function createHud({ sidebar, progress, travel }) {
   function markSeen(exhibit) {
     if (!exhibit || seen.has(exhibit.id)) return;
     seen.add(exhibit.id);
-    saveSeen(seen);
     refresh();
   }
 

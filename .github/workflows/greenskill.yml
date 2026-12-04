@@ -18,3 +18,5 @@ jobs:
         run: python3 ci/greenscan.py src index.html visite.html --fail-on forte
       - name: Budget de poids
         run: python3 ci/budget_statique.py . --image-ko 300 --js-ko 150 --css-ko 80 --page-ko 1500
+      - name: Aucune ressource tierce ni cookie (Conforme by design)
+        run: python3 ci/verif_rgpd.py .

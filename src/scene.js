@@ -225,33 +225,6 @@ function buildChunk(id, area, detail) {
     contacts.push({ x, z, width: .6, depth: .6 });
   }
 
-  // Escalier monumental contre le mur nord du hall, de part et d'autre de la porte, avec palier au-dessus.
-  function staircase() {
-    const { minX, maxX, minZ } = area;
-    const landingH = 4.55, depth = 1.8, z = minZ + .12 + depth / 2;
-    const steps = 18, rise = landingH / steps, run = (maxX - 3.3) / steps;
-    for (const side of [-1, 1]) {
-      for (let i = 0; i < steps; i++) {
-        const top = (i + 1) * rise;
-        const xi = side * (Math.abs(side === -1 ? minX : maxX) - (i + .5) * run);
-        box(xi, top / 2, z, run + .002, top, depth, '#a39a8c', { solid: true });
-        box(xi, top + .025, z + .02, run + .03, .05, depth + .03, '#3a2a1d', { surface: oak });
-      }
-      // Garde-corps vitré le long de la volée.
-      const x0 = side * Math.abs(side === -1 ? minX : maxX), x1 = side * 3.3, zr = z + depth / 2 + .02;
-      quad([[x0, .9, zr], [x1, landingH + .9, zr], [x1, landingH + .05, zr], [x0, .05, zr]],
-        [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#a9c0c4', 0, glass);
-      quad([[x0, .95, zr + .01], [x1, landingH + .95, zr + .01], [x1, landingH + .9, zr + .01], [x0, .9, zr + .01]],
-        [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#1d1b19', 0, metal);
-    }
-    box(0, landingH - .15, z, 6.6, .3, depth, '#a39a8c');
-    box(0, landingH + .015, z + .02, 6.62, .03, depth + .02, '#3a2a1d', { surface: oak });
-    quad([[-3.3, landingH + .9, z + depth / 2 + .02], [3.3, landingH + .9, z + depth / 2 + .02],
-      [3.3, landingH + .05, z + depth / 2 + .02], [-3.3, landingH + .05, z + depth / 2 + .02]],
-      [[0, 0, 1], [0, 0, 1], [0, 0, 1], [0, 0, 1]], '#a9c0c4', 0, glass);
-    box(0, landingH + .93, z + depth / 2 + .03, 6.6, .05, .05, '#1d1b19', { surface: metal });
-  }
-
   function display(exhibit, room) {
     const { width: w, depth: d } = exhibit.dimensions;
     const { x, y, z } = exhibit.position;
@@ -392,7 +365,6 @@ function buildChunk(id, area, detail) {
     orient(x, 0, maxZ - .13, Math.PI);
     sign(0, 3.4, 0, 5.2, 1.3, 'Les réussites de l’Humanité', layout.period + ' · trois salles à explorer', 'wall');
     transform = null;
-    staircase();
     bench(-4.2, 3);
     bench(4.2, 3);
     for (const [i, [px, pz]] of [[-8.3, 9.3], [8.3, 9.3], [-8.3, 2.6], [8.3, 2.6]].entries()) plant(px, pz, i + 7);

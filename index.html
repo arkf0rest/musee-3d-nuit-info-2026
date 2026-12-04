@@ -4,6 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f3ef">
+  <meta name="referrer" content="same-origin">
   <title>Musée des réussites de l’Humanité</title>
   <style>
     :root {
@@ -154,7 +155,20 @@
     @media (max-width: 700px) {
       .room { --bw: 74vw; --bh: 44vh; }
     }
+    .legal-links {
+      position: fixed; right: 2vw; bottom: 3vh;
+      display: flex; gap: 1.2em;
+      font-size: 11px; letter-spacing: .08em;
+    }
+    .legal-links a { color: #555; text-decoration: none; }
+    .legal-links a:hover, .legal-links a:focus-visible { text-decoration: underline; }
+    body.entering .legal-links { opacity: 0; }
+    @media (max-width: 700px) {
+      .secondary { bottom: 7vh; }
+      .legal-links { left: 0; right: 0; bottom: 2vh; justify-content: center; }
+    }
   </style>
+  <script src="./src/site.js" defer></script>
 </head>
 <body>
   <main class="room" aria-labelledby="titre">
@@ -173,6 +187,11 @@
     <div class="skirting" aria-hidden="true"></div>
   </main>
   <a class="secondary" href="./catalogue.html">Voir le catalogue des œuvres</a>
+  <nav class="legal-links" aria-label="Informations légales">
+    <a href="./mentions-legales.html">Mentions légales</a>
+    <a href="./confidentialite.html">Confidentialité</a>
+    <a href="./stats">Statistiques</a>
+  </nav>
   <div class="veil" aria-hidden="true"></div>
   <script>
     const button = document.getElementById('enter');

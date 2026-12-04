@@ -150,6 +150,21 @@ dialog p { line-height: 1.56; }
 .catalog-image figcaption { margin-top: .3rem; font-size: .79rem; }
 
 
+/* Pied de page légal, partage et pages juridiques */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 1rem 2rem; margin-top: 3rem; padding-top: 1.2rem; border-top: 1px solid var(--line); font-size: .85rem; }
+.site-footer nav, .share { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem; }
+.share ul { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.share a, .share button { display: inline-block; padding: .35rem .7rem; font-size: .85rem; line-height: 1.4; border: 1px solid var(--line); border-radius: .2rem; text-decoration: none; }
+.visit-page .site-footer { color: #e4e6dc; }
+.legal-page { max-width: 50rem; line-height: 1.6; }
+.legal h1 { margin: 2rem 0 1rem; font: 400 clamp(2rem, 5vw, 3rem) var(--serif); }
+.legal h2 { margin: 2.2rem 0 .6rem; font: 400 1.5rem var(--serif); }
+.legal h3 { margin: 1.4rem 0 .4rem; font-size: 1rem; }
+.legal p, .legal ul, .legal table { margin: 0 0 .9rem; }
+.legal table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.legal th, .legal td { padding: .4rem .5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+.legal-note { font-size: .85rem; color: #49554c; }
+.a-completer { background: #ffe08a; padding: 0 .25rem; }
 /* Barre latérale et progression du parcours */
 .sidebar { position: absolute; top: .75rem; right: .75rem; bottom: .75rem; width: 16rem; display: flex; flex-direction: column; gap: .55rem;
   padding: .9rem .9rem .8rem; border-radius: .45rem; background: #14110ec2; border: 1px solid #ffffff26; backdrop-filter: blur(8px);

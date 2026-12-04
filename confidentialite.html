@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="same-origin">
+  <title>Politique de confidentialité — Musée des réussites</title>
+  <link rel="stylesheet" href="./src/style.css">
+  <script src="./src/site.js" defer></script>
+</head>
+<body class="legal-page">
+  <header class="masthead">
+    <a class="wordmark" href="./catalogue.html">Musée des réussites</a>
+    <nav class="navigation" aria-label="Navigation principale">
+      <a href="./catalogue.html">Catalogue</a>
+      <a href="./visite.html">Visite 3D</a>
+    </nav>
+  </header>
+  <main class="legal">
+    <h1>Politique de confidentialité</h1>
+    <p>Cette page explique, conformément à l’article 13 du RGPD, quelles données ce site traite et pourquoi. Dernière mise à jour : 4 décembre 2026.</p>
+
+    <h2>En bref</h2>
+    <ul>
+      <li><strong>Aucun cookie</strong>, aucune publicité, aucun compte, aucun formulaire.</li>
+      <li><strong>Aucune ressource tierce</strong> : pas de police Google, pas de vidéo intégrée, pas de bibliothèque chargée depuis un autre site. Les polices sont celles de votre appareil, les images et le code sont hébergés sur ce site.</li>
+      <li>Les pages vues sont <strong>comptées de façon anonyme</strong> par notre propre serveur : le nom de la page et l’heure, rien d’autre. Vous pouvez <a href="#opposition">vous y opposer en un clic</a>.</li>
+      <li>Les boutons de partage sont de <strong>simples liens</strong> : aucun réseau social n’est contacté tant que vous ne cliquez pas.</li>
+    </ul>
+
+    <h2>Responsable du traitement</h2>
+    <p>L’équipe <strong>Les Bronzés font du code</strong>, éditrice du site (voir les <a href="./mentions-legales.html">mentions légales</a>).<br>Directeur de la publication : Clément Peyrot. Contact pour toute question ou demande : <a href="mailto:clementpeyrot16@gmail.com">clementpeyrot16@gmail.com</a></p>
+
+    <h2 id="audience">1. Mesure d’audience</h2>
+    <p><strong>Finalité.</strong> Savoir combien de fois chaque page est consultée, pour améliorer le musée et vérifier que le site fonctionne.</p>
+    <p><strong>Fonctionnement.</strong> À l’ouverture d’une page, votre navigateur envoie à notre serveur (<code>/compteur</code>) le seul nom de la page (par exemple « catalogue »). Une fonction Cloudflare enregistre ce nom et l’heure de réception dans notre base de données. Il n’enregistre <strong>ni votre adresse IP, ni votre navigateur, ni aucun identifiant</strong>, et ne dépose ni ne lit aucun cookie. L’en-tête qui décrit le navigateur est lu au moment de la requête, uniquement pour écarter les robots d’indexation, puis oublié. Deux visites ne peuvent donc pas être reliées entre elles ni à une personne.</p>
+    <p><strong>Base légale.</strong> Intérêt légitime de l’équipe à connaître la fréquentation de son site (article 6.1.f du RGPD). L’atteinte à votre vie privée est minimale puisque les données enregistrées sont anonymes.</p>
+    <p><strong>Consentement.</strong> Aucun traceur n’est déposé ou lu sur votre appareil pour cette mesure, et elle respecte les conditions de la CNIL pour la mesure d’audience exemptée de consentement : finalité limitée à la mesure d’audience pour notre seul compte, données statistiques anonymes, aucun recoupement avec d’autres traitements, aucun suivi d’un site à l’autre, aucune transmission à des tiers. C’est pourquoi le site n’affiche pas de bandeau de consentement.</p>
+    <p><strong>Durée de conservation.</strong> Chaque ligne (page et heure) est supprimée automatiquement après 13 mois.</p>
+    <p><strong>Destinataires.</strong> L’équipe. Les statistiques étant anonymes, elles sont publiques en lecture seule sur la page <a href="./stats">Statistiques de visite</a>. Elles sont stockées dans une base Cloudflare D1 créée avec la juridiction « Union européenne » (données conservées dans l’UE). Cloudflare, Inc., notre hébergeur, est sous-traitant au sens de l’article 28 du RGPD. Aucun service de statistiques externe n’est utilisé.</p>
+
+    <h3 id="opposition">Vous opposer à la mesure d’audience</h3>
+    <p>Ce bouton arrête le comptage de vos visites sur ce navigateur. Votre choix est gardé dans le stockage local de votre navigateur (clé <code>musee-opposition-mesure</code>), n’est jamais envoyé à notre serveur et reste valable jusqu’à ce que vous cliquiez de nouveau ou que vous effaciez les données du site. Si votre navigateur envoie le signal « Global Privacy Control », vos visites ne sont pas comptées, sans rien avoir à faire.</p>
+    <p id="mesure-etat" role="status">Activez JavaScript pour voir et modifier votre choix. Sans JavaScript, aucune visite n’est comptée.</p>
+    <p><button id="mesure-bascule" type="button" hidden>Ne plus compter mes visites</button></p>
+
+    <h2 id="journaux">2. Acheminement et sécurité par l’hébergeur</h2>
+    <p>Pour vous envoyer les pages et protéger le site contre les attaques, le réseau de Cloudflare traite nécessairement votre adresse IP et les informations techniques de chaque requête (date et heure, adresse demandée, navigateur).</p>
+    <p><strong>Finalité.</strong> Distribution des pages, sécurité et bon fonctionnement du site.</p>
+    <p><strong>Base légale.</strong> Intérêt légitime à rendre le site accessible et sûr (article 6.1.f du RGPD).</p>
+    <p><strong>Durée de conservation.</strong> Fixée par Cloudflare selon sa politique de confidentialité, qui n’indique pas de durée précise. L’équipe ne consulte pas ces journaux et ne s’en sert pas pour mesurer l’audience.</p>
+    <p><strong>Destinataires.</strong> Cloudflare, Inc. (San Francisco, États-Unis), sous-traitant selon son accord de traitement des données (DPA).</p>
+    <p>Le site n’active aucun service Cloudflare qui dépose un cookie (gestion des robots, files d’attente, équilibrage de charge) ni le service Cloudflare Web Analytics.</p>
+
+    <h2 id="partage">3. Boutons de partage</h2>
+    <p>Les boutons Facebook, LinkedIn, X et Bluesky sont de simples liens. Aucun script, bouton ou image de ces réseaux n’est chargé sur notre site : ils ne savent pas que vous l’avez visité. Si vous cliquez, le réseau s’ouvre dans un nouvel onglet avec l’adresse et le titre de la page à partager. À partir de là, c’est le réseau qui traite vos données, sous sa propre responsabilité et selon sa propre politique de confidentialité. Ce partage ne nécessite donc pas de consentement sur notre site. Le bouton « Copier le lien » n’envoie rien à personne.</p>
+
+    <h2 id="liens">4. Liens vers d’autres sites</h2>
+    <p>Les cartels renvoient vers des sources historiques externes. Ces sites ne sont contactés que si vous cliquez, et notre site ne leur transmet pas l’adresse de la page d’où vous venez.</p>
+
+    <h2>Transferts hors de l’Union européenne</h2>
+    <p>Les statistiques de visite restent dans l’Union européenne (base D1 en juridiction UE). Les données d’acheminement traitées par Cloudflare (adresse IP notamment) peuvent l’être aux États-Unis. Cloudflare, Inc. est certifiée au <em>EU-U.S. Data Privacy Framework</em>, couvert par la décision d’adéquation de la Commission européenne du 10 juillet 2023.</p>
+
+    <h2>Sécurité</h2>
+    <p>Le site est servi en HTTPS. La base du compteur n’est accessible qu’aux fonctions du site, jamais directement depuis Internet. Une politique de sécurité du contenu (en-tête <code>Content-Security-Policy</code>) interdit au navigateur de charger toute ressource venant d’un autre site.</p>
+
+    <h2>Vos droits</h2>
+    <p>Vous disposez des droits d’accès, de rectification, d’effacement, de limitation et d’opposition (articles 15 à 21 du RGPD). Écrivez-nous à l’adresse ci-dessus. Les statistiques étant anonymes, nous ne pouvons pas y retrouver vos visites (article 11 du RGPD) ; le bouton d’opposition ci-dessus suffit à ne plus être compté. Pour les données traitées par Cloudflare, nous transmettrons votre demande à notre sous-traitant.</p>
+    <p>Si vous estimez que vos droits ne sont pas respectés, vous pouvez adresser une réclamation à la CNIL : <a href="https://www.cnil.fr/fr/plaintes" rel="noopener noreferrer">www.cnil.fr/fr/plaintes</a>, ou 3 place de Fontenoy, TSA 80715, 75334 Paris Cedex 07.</p>
+  </main>
+  <footer class="site-footer">
+    <nav aria-label="Informations légales">
+      <a href="./mentions-legales.html">Mentions légales</a>
+      <a href="./confidentialite.html" aria-current="page">Confidentialité</a>
+      <a href="./stats">Statistiques de visite</a>
+    </nav>
+  </footer>
+</body>
+</html>
