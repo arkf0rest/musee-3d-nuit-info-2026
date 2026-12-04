@@ -145,7 +145,6 @@ function buildChunk(id, area, detail) {
     }
     box(0, height + .22, 0, width + .56, .44, .46, WHITE);
     if (labelSide !== 1) orient(x, 0, z, angle + Math.PI);
-    sign(0, height + .22, .236, width * .8, .22, title, caption);
     transform = null;
   }
 
@@ -205,7 +204,6 @@ function buildChunk(id, area, detail) {
       box(0, .18, .031, w - .06, h - .06, .012, '#fbfbf9');
       sign(0, .18, .04, w - .25, h - .24, title, caption, true, { model: exhibit.model, accent,
         image: exhibit.image, aspect: (w - .25) / (h - .24) });
-      sign(0, -.54 - (h - .9) / 2, .02, w * .80, .24, title, caption);
       targets.push({ exhibit, bounds: volume([0, .08, .02], [w / 2 + .035, h / 2 + .25, .16]) });
     } else {
       const suspended = exhibit.furniture === 'suspendue';
@@ -302,7 +300,6 @@ function buildChunk(id, area, detail) {
     const inset = { north: .3, south: -.3, west: .3, east: -.3 }[door.side];
     if (s.along === 'x') orient(along, 0, s.at + inset, inward);
     else orient(s.at + inset, 0, along, inward);
-    sign(0, door.height + .9, 0, 2.6, .34, 'Hall d’entrée', 'RETOUR');
     transform = null;
   } else {
     floorAndCeiling();
@@ -320,7 +317,6 @@ function buildChunk(id, area, detail) {
     bench(-4.2, 2.5);
     bench(4.2, 2.5);
     orient(x, 0, maxZ - .14, Math.PI);
-    sign(0, 3.2, 0, 4.6, 1.1, 'Les réussites de l’Humanité', layout.period + ' • TROIS SALLES À EXPLORER');
     transform = null;
   }
   const verticesAll = new Float32Array(vertices.length + glassVertices.length);
