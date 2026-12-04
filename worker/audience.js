@@ -1,5 +1,5 @@
-// Compteur de visites du musée, partagé par functions/compteur.js (écriture) et functions/stats.js (lecture).
-// Base Cloudflare D1 liée au projet sous le nom DB. Une visite = une ligne (horodatage, page).
+// Compteur de visites du musée, partagé par worker/compteur.js (écriture) et worker/stats.js (lecture).
+// Base Cloudflare D1 liée au Worker sous le nom DB (voir wrangler.jsonc). Une visite = une ligne (horodatage, page).
 // Aucune adresse IP, aucun navigateur, aucun identifiant, aucun cookie.
 // Les lignes de plus de 13 mois sont supprimées à chaque nouvelle visite.
 export const PAGES = {

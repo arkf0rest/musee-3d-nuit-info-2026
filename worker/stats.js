@@ -1,6 +1,6 @@
 // GET /stats : statistiques de visite, publiques et en lecture seule. Les données sont anonymes
 // (horodatage et page vue, rien d'autre). C'est la page que le jury consulte après sa visite témoin.
-import { ENTETES, PAGES, SCHEMA } from '../lib/audience.js';
+import { ENTETES, PAGES, SCHEMA } from './audience.js';
 
 const paris = (options) => new Intl.DateTimeFormat('fr-FR', { timeZone: 'Europe/Paris', ...options });
 const dateHeure = paris({ day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit' });
