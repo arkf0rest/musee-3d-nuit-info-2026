@@ -1,3 +1,4 @@
+import { futureModel } from './future-models.js';
 const metal = { surface: 3 };
 const gold = { surface: 6 };
 const wood = { surface: 2 };
@@ -27,6 +28,11 @@ export function sculpture({ box, ring, triangle }, model, height, scale, accent,
       triangle([point(a, -1), point(b, -1), point(a, 1)], normal, color);
       triangle([point(b, -1), point(b, 1), point(a, 1)], normal, color);
     }
+  }
+
+  if (['pernicies','scire','apternasis','samuel','enquete','famille','recueil','lune','veille'].includes(model)) {
+    futureModel(model, base, polygon, loop);
+    return;
   }
 
   switch (model) {

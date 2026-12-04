@@ -4,12 +4,12 @@
   "axis": "X largeur, Y hauteur, Z profondeur. L’origine d’une salle est son coin nord-ouest.",
   "entrance": {
     "x": 0,
-    "z": 7,
-    "yaw": 0,
+    "z": -4,
+    "yaw": 3.141592653589793,
     "pitch": 0.02
   },
   "hall": {
-    "title": "Hall d’entrée",
+    "title": "Le présent · Hall",
     "minX": -9,
     "maxX": 9,
     "minZ": -12,
@@ -2674,6 +2674,351 @@
           "theme": "Les victoires de la médecine"
         }
       ]
+    },
+    {
+      "id": "futur",
+      "title": "Les futurs possibles",
+      "description": "Trois horizons fictifs : la science en 2030, le travail en 2040 et la condition humaine en 2050.",
+      "position": {
+        "x": -9,
+        "y": 0,
+        "z": 10
+      },
+      "dimensions": {
+        "width": 18,
+        "depth": 38,
+        "height": 6
+      },
+      "door": {
+        "side": "north",
+        "center": 9,
+        "width": 4.6,
+        "height": 3.9
+      },
+      "colors": {
+        "wall": "#bdd4cd",
+        "floor": "#6b4a30",
+        "accent": "#387e78"
+      },
+      "floorMaterial": "oak",
+      "lighting": {
+        "height": 5.4,
+        "ambient": 0.9
+      },
+      "values": [
+        "L’homme et la science",
+        "L’homme et le travail",
+        "La connaissance de l’homme"
+      ],
+      "chapters": [
+        {
+          "title": "L’homme et la science",
+          "year": "2030",
+          "start": 0
+        },
+        {
+          "title": "L’homme et le travail",
+          "year": "2040",
+          "start": 12
+        },
+        {
+          "title": "La connaissance de l’homme",
+          "year": "2050",
+          "start": 24
+        }
+      ],
+      "exhibits": [
+        {
+          "id": "pernicies",
+          "model": "pernicies",
+          "title": "Télescope Pernicies",
+          "year": "Fiction · 2030",
+          "room": "futur",
+          "theme": "L’homme et la science",
+          "text": "En 2030, dans ce récit, un capteur embarqué transmet en direct les observations d’un télescope parti chercher la matière noire.",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": 4
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "L’homme et la science"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "En 2030, dans ce récit, un capteur embarqué transmet en direct les observations d’un télescope parti chercher la matière noire."
+        },
+        {
+          "id": "scire",
+          "model": "scire",
+          "title": "Implant Scire",
+          "year": "Fiction · 2030",
+          "room": "futur",
+          "theme": "L’homme et la science",
+          "text": "ShareLife propose de transmettre une vie de connaissances en quelques secondes. Qui choisit les souvenirs que reçoit l’autre ?",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 14,
+            "y": 0,
+            "z": 7
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "L’homme et la science"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "ShareLife propose de transmettre une vie de connaissances en quelques secondes. Qui choisit les souvenirs que reçoit l’autre ?"
+        },
+        {
+          "id": "apternasis",
+          "model": "apternasis",
+          "title": "Apternasis",
+          "year": "Fiction · 2030",
+          "room": "futur",
+          "theme": "L’homme et la science",
+          "text": "Dans les profondeurs imaginaires de Nilhur, les nageoires translucides de ce spécimen captent la moindre lueur.",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": 10
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "L’homme et la science"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Dans les profondeurs imaginaires de Nilhur, les nageoires translucides de ce spécimen captent la moindre lueur."
+        },
+        {
+          "id": "samuel",
+          "model": "samuel",
+          "title": "Le bureau de Samuel",
+          "year": "Fiction · 2040",
+          "room": "futur",
+          "theme": "L’homme et le travail",
+          "text": "Samuel, analyste financier fictif, confie ses tâches répétitives à une IA. Sur son bureau, un deuxième écran s’éteint enfin à la fin de la journée.",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": 16
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "L’homme et le travail"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Samuel, analyste financier fictif, confie ses tâches répétitives à une IA. Sur son bureau, un deuxième écran s’éteint enfin à la fin de la journée."
+        },
+        {
+          "id": "enquete",
+          "model": "enquete",
+          "title": "Le temps gagné",
+          "year": "Fiction · 2040",
+          "room": "futur",
+          "theme": "L’homme et le travail",
+          "text": "Une enquête imaginaire interroge 90 000 professionnels. Ses archives posent une question que la productivité seule ne mesure pas : à qui revient le temps libéré ?",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 14,
+            "y": 0,
+            "z": 19
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "L’homme et le travail"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Une enquête imaginaire interroge 90 000 professionnels. Ses archives posent une question que la productivité seule ne mesure pas : à qui revient le temps libéré ?"
+        },
+        {
+          "id": "famille",
+          "model": "famille",
+          "title": "Après le travail",
+          "year": "Fiction · 2040",
+          "room": "futur",
+          "theme": "L’homme et le travail",
+          "text": "Un adulte et deux enfants se retrouvent sous un arbre. Le temps gagné au bureau prend ici la forme d’un après-midi partagé.",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": 22
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "L’homme et le travail"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Un adulte et deux enfants se retrouvent sous un arbre. Le temps gagné au bureau prend ici la forme d’un après-midi partagé."
+        },
+        {
+          "id": "recueil",
+          "model": "recueil",
+          "title": "Les cahiers de Bernard Mochelle",
+          "year": "Fiction · 2050",
+          "room": "futur",
+          "theme": "La connaissance de l’homme",
+          "text": "Le philosophe fictif consacre le temps retrouvé à écrire sur la beauté humaine. Son dernier cahier s’interrompt devant une question : peut-on déléguer une émotion ?",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": 28
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "La connaissance de l’homme"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Le philosophe fictif consacre le temps retrouvé à écrire sur la beauté humaine. Son dernier cahier s’interrompt devant une question : peut-on déléguer une émotion ?"
+        },
+        {
+          "id": "lune",
+          "model": "lune",
+          "title": "Devant la Lune",
+          "year": "Fiction · 2050",
+          "room": "futur",
+          "theme": "La connaissance de l’homme",
+          "text": "Une silhouette lève les yeux. Rien ne lui demande de mesurer, de produire ou de répondre.",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 14,
+            "y": 0,
+            "z": 31
+          },
+          "rotation": -1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "La connaissance de l’homme"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Une silhouette lève les yeux. Rien ne lui demande de mesurer, de produire ou de répondre."
+        },
+        {
+          "id": "veille",
+          "model": "veille",
+          "title": "Sous le regard",
+          "year": "Fiction · 2050",
+          "room": "futur",
+          "theme": "La connaissance de l’homme",
+          "text": "Un œil mécanique veille derrière les barreaux. Au bout du parcours, la promesse de temps libre rencontre le risque de surveillance.",
+          "credit": "Les Bronzés font du code",
+          "importance": 3,
+          "furniture": "socle",
+          "position": {
+            "x": 4,
+            "y": 0,
+            "z": 34
+          },
+          "rotation": 1.5707963267948966,
+          "dimensions": {
+            "width": 2.3,
+            "height": 2,
+            "depth": 1.6
+          },
+          "values": [
+            "La connaissance de l’homme"
+          ],
+          "footprint": {
+            "width": 2.3,
+            "depth": 1.6
+          },
+          "medium": "Maquette prospective",
+          "legacy": "Un œil mécanique veille derrière les barreaux. Au bout du parcours, la promesse de temps libre rencontre le risque de surveillance."
+        }
+      ],
+      "partitions": [],
+      "benches": []
     }
   ]
 }

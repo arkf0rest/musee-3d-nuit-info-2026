@@ -43,7 +43,7 @@ export function setupPlan(travel, pause) {
     const all = !room;
     title.textContent = all ? 'Plan du musée' : room.title;
     description.textContent = all
-      ? 'Le hall est au centre, entouré des trois salles. Choisissez une salle pour voir ses œuvres et y entrer.'
+      ? 'Le hall marque le présent. Au nord, à l’est et à l’ouest se trouvent les archives. Au sud, avancez vers 2030, 2040 puis 2050. Choisissez une salle pour voir ses œuvres et y entrer.'
       : room.description + ' · ' + room.dimensions.width + ' × ' + room.dimensions.depth + ' m';
     overview.hidden = !all;
     detail.hidden = all;
