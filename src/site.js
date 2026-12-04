@@ -1,5 +1,5 @@
 // Mesure d'audience et partage, sans traceur tiers.
-// 1. Compteur de visites : envoie au serveur du site (compteur.php) le seul nom de la page vue.
+// 1. Compteur de visites : envoie au serveur du site (/compteur, fonction Cloudflare) le seul nom de la page vue.
 //    Aucun cookie, aucun identifiant. Rien n'est envoyé si la personne s'est opposée à la mesure
 //    (choix gardé dans le stockage local du navigateur) ou si son navigateur envoie Global Privacy Control.
 // 2. Boutons de partage : simples liens vers les réseaux. Aucun script ni image de ces réseaux n'est
@@ -16,8 +16,8 @@
   const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
   if (!oppose() && location.protocol.startsWith('http')) {
     const corps = new Blob([page], { type: 'text/plain' });
-    if (!(navigator.sendBeacon && navigator.sendBeacon('./compteur.php', corps))) {
-      fetch('./compteur.php', { method: 'POST', body: page, keepalive: true }).catch(() => {});
+    if (!(navigator.sendBeacon && navigator.sendBeacon('./compteur', corps))) {
+      fetch('./compteur', { method: 'POST', body: page, keepalive: true }).catch(() => {});
     }
   }
 

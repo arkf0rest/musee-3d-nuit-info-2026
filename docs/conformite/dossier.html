@@ -35,16 +35,16 @@
   <p class="sous-titre">Défi « Conforme by design » · Nuit de l’Info 2026 · Équipe Les Bronzés font du code</p>
 
   <div class="cadre">
-    <p><strong>Site :</strong> <span class="a-completer">À COMPLÉTER : URL du site</span></p>
-    <p><strong>Statistiques, en lecture :</strong> <span class="a-completer">URL</span><code>/stats.php</code> · page publique, sans compte ni mot de passe.</p>
-    <p><strong>Visite témoin :</strong> visitez <span class="a-completer">URL</span><code>/catalogue.html</code> (ou toute autre page), puis actualisez <code>/stats.php</code> : la visite apparaît en tête de la liste « Dernières visites », avec la page et l’heure à la seconde (heure de Paris).</p>
+    <p><strong>Site :</strong> <code>https://musee-reussites.pages.dev</code></p>
+    <p><strong>Statistiques, en lecture :</strong> <code>https://musee-reussites.pages.dev/stats</code> · page publique, sans compte ni mot de passe.</p>
+    <p><strong>Visite témoin :</strong> visitez <code>https://musee-reussites.pages.dev/catalogue</code> (ou toute autre page), puis actualisez <code>/stats</code> : la visite apparaît en tête de la liste « Dernières visites », avec la page et l’heure à la seconde (heure de Paris).</p>
   </div>
 
   <h2>Ce que fait le site, en une page</h2>
   <p>Un musée virtuel statique : accueil, catalogue HTML et visite 3D en WebGL. Ni compte, ni formulaire, ni publicité, ni vidéo intégrée. Polices système, images et code hébergés sur le site : <strong>aucun navigateur ne contacte un autre serveur que le nôtre</strong> tant que l’utilisateur ne clique pas sur un lien externe.</p>
   <table>
     <tr><th>Fonctionnalité</th><th>Mise en œuvre</th><th>Consentement ?</th></tr>
-    <tr><td>Mesure d’audience</td><td>Compteur maison en PHP sur notre hébergement : page vue + heure. Ni IP, ni navigateur, ni identifiant, ni cookie. Suppression automatique après 13 mois.</td><td><span class="ok">Non requis</span> : aucun accès au terminal (art. 82 non applicable) et conditions d’exemption CNIL respectées.</td></tr>
+    <tr><td>Mesure d’audience</td><td>Compteur maison (fonction Cloudflare + base D1 en juridiction UE) : page vue + heure. Ni IP, ni navigateur, ni identifiant, ni cookie. Suppression automatique après 13 mois.</td><td><span class="ok">Non requis</span> : aucun accès au terminal (art. 82 non applicable) et conditions d’exemption CNIL respectées.</td></tr>
     <tr><td>Partage (Facebook, LinkedIn, X, Bluesky, copier le lien)</td><td>Simples liens <code>&lt;a href&gt;</code> construits sur place. Aucun script, bouton ou pixel des réseaux.</td><td><span class="ok">Non requis</span> : aucun traceur tant qu’on ne clique pas.</td></tr>
     <tr><td>Choix d’opposition</td><td>Une clé <code>musee-opposition-mesure</code> dans le stockage local, écrite seulement si l’utilisateur clique « Ne plus compter mes visites ».</td><td><span class="ok">Exempté</span> : sert uniquement à mémoriser le choix de l’utilisateur.</td></tr>
   </table>
@@ -55,30 +55,30 @@
     <li><strong>Limitation de conservation (art. 5.1.e)</strong> : à chaque visite, le serveur supprime les lignes de plus de 13 mois.</li>
     <li><strong>Opposition en un clic</strong> sur la page Confidentialité, et respect automatique du signal <em>Global Privacy Control</em>. Sans JavaScript, rien n’est compté.</li>
     <li><strong>Pas de bandeau</strong> : rien n’est soumis au consentement, donc rien à accepter ni à refuser. Refuser la mesure est aussi simple que l’accepter : un seul bouton, qui bascule dans les deux sens.</li>
-    <li><strong>Verrous techniques</strong> : en-tête <code>Content-Security-Policy</code> qui interdit au navigateur de charger une ressource d’un autre domaine ; <code>Referrer-Policy: same-origin</code> pour que les sites tiers ne reçoivent pas l’adresse d’origine ; dossier <code>donnees/</code> (base SQLite) interdit au public par <code>.htaccess</code>.</li>
+    <li><strong>Verrous techniques</strong> : en-tête <code>Content-Security-Policy</code> qui interdit au navigateur de charger une ressource d’un autre domaine ; <code>Referrer-Policy: same-origin</code> pour que les sites tiers ne reçoivent pas l’adresse d’origine  (fichier <code>_headers</code>) ; base D1 accessible seulement aux fonctions du site, jamais depuis Internet.</li>
     <li><strong>Garde-fou continu</strong> : <code>ci/verif_rgpd.py</code> tourne à chaque push et fait échouer la CI si une police Google, une vidéo YouTube, un script tiers, un <code>@import</code> distant ou un cookie apparaît dans le code. Le déploiement refuse aussi de publier des mentions légales incomplètes.</li>
   </ul>
 
   <h2>Documents publiés sur le site</h2>
-  <p><code>/mentions-legales.html</code> (LCEN art. 6 : éditeur, directeur de publication, hébergeur Infomaniak, crédits des images) et <code>/confidentialite.html</code> (RGPD art. 13 : responsable, finalités, bases légales, durées, destinataires, transferts, droits, réclamation CNIL). Les deux sont reliées en pied de chaque page, avec les statistiques.</p>
+  <p><code>/mentions-legales.html</code> (LCEN art. 6 : éditeur, directeur de publication, hébergeur Cloudflare, crédits des images) et <code>/confidentialite.html</code> (RGPD art. 13 : responsable, finalités, bases légales, durées, destinataires, transferts, droits, réclamation CNIL). Les deux sont reliées en pied de chaque page, avec les statistiques.</p>
 </section>
 
 <section class="page">
   <h2>Registre des activités de traitement (art. 30 RGPD)</h2>
-  <p><strong>Responsable du traitement :</strong> équipe Les Bronzés font du code, éditrice du site, <span class="a-completer">À COMPLÉTER : noms et e-mail de contact</span>. Pas de DPO (non obligatoire). Registre tenu à jour le 4 décembre 2026.</p>
+  <p><strong>Responsable du traitement :</strong> équipe Les Bronzés font du code, éditrice du site, directeur de la publication Clément Peyrot, contact clementpeyrot16@gmail.com. Pas de DPO (non obligatoire). Registre tenu à jour le 4 décembre 2026.</p>
 
   <table>
-    <tr><th style="width:21%"></th><th style="width:39.5%">Traitement 1 — Mesure d’audience</th><th>Traitement 2 — Journaux techniques du serveur</th></tr>
-    <tr><th>Finalité</th><td>Compter les pages vues pour connaître la fréquentation et vérifier le fonctionnement du site.</td><td>Sécurité et bon fonctionnement du serveur (attaques, erreurs).</td></tr>
+    <tr><th style="width:21%"></th><th style="width:39.5%">Traitement 1 — Mesure d’audience</th><th>Traitement 2 — Acheminement et sécurité (hébergeur)</th></tr>
+    <tr><th>Finalité</th><td>Compter les pages vues pour connaître la fréquentation et vérifier le fonctionnement du site.</td><td>Distribuer les pages, protéger le site contre les attaques.</td></tr>
     <tr><th>Base légale (art. 6)</th><td>Intérêt légitime (6.1.f). Données anonymes, atteinte minimale.</td><td>Intérêt légitime (6.1.f) à sécuriser le site.</td></tr>
     <tr><th>Personnes concernées</th><td>Visiteurs du site.</td><td>Visiteurs du site.</td></tr>
-    <tr><th>Données</th><td>Nom de la page vue (liste fermée de 5 valeurs), date et heure de réception. Aucune IP, aucun user-agent, aucun identifiant, aucun cookie.</td><td>Adresse IP, date et heure, ressource demandée, navigateur (journal d’accès standard de l’hébergeur).</td></tr>
-    <tr><th>Source</th><td>Requête envoyée par <code>src/site.js</code> à <code>compteur.php</code>.</td><td>Serveur web de l’hébergeur, automatiquement.</td></tr>
-    <tr><th>Destinataires</th><td>L’équipe. Statistiques agrégées publiques (anonymes) sur <code>/stats.php</code>.</td><td>L’équipe, uniquement en cas d’incident.</td></tr>
-    <tr><th>Sous-traitant (art. 28)</th><td colspan="2">Infomaniak Network SA, Rue Eugène-Marziano 25, 1227 Les Acacias (Genève), Suisse. Hébergement web, serveurs situés en Suisse.</td></tr>
-    <tr><th>Transferts hors UE</th><td colspan="2">Suisse : pays bénéficiant d’une décision d’adéquation de la Commission européenne (décision 2000/518/CE). Aucun autre transfert.</td></tr>
-    <tr><th>Durée de conservation</th><td>13 mois, suppression automatique (<code>DELETE … WHERE horodatage &lt; -13 mois</code> à chaque visite). Plafond CNIL : 25 mois.</td><td>Fixée par l’hébergeur, qui annonce au moins 7 jours. Non exploités pour l’audience.</td></tr>
-    <tr><th>Sécurité</th><td>HTTPS ; base dans <code>donnees/</code>, non servie au public ; requêtes préparées (PDO) ; rejet des envois d’un autre site (<code>Sec-Fetch-Site</code>) et des pages inconnues.</td><td>HTTPS ; accès au gestionnaire Infomaniak réservé à l’équipe.</td></tr>
+    <tr><th>Données</th><td>Nom de la page vue (liste fermée de 5 valeurs), date et heure de réception. Aucune IP, aucun user-agent, aucun identifiant, aucun cookie.</td><td>Adresse IP, date et heure, ressource demandée, navigateur (traitées par le réseau de Cloudflare pour chaque requête).</td></tr>
+    <tr><th>Source</th><td>Requête envoyée par <code>src/site.js</code> à la fonction <code>/compteur</code>.</td><td>Réseau de l’hébergeur, automatiquement.</td></tr>
+    <tr><th>Destinataires</th><td>L’équipe. Statistiques agrégées publiques (anonymes) sur <code>/stats</code>.</td><td>Cloudflare uniquement ; l’équipe ne consulte pas ces journaux.</td></tr>
+    <tr><th>Sous-traitant (art. 28)</th><td colspan="2">Cloudflare, Inc., 101 Townsend St, San Francisco, CA 94107, États-Unis (Cloudflare Pages, Functions et D1), sous-traitant selon son accord de traitement des données (DPA).</td></tr>
+    <tr><th>Transferts hors UE</th><td colspan="2">Statistiques : aucun transfert, base D1 créée avec la juridiction UE. Données d’acheminement : possibles aux États-Unis ; Cloudflare est certifiée au EU-U.S. Data Privacy Framework (décision d’adéquation du 10 juillet 2023).</td></tr>
+    <tr><th>Durée de conservation</th><td>13 mois, suppression automatique (<code>DELETE … WHERE horodatage &lt; -13 mois</code> à chaque visite). Plafond CNIL : 25 mois.</td><td>Fixée par Cloudflare (sa politique ne donne pas de durée précise). Non exploitées pour l’audience.</td></tr>
+    <tr><th>Sécurité</th><td>HTTPS ; base D1 non exposée sur Internet ; requêtes préparées ; rejet des envois d’un autre site (<code>Sec-Fetch-Site</code>) et des pages inconnues.</td><td>HTTPS ; compte Cloudflare réservé à l’équipe ; aucun service Cloudflare déposant des cookies activé.</td></tr>
   </table>
 
   <h3>Hors registre, mais déclarés aux visiteurs</h3>
@@ -98,21 +98,21 @@
     <tr><th style="width:38%">Condition CNIL (mesure d’audience exemptée)</th><th>Notre compteur</th></tr>
     <tr><td>Finalité strictement limitée à la mesure d’audience, pour le compte exclusif de l’éditeur</td><td>Compteur écrit par l’équipe, sur notre hébergement. Aucun service de statistiques externe.</td></tr>
     <tr><td>Données statistiques anonymes uniquement</td><td>Page + heure. Deux visites ne peuvent pas être reliées entre elles ni à une personne.</td></tr>
-    <tr><td>Pas de recoupement, pas de transmission à des tiers</td><td>La base ne sert qu’à <code>stats.php</code>. Rien n’est envoyé ailleurs.</td></tr>
+    <tr><td>Pas de recoupement, pas de transmission à des tiers</td><td>La base ne sert qu’à <code>/stats</code>. Rien n’est envoyé ailleurs.</td></tr>
     <tr><td>Pas de suivi d’un site à l’autre</td><td>Aucun identifiant, donc rien à suivre.</td></tr>
-    <tr><td>Information des personnes</td><td>Section « Mesure d’audience » de la politique de confidentialité, et texte en tête de <code>/stats.php</code>.</td></tr>
+    <tr><td>Information des personnes</td><td>Section « Mesure d’audience » de la politique de confidentialité, et texte en tête de <code>/stats</code>.</td></tr>
     <tr><td>Traceur limité à 13 mois</td><td>Aucun traceur déposé.</td></tr>
     <tr><td>Conservation des informations : 25 mois au plus</td><td>13 mois, suppression automatique.</td></tr>
   </table>
   <h3>Preuve dans le code</h3>
 <pre>// src/site.js (extrait simplifié) : la seule donnée envoyée est le nom de la page
 const page = location.pathname.split('/').pop().replace(/\.html$/, '') || 'index';
-if (!oppose() &amp;&amp; location.protocol.startsWith('http')) navigator.sendBeacon('./compteur.php', new Blob([page]));
+if (!oppose() &amp;&amp; location.protocol.startsWith('http')) navigator.sendBeacon('./compteur', new Blob([page]));
 
-// donnees/audience.inc.php : la table, et la purge à 13 mois
+// lib/audience.js et functions/compteur.js : la table, et la purge à 13 mois
 CREATE TABLE visites (id INTEGER PRIMARY KEY, horodatage INTEGER NOT NULL, page TEXT NOT NULL)
 INSERT INTO visites (horodatage, page) VALUES (?, ?)
-DELETE FROM visites WHERE horodatage &lt; strtotime('-13 months')</pre>
+DELETE FROM visites WHERE horodatage &lt; limiteConservation()   // maintenant − 13 mois</pre>
 
   <h2>Partage : sans traceur, donc sans consentement</h2>
   <p>Les boutons « J’aime » ou « Partager » officiels chargent un script du réseau qui le renseigne sur chaque visite, même sans clic : ils exigeraient un consentement préalable. Nous utilisons à la place les adresses de partage publiques des réseaux, sous forme de simples liens. Le réseau n’apprend l’existence de la visite que si la personne clique, c’est-à-dire quand elle a choisi de partager.</p>
@@ -126,40 +126,40 @@ https://bsky.app/intent/compose?text=&lt;titre adresse&gt;
 
 <section class="page">
   <h2>Preuves de fonctionnement et vérifications</h2>
-  <h3>Test automatisé du 4 décembre 2026 (Chromium, serveur PHP local, mêmes en-têtes que le <code>.htaccess</code>)</h3>
+  <h3>Test automatisé du 4 décembre 2026 (Chromium, <code>wrangler pages dev</code> : fonctions, base D1 et <code>_headers</code> comme en production)</h3>
 <pre>Pages ouvertes : index, catalogue, visite, mentions-legales, confidentialite
-Serveurs contactés par le navigateur : 127.0.0.1 (le site) — aucun autre
+Serveurs contactés par le navigateur : 127.0.0.1:8788 (le site) — aucun autre
 Cookies après la visite des 5 pages : []
 Stockage local avant tout clic : {}
 Lignes en base : 5 pages vues, colonnes id | horodatage | page
 Clic « Ne plus compter mes visites » → stockage local {"musee-opposition-mesure":"oui"}
-Visite suivante du catalogue → aucune requête vers compteur.php
+Visite suivante du catalogue → aucune requête vers /compteur
 Envoi d'un nom de page inconnu → 400 ; envoi depuis un autre site → 403
-Accès direct à /donnees/ → 403 ; erreurs dans la console : aucune</pre>
+GET /compteur → 405 ; erreurs dans la console : aucune</pre>
   <h3>Garde-fou en intégration continue</h3>
 <pre>$ python3 ci/verif_rgpd.py .
-Vérification RGPD : 17 fichiers lus, 0 problème(s)
+Vérification RGPD : 18 fichiers lus, 0 problème(s)
 # Même script sur une page qui ajoute une police Google et une vidéo YouTube :
   ✗ x.html:1 : &lt;link&gt; vers un autre site (police, style, préchargement)
   ✗ x.html:2 : élément chargé depuis un autre site</pre>
 
   <h3>Ce que le jury peut vérifier lui-même en deux minutes</h3>
   <ol>
-    <li>Outils de développement, onglet <em>Réseau</em> : toutes les requêtes vont vers notre domaine. La requête <code>compteur.php</code> ne contient qu’un mot, le nom de la page.</li>
+    <li>Outils de développement, onglet <em>Réseau</em> : toutes les requêtes vont vers notre domaine. La requête <code>compteur</code> ne contient qu’un mot, le nom de la page.</li>
     <li>Onglet <em>Application</em> : aucun cookie ; stockage local vide tant qu’on n’a pas cliqué sur le bouton d’opposition.</li>
     <li>En-têtes de la réponse : <code>Content-Security-Policy</code> limitée à <code>'self'</code>, <code>Referrer-Policy: same-origin</code>.</li>
-    <li>Visite témoin : ouvrir une page, puis actualiser <code>/stats.php</code>.</li>
+    <li>Visite témoin : ouvrir une page, puis actualiser <code>/stats</code>.</li>
     <li>Opposition : cliquer « Ne plus compter mes visites » sur <code>/confidentialite.html#opposition</code>, ouvrir une page : elle n’apparaît pas dans les statistiques.</li>
   </ol>
 
   <h2>Correspondance avec les textes</h2>
   <table>
     <tr><th style="width:30%">Texte</th><th>Où c’est traité</th></tr>
-    <tr><td>RGPD art. 5 (principes)</td><td>Minimisation (3 colonnes), limitation de durée (13 mois), sécurité (dossier fermé, HTTPS).</td></tr>
+    <tr><td>RGPD art. 5 (principes)</td><td>Minimisation (3 colonnes), limitation de durée (13 mois), sécurité (base non exposée, HTTPS).</td></tr>
     <tr><td>RGPD art. 6 (licéité)</td><td>Intérêt légitime pour les deux traitements, justifié dans la politique de confidentialité.</td></tr>
     <tr><td>RGPD art. 13 (information)</td><td><code>/confidentialite.html</code> : responsable, contact, finalités, bases, durées, destinataires, sous-traitant, transferts, droits, CNIL.</td></tr>
     <tr><td>RGPD art. 25 (by design)</td><td>Compteur sans identifiant, partage sans script, CSP, CI qui bloque les ressources tierces.</td></tr>
-    <tr><td>RGPD art. 28 et 30</td><td>Infomaniak déclaré comme sous-traitant ; registre ci-dessus.</td></tr>
+    <tr><td>RGPD art. 28 et 30</td><td>Cloudflare déclaré comme sous-traitant (avec son lieu d’hébergement) ; registre ci-dessus.</td></tr>
     <tr><td>Loi Informatique et Libertés, art. 82</td><td>Aucun traceur soumis au consentement, donc pas de bandeau ; choix d’opposition mémorisé (exempté).</td></tr>
     <tr><td>LCEN art. 6</td><td><code>/mentions-legales.html</code> : éditeur, directeur de la publication, hébergeur (nom, adresse, téléphone).</td></tr>
   </table>

@@ -2,6 +2,7 @@ import { entrance, locationAt, roomEntrance } from './gallery.js';
 import { setupPlan } from './plan.js';
 import { createScene, inspectRay, intersectsPlayer } from './scene.js';
 import { cameraView, createRenderer, viewRay } from './renderer.js';
+import { textureMarbre } from './marbre.js';
 
 const canvas = document.querySelector('#gallery');
 const visit = document.querySelector('#visit');
@@ -264,6 +265,5 @@ canvas.addEventListener('webglcontextlost', event => {
 });
 canvas.addEventListener('webglcontextrestored', initialize);
 
-const marbleAsset = new Image();
-marbleAsset.src = new URL('../assets/marbre.webp', import.meta.url);
-marbleAsset.decode().then(() => { marbleImage = marbleAsset; }, () => {}).then(initialize);
+marbleImage = textureMarbre();
+initialize();

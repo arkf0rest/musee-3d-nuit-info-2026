@@ -11,7 +11,7 @@ import os
 import re
 import sys
 
-IGNORES = {".git", ".github", "node_modules", "docs", "ci", "tools"}
+IGNORES = {".git", ".github", ".wrangler", "node_modules", "public", "docs", "ci", "tools"}
 EXTENSIONS = (".html", ".css", ".js", ".php")
 REGLES = [
     (r'<(?:script|img|iframe|video|audio|source|embed|object|track)\b[^>]*\b(?:src|data|srcset)\s*=\s*["\']\s*(?:https?:)?//', "élément chargé depuis un autre site"),
