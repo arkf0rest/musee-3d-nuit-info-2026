@@ -1,10 +1,11 @@
-# Publie le site sur l'hébergement Infomaniak à chaque push sur main.
+# Publie le site sur l'hébergement Infomaniak, en SFTP, à chaque push sur main.
 #
 # À configurer une fois dans GitHub (Settings > Secrets and variables > Actions) :
-#   Secrets   FTP_SERVER    adresse FTP Infomaniak (ex. xxxx.ftp.infomaniak.com)
+#   Secrets   FTP_SERVER    hôte Infomaniak (ex. xxxx.ftp.infomaniak.com)
 #             FTP_USERNAME  utilisateur FTP
 #             FTP_PASSWORD  mot de passe FTP
-#   Variable  FTP_DIR       dossier du site sur le serveur, terminé par / (par défaut /web/)
+#   Variables FTP_DIR       dossier du site sur le serveur, terminé par / (par défaut /web/)
+#             FTP_PORT      port SFTP (par défaut 22)
 #
 # Tant que les secrets ne sont pas renseignés, le déploiement est simplement ignoré.
 name: Déployer sur Infomaniak
@@ -38,13 +39,18 @@ jobs:
           cp index.html visite.html catalogue.html museum-layout.json public/
           cp -r src assets public/
 
-      - name: Envoyer par FTP
+      - name: Envoyer par SFTP
         if: env.FTP_SERVER != ''
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./public/
-          server-dir: ${{ vars.FTP_DIR || '/web/' }}
+        env:
+          SFTP_USER: ${{ secrets.FTP_USERNAME }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          SFTP_PORT: ${{ vars.FTP_PORT || '22' }}
+          SFTP_DIR: ${{ vars.FTP_DIR || '/web/' }}
+        run: |
+          sudo apt-get install -y -qq lftp > /dev/null
+          lftp --env-password -p "$SFTP_PORT" -u "$SFTP_USER" "sftp://$FTP_SERVER" -e "
+            set sftp:auto-confirm yes;
+            set net:max-retries 2;
+            set net:timeout 20;
+            mirror --reverse --verbose --parallel=4 public/ $SFTP_DIR;
+            bye"

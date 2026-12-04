@@ -4,7 +4,7 @@ L’aile historique couvre 2006–2025. Un hall central ouvre sur trois grandes 
 
 ## Mise en ligne
 
-Le workflow `.github/workflows/deploy-infomaniak.yml` publie le site par FTP sur Infomaniak à chaque push sur `main`. Renseigner une fois les secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` et, si besoin, la variable `FTP_DIR` (par défaut `/web/`) dans *Settings > Secrets and variables > Actions*.
+Le workflow `.github/workflows/deploy-infomaniak.yml` publie le site en SFTP sur Infomaniak à chaque push sur `main`. Renseigner une fois les secrets `FTP_SERVER`, `FTP_USERNAME`, `FTP_PASSWORD` et, si besoin, les variables `FTP_DIR` (par défaut `/web/`) et `FTP_PORT` (par défaut 22) dans *Settings > Secrets and variables > Actions*.
 
 ## Lancer la visite
 
