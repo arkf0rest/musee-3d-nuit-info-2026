@@ -3,6 +3,7 @@ import { setupPlan } from './plan.js';
 import { createScene, inspectRay, intersectsPlayer } from './scene.js';
 import { cameraView, createRenderer, viewRay } from './renderer.js';
 import { textureMarbre } from './marbre.js';
+import { createHud } from './hud.js';
 
 const canvas = document.querySelector('#gallery');
 const visit = document.querySelector('#visit');
@@ -15,6 +16,7 @@ const camera = { ...entrance };
 const scene = createScene();
 const source = document.querySelector('#cartel-source');
 let activeChunks = [];
+const hud = createHud({ sidebar: document.querySelector('#sidebar'), progress: document.querySelector('#progress'), travel: position => travel(position) });
 const loadedImages = new Map();
 const requestedImages = new Set();
 
@@ -37,7 +39,7 @@ function loadIllustrations(chunks) {
 let interaction = { solids: [], targets: [] };
 
 function updateChunks() {
-  const next = scene.nearby(camera.z);
+  const next = scene.nearby(camera.x, camera.z);
   if (next.length === activeChunks.length && next.every((chunk, index) => chunk === activeChunks[index])) return;
   activeChunks = next;
   loadIllustrations(next);
@@ -66,7 +68,7 @@ const touchInput = matchMedia('(any-pointer: coarse)');
 function describeControls() {
   controls.textContent = touchInput.matches
     ? 'Maintenir une flèche pour marcher · Glisser pour regarder · Toucher une œuvre pour lire'
-    : 'ZQSD, WASD ou ↑ ↓ pour marcher · Glisser ou ← → pour regarder · E pour lire';
+    : 'ZQSD, WASD ou ↑ ↓ pour marcher · Glisser ou ← → pour regarder · E pour lire · N pour l’œuvre suivante';
 }
 touchInput.addEventListener('change', describeControls);
 describeControls();
@@ -74,6 +76,7 @@ describeControls();
 function showCartel(exhibit) {
   if (!exhibit || dialog.open) return;
   movement.clear();
+  hud.markSeen(exhibit);
   document.querySelector('#cartel-title').textContent = exhibit.title;
   document.querySelector('#cartel-date').textContent = exhibit.year;
   document.querySelector('#cartel-text').textContent = exhibit.text;
@@ -139,6 +142,7 @@ function draw(time) {
     if (hit) inspect.textContent = `Lire le cartel · ${hit.title}`;
   }
   renderer.draw(currentView, activeChunks);
+  hud.update(camera);
   lastFrame = held.size ? time : 0;
   if (held.size) requestDraw();
 }
@@ -146,6 +150,11 @@ function draw(time) {
 canvas.addEventListener('keydown', event => {
   if (event.altKey || event.ctrlKey || event.metaKey || dialog.open) return;
   const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+  if (key === 'n') {
+    event.preventDefault();
+    document.querySelector('#side-next').click();
+    return;
+  }
   if (key === 'e' || key === 'Enter') {
     event.preventDefault();
     showCartel(targeted);

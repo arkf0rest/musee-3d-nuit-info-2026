@@ -22,6 +22,16 @@
         <canvas id="gallery" tabindex="0" aria-label="Visite 3D du musée" aria-describedby="controls"></canvas>
         <div class="room"><h2 id="room">Hall d’entrée</h2></div>
         <span class="reticle" aria-hidden="true"></span>
+        <aside id="sidebar" class="sidebar" aria-label="Navigation dans le musée">
+          <button id="side-toggle" class="side-toggle" type="button" aria-expanded="true" aria-controls="sidebar" title="Masquer ou afficher le panneau">›</button>
+          <p class="side-kicker">Vous êtes ici</p>
+          <h2 id="side-title">Hall d’entrée</h2>
+          <p id="side-description" class="side-description"></p>
+          <canvas id="minimap" class="minimap" aria-hidden="true"></canvas>
+          <button id="side-next" class="side-next" type="button">Œuvre suivante <span></span></button>
+          <ol id="side-list" class="side-list"></ol>
+        </aside>
+        <div id="progress" class="progress" role="group" aria-label="Progression du parcours"></div>
         <button id="inspect" type="button" class="inspect" hidden></button>
         <div class="mobile-controls" role="group" aria-label="Déplacements tactiles">
           <button type="button" data-move="left" aria-label="Aller à gauche">←</button>
