@@ -15,13 +15,16 @@ export function locationAt(x, z) {
     const { minX, maxX, minZ, maxZ } = roomBounds(room);
     return x > minX && x < maxX && z > minZ && z < maxZ;
   });
-  return current ?? (z >= 0 ? layout.hall : z <= layout.transition.maxZ ? layout.transition : layout.spine);
+  return current ?? layout.hall;
 }
 
 export function roomEntrance(room) {
   const area = roomBounds(room);
-  const westDoor = room.door.side === 'west';
-  return { x: westDoor ? area.minX + 1.1 : area.maxX - 1.1,
-    z: area.minZ + room.door.center,
+  const { side, center } = room.door;
+  if (side === 'south') return { x: area.minX + center, z: area.maxZ - 1.6, yaw: 0, pitch: .02 };
+  if (side === 'north') return { x: area.minX + center, z: area.minZ + 1.6, yaw: Math.PI, pitch: .02 };
+  const westDoor = side === 'west';
+  return { x: westDoor ? area.minX + 1.6 : area.maxX - 1.6,
+    z: area.minZ + center,
     yaw: westDoor ? Math.PI / 2 : -Math.PI / 2, pitch: .02 };
 }

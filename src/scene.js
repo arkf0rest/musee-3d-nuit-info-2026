@@ -118,7 +118,7 @@ function buildChunk(id, area, detail) {
 
   function wall(x, z, width, depth, height, color, accent) {
     box(x, height / 2, z, width, height, depth, WHITE, { solid: true });
-    box(x, .05, z, width + .012, .10, depth + .012, '#e4e2dc');
+    box(x, .06, z, width + .03, .12, depth + .03, '#9a7a58', { surface: oak });
   }
 
   function portal(x, z, angle, width, height, title, caption, labelSide = 1) {
@@ -132,16 +132,31 @@ function buildChunk(id, area, detail) {
     transform = null;
   }
 
-  function floorAndCeiling(floor, surface) {
+  function floorAndCeiling() {
     const { minX, maxX, minZ, maxZ, height } = area;
     const w = maxX - minX, d = maxZ - minZ;
     const x = (minX + maxX) / 2, z = (minZ + maxZ) / 2;
-    box(x, -.12, z, w, .24, d, '#c49a6c', { surface: oak });
-    box(x, height + .06, z, w, .12, d, '#f3f2ee');
-    const strips = Math.max(2, Math.round(w / 3.2));
-    for (let i = 0; i < strips; i++) {
-      const sx = minX + (i + .5) * w / strips;
-      box(sx, height - .012, z, .07, .024, d - 1.2, '#fffdf6', { glow: .9 });
+    box(x, -.12, z, w, .24, d, '#7a6652', { surface: oak });
+    box(x, height + .06, z, w, .12, d, '#f6f5f1');
+    // Retombée de plafond le long des murs, comme une gorge technique.
+    const band = 1.1, drop = .42;
+    box(x, height - drop / 2, minZ + band / 2, w, drop, band, '#f3f2ee');
+    box(x, height - drop / 2, maxZ - band / 2, w, drop, band, '#f3f2ee');
+    box(minX + band / 2, height - drop / 2, z, band, drop, d - 2 * band, '#f3f2ee');
+    box(maxX - band / 2, height - drop / 2, z, band, drop, d - 2 * band, '#f3f2ee');
+    box(x, height - drop - .004, minZ + band * .55, w - 2.4, .008, .05, '#d9d8d3');
+    // Rails de spots orientables.
+    const railY = height - .08;
+    for (let rz = minZ + 3.2; rz <= maxZ - 3; rz += 4.2) {
+      box(x, railY, rz, w - 3.2, .04, .06, '#e8e8e6', { surface: metal });
+      for (let sx = minX + 2.6; sx <= maxX - 2.4; sx += 2.8) {
+        for (const tilt of [-1, 1]) {
+          const hx = sx + tilt * .35;
+          box(hx, railY - .14, rz, .03, .24, .03, '#dcdcda', { surface: metal });
+          box(hx, railY - .32, rz + tilt * .06, .11, .18, .11, '#e4e4e2', { surface: metal });
+          box(hx, railY - .42, rz + tilt * .06, .08, .012, .08, '#fffaf0', { glow: .9 });
+        }
+      }
     }
   }
 
@@ -160,7 +175,7 @@ function buildChunk(id, area, detail) {
     const caption = exhibit.year + (exhibit.importance === 4 ? ' • PIÈCE MAÎTRESSE' : '');
     if (exhibit.furniture === 'tableau') {
       const h = exhibit.dimensions.height * .69;
-      box(0, .18, 0, w, h, .06, '#151515', { solid: true });
+      box(0, .18, 0, w, h, .06, '#c9c9c5', { surface: metal, solid: true });
       box(0, .18, .031, w - .06, h - .06, .012, '#fbfbf9');
       sign(0, .18, .04, w - .25, h - .24, title, caption, true, { model: exhibit.model, accent,
         image: exhibit.image, aspect: (w - .25) / (h - .24) });
@@ -224,68 +239,61 @@ function buildChunk(id, area, detail) {
   const w = maxX - minX, d = maxZ - minZ, x = (minX + maxX) / 2, z = (minZ + maxZ) / 2;
   const thickness = .24;
   if (detail) {
-    const { colors, door } = detail;
-    floorAndCeiling(colors.floor, detail.floorMaterial === 'oak' ? oak : stone);
-    wall(x, minZ, w, thickness, height, colors.wall, colors.accent);
-    wall(x, maxZ, w, thickness, height, colors.wall, colors.accent);
-    const doorX = door.side === 'west' ? minX : maxX;
-    const outerX = door.side === 'west' ? maxX : minX;
-    wall(outerX, z, thickness, d, height, colors.wall, colors.accent);
-    box(doorX, (height + door.height) / 2, z, thickness, height - door.height, door.width + .12, colors.wall);
-    for (const exhibit of detail.exhibits) display(exhibit, detail);
-    if (id === 'univers') {
-      for (let i = 0; i < 114; i++) {
-        const sx = minX + .45 + ((i * 97) % 521) / 521 * (w - .9);
-        const sz = minZ + .45 + ((i * 149) % 499) / 499 * (d - .9);
-        const size = i % 9 === 0 ? .071 : .030;
-        box(sx, height - .009, sz, size, .018, size, '#e3dcbd', { glow: .65 });
+    const { door } = detail;
+    floorAndCeiling();
+    const sides = {
+      north: { along: 'x', at: minZ, from: minX, length: w },
+      south: { along: 'x', at: maxZ, from: minX, length: w },
+      west: { along: 'z', at: minX, from: minZ, length: d },
+      east: { along: 'z', at: maxX, from: minZ, length: d },
+    };
+    const segment = (side, start, end) => {
+      const mid = (start + end) / 2, len = end - start;
+      if (len <= .01) return;
+      if (side.along === 'x') wall(mid, side.at, len, thickness, height);
+      else wall(side.at, mid, thickness, len, height);
+    };
+    for (const [name, side] of Object.entries(sides)) {
+      if (name !== door.side) {
+        segment(side, side.from, side.from + side.length);
+        continue;
       }
+      const a = side.from + door.center - door.width / 2;
+      const b = side.from + door.center + door.width / 2;
+      segment(side, side.from, a);
+      segment(side, b, side.from + side.length);
+      const lintel = height - door.height;
+      if (side.along === 'x') box(side.from + door.center, door.height + lintel / 2, side.at, door.width + .1, lintel, thickness, WHITE);
+      else box(side.at, door.height + lintel / 2, side.from + door.center, thickness, lintel, door.width + .1, WHITE);
     }
-    orient(doorX + (door.side === 'west' ? .19 : -.19), 0, z, door.side === 'west' ? Math.PI / 2 : -Math.PI / 2);
-    sign(0, 3.48, 0, 2.25, .31, 'Galerie centrale', 'RETOUR');
+    for (const exhibit of detail.exhibits) display(exhibit, detail);
+    // Plaque de retour, au-dessus de la porte, côté salle.
+    const inward = { north: 0, south: Math.PI, west: Math.PI / 2, east: -Math.PI / 2 }[door.side];
+    const s = sides[door.side];
+    const along = s.from + door.center;
+    const inset = { north: .3, south: -.3, west: .3, east: -.3 }[door.side];
+    if (s.along === 'x') orient(along, 0, s.at + inset, inward);
+    else orient(s.at + inset, 0, along, inward);
+    sign(0, door.height + .9, 0, 2.6, .34, 'Hall d’entrée', 'RETOUR');
     transform = null;
   } else {
-    floorAndCeiling(id === 'corridor' ? '#bcb09d' : '#cdbda7', stone);
-    const tone = WHITE, accent = '#1a1a1a';
-    if (id === 'corridor') {
-      for (const side of [-1, 1]) {
-        const edge = side === -1 ? minX : maxX;
-        const doors = layout.rooms.filter(room => room.door.side === (side === -1 ? 'east' : 'west'))
-          .sort((a, b) => a.position.z - b.position.z);
-        let cursor = minZ;
-        for (const room of doors) {
-          const center = room.position.z + room.door.center;
-          const start = center - room.door.width / 2;
-          wall(edge, (cursor + start) / 2, thickness, start - cursor, height, tone, accent);
-          portal(edge, center, -side * Math.PI / 2, room.door.width, room.door.height,
-            room.title, 'SALLE ' + String(layout.rooms.indexOf(room) + 1).padStart(2, '0'));
-          cursor = center + room.door.width / 2;
-        }
-        wall(edge, (cursor + maxZ) / 2, thickness, maxZ - cursor, height, tone, accent);
-      }
-    } else {
-      const hall = id === 'hall';
-      const openZ = hall ? minZ : maxZ;
-      const closedZ = hall ? maxZ : minZ;
-      for (const side of [-1, 1]) {
-        wall(side * w / 2, z, thickness, d, height, tone, accent);
-        wall(side * (w / 2 + 2.25) / 2, openZ, w / 2 - 2.25, thickness, height, tone, accent);
-      }
-      portal(0, openZ, hall ? 0 : Math.PI, 4.5, 3.75, hall ? 'Les réussites de l’Humanité' : 'Vers la salle du présent', hall ? layout.period : 'FIN DE L’AILE HISTORIQUE');
-      box(0, 4.75, openZ, 4.5, 1, thickness, tone);
-      wall(0, closedZ, w, thickness, height, tone, accent);
-      if (hall) {
-        bench(-3.9, 5);
-        bench(3.9, 5);
-        orient(-5.31, 0, 5, Math.PI / 2);
-        sign(0, 2.05, 0, 3.75, 1.18, 'Huit salles à explorer', 'AILE HISTORIQUE • 2006–2025');
-      } else {
-        box(0, 1.88, closedZ + .17, 3.8, 3.76, .27, '#f6f5f1');
-        box(0, 1.79, closedZ + .32, .012, 3.6, .018, '#d8d6d0');
-        for (const side of [-1, 1]) box(side * .18, 1.62, closedZ + .36, .025, .32, .05, '#1a1a1a', { surface: metal });
-        sign(0, 4.29, closedZ + .16, 3.6, .66, 'La salle du présent', 'AU-DELÀ DE L’AILE HISTORIQUE');
-      }
+    floorAndCeiling();
+    // Mur d'entrée, au sud ; les trois autres côtés sont les murs des salles.
+    wall(x, maxZ, w, thickness, height);
+    const doorAngle = { east: Math.PI / 2, west: -Math.PI / 2, south: 0, north: Math.PI };
+    for (const [index, room] of layout.rooms.entries()) {
+      const r = roomBounds(room);
+      const { side, center, width: dw, height: dh } = room.door;
+      const px = side === 'east' ? r.maxX : side === 'west' ? r.minX : r.minX + center;
+      const pz = side === 'south' ? r.maxZ : side === 'north' ? r.minZ : r.minZ + center;
+      portal(px, pz, doorAngle[side], dw, dh, room.title,
+        'SALLE ' + String(index + 1).padStart(2, '0') + ' • ' + room.exhibits.length + ' ŒUVRES');
     }
+    bench(-4.2, 2.5);
+    bench(4.2, 2.5);
+    orient(x, 0, maxZ - .14, Math.PI);
+    sign(0, 3.2, 0, 4.6, 1.1, 'Les réussites de l’Humanité', layout.period + ' • TROIS SALLES À EXPLORER');
+    transform = null;
   }
   const verticesAll = new Float32Array(vertices.length + glassVertices.length);
   verticesAll.set(vertices);
@@ -295,21 +303,12 @@ function buildChunk(id, area, detail) {
 }
 
 export function createScene() {
-  const publicAreas = [
-    ['hall', layout.hall], ['corridor', layout.spine], ['transition', layout.transition],
-  ].map(([id, area]) => buildChunk(id, area));
-  const rooms = new Map();
+  const hall = buildChunk('hall', layout.hall);
+  const rooms = layout.rooms.map(room => buildChunk(room.id, roomBounds(room), room));
+  const all = [hall, ...rooms];
   return {
-    nearby(z) {
-      const active = publicAreas.slice();
-      for (const room of layout.rooms) {
-        const area = roomBounds(room);
-        const near = z >= area.minZ - 8 && z <= area.maxZ + 8;
-        if (near && !rooms.has(room.id)) rooms.set(room.id, buildChunk(room.id, area, room));
-        if (near) active.push(rooms.get(room.id));
-        else rooms.delete(room.id);
-      }
-      return active;
+    nearby() {
+      return all;
     },
   };
 }
