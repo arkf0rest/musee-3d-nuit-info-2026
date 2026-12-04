@@ -136,7 +136,7 @@ function buildChunk(id, area, detail) {
     const { minX, maxX, minZ, maxZ, height } = area;
     const w = maxX - minX, d = maxZ - minZ;
     const x = (minX + maxX) / 2, z = (minZ + maxZ) / 2;
-    box(x, -.12, z, w, .24, d, '#e3e0d9');
+    box(x, -.12, z, w, .24, d, '#c49a6c', { surface: oak });
     box(x, height + .06, z, w, .12, d, '#f3f2ee');
     const strips = Math.max(2, Math.round(w / 3.2));
     for (let i = 0; i < strips; i++) {
